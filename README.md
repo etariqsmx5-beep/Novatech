@@ -236,7 +236,13 @@ el frontend, backend y base de datos.
 
 ## 5. Tecnologías a utilizar
 
-Aquí va la segunda tabla de tecnologías.
+| Componente del sistema | Tecnología o framework | Versión | Puerto | Descripción de uso o requisitos | Enlace a documentación |
+| --- | --- | --- | --- | --- | --- |
+| Hardware | | | No | | |
+| Virtualización | | | No | | |
+| Sistema operativo del servidor | | | No | | |
+| Sistema operativo del cliente | | | No | | |
+
 
 ### 5.1 Servicios de red
 
