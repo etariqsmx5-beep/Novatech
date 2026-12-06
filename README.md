@@ -242,7 +242,12 @@ el frontend, backend y base de datos.
 | Virtualización | | | No | | |
 | Sistema operativo del servidor | | | No | | |
 | Sistema operativo del cliente | | | No | | |
-
+| Interfaz de usuario (Frontend) | | | | | |
+| Lógica de negocio (Backend) | | | | | |
+| Servidor web | | | | | |
+| Base de datos | | | | | |
+| Sistema gestor de base de datos | | | | | |
+| Servicios de APIs | | | | | |
 
 ### 5.1 Servicios de red
 
