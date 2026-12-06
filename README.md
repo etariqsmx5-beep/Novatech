@@ -201,7 +201,27 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 
 ### 4.1 Matriz de requisitos y funcionalidades
 
-Aquí va la primera tabla.
+### 4.1 Matriz de requisitos y funcionalidades
+
+| ID | Prioridad | Objetivo | Funcionalidad | Disparador | Fecha entrega | Estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| ID0 | Media | | | | | |
+| ID1 | Alta | | | | | |
+| ID2 | Alta | | | | | |
+| ID3 | Alta | | | | | |
+| ID4 | Alta | | | | | |
+| ID5 | Media | | | | | |
+| ID6 | Alta | | | | | |
+| ID7 | Alta | | | | | |
+| ID8 | Media | | | | | |
+| ID9 | Alta | | | | | |
+| ID10 | Alta | | | | | |
+| ID11 | Alta | | | | | |
+| ID12 | Media | | | | | |
+| ID13 | Media | | | | | |
+| ID14 | Media | | | | | |
+| ID15 | Media | | | | | |
+| ID16 | Baja | | | | | |
 
 ### 4.2 Arquitectura del sistema
 
