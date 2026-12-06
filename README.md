@@ -205,7 +205,7 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 | --- | --- | --- | --- | --- | --- | --- |
 | ID0 | Media | Registrar usuarios | Crear cuentas y permitir el inicio de sesión mediante LDAP | Registrarse/Iniciar sesión | 20/12/2026 | Pendiente |
 | ID1 | Alta | Mostrar la tienda  | Mostrar categorías, productos destacados y navegación principal | Entrar en la web  | 23/12/2026 | Pendiente |
-| ID2 | Alta | | | | | |
+| ID2 | Alta | Consultar productos | Mostrar el catálogo con imágenes, nombres, descripciones y precios. | Ver productos | 25/12/2026 | Pendiente |
 | ID3 | Alta | | | | | |
 | ID4 | Alta | | | | | |
 | ID5 | Media | | | | | |
