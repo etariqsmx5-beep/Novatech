@@ -27,8 +27,15 @@
 ### Arquitectura y tecnologías
 
 - [4. Arquitectura del software](#4-arquitectura-del-software)
-- [5. Tecnologías a utilizar](#5-tecnologías-a-utilizar)
+  - [4.1 Matriz de requisitos y funcionalidades](#41-matriz-de-requisitos-y-funcionalidades)
+  - [4.2 Arquitectura del sistema](#42-arquitectura-del-sistema)
+  - [4.3 Comunicación entre componentes](#43-comunicación-entre-componentes)
 
+ 
+### Arquitectura y tecnologías
+
+- [5. Tecnologías a utilizar](#5-tecnologías-a-utilizar)
+  
 ### Red
 
 - [6. Red](#6-red)
