@@ -238,16 +238,17 @@ el frontend, backend y base de datos.
 
 | Componente del sistema | Tecnología o framework | Versión | Puerto | Descripción de uso o requisitos | Enlace a documentación |
 | --- | --- | --- | --- | --- | --- |
-| Hardware | | | No | | |
-| Virtualización | Oracle VirtualBox | 7.x | No | Crear y gestionar máquinas virtuales | VirtualBox | https://www.virtualbox.org/manual/?|
-| Sistema operativo del servidor | | | No | | |
-| Sistema operativo del cliente | | | No | | |
+| Hardware | Ordenadores y máquinas virtuales | - | No | Alojar los servidores y clientes | |
+| Virtualización | Oracle VirtualBox | 7.x | No | Crear y gestionar máquinas virtuales | VirtualBox | |
+| Sistema operativo del servidor | Ubuntu server | 24.04 LTS | No | Alojar Apache, PHP, MYSQL y el servicio de Backup | |
+| Sistema operativo del servidor | Windows server | 2016 | No | No | Instalar ADDS, DNS Y DHCP | |
+| Sistema operativo del cliente | Windows| 10 | No | No | Acceder a la web  realizar pruebas | |
 | Interfaz de usuario (Frontend) | | | | | |
 | Lógica de negocio (Backend) | | | | | |
 | Servidor web | | | | | |
 | Base de datos | | | | | |
-| Sistema gestor de base de datos | | | | | |
-| Servicios de APIs | | | | | |
+| Sistema gestor de base de datos | MYSQL Workbench | 8.0.x | TCP 3306 | Diseñar, administrar y consultar la base de datos |  |
+| Servicios de APIs |  | | | | |
 
 ### 5.1 Servicios de red
 
