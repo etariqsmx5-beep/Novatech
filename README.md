@@ -211,13 +211,13 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 | ID5 | Media | Ordenar productos | Ordenar productos según la opción elegida | Ordenar por | 05/01/2027 | Pendiente |
 | ID6 | Alta | Ver detalles del producto | Mostrar las características, imágenes y precio del producto | Ver producto | 08/01/2027 | Pendiente |
 | ID7 | Alta | Ayudar el cliente | Recomendar productos según dónde los va a utilizar, para qué y cuánto quiere gastar | Ver recomendación | 12/01/2027 | Pendiente |
-| ID8 | Media | Modificar | | | | |
-| ID9 | Alta | | | | | |
-| ID10 | Alta | | | | | |
-| ID11 | Alta | | | | | |
-| ID12 | Media | | | | | |
-| ID13 | Media | | | | | |
-| ID14 | Media | | | | | |
+| ID8 | Media | Cambiar las respuestas | Borrar las respuestas del asistente y empezar de nuevo | Reiniciar respuestas | 15/01/2027 | Pendiente|
+| ID9 | Alta | Añadir productos | Añadir productos al carrito y comprobar hay stock | Añadir al carrito | 18/01/2027 | Pendiente |
+| ID10 | Alta | Gestionar el carrito | Cambiar la cantidad de productos o eliminarlos del carrito | Botones +, - y eliminar | 20/01/2027| Pendiente |
+| ID11 | Alta | Calcular el precio total | Calcular el precio de los productos, el envío y el total | Modificar el carrito | 22/01/2027 | Pendiente |
+| ID12 | Media | Recomendar accesorios | Mostrar accesorios relacionados con el producto | Ver producto | 24/01/2027 | Pendiente |
+| ID13 | Media | Guardar direcciones | Guardar las direcciones de envío del cliente | Guardar dirección | 26/01/2027 | Pendiente |
+| ID14 | Media | Gestionar pedidos| Guardar el pedido, los productos, las cantidades y el estado | Confirmar pedido | 27/01/2027 | Pendiente |
 | ID15 | Media | | | | | |
 | ID16 | Baja | | | | | |
 
