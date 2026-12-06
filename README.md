@@ -239,11 +239,11 @@ el frontend, backend y base de datos.
 | Componente del sistema | Tecnología o framework | Versión | Puerto | Descripción de uso o requisitos | Enlace a documentación |
 | --- | --- | --- | --- | --- | --- |
 | Hardware | Ordenadores y máquinas virtuales | - | No | Alojar los servidores y clientes | |
-| Virtualización | Oracle VirtualBox | 7.x | No | Crear y gestionar máquinas virtuales | VirtualBox | |
-| Sistema operativo del servidor | Ubuntu server | 24.04 LTS | No | Alojar Apache, PHP, MYSQL y el servicio de Backup | |
-| Sistema operativo del servidor | Windows server | 2016 | No | No | Instalar ADDS, DNS Y DHCP | |
-| Sistema operativo del cliente | Windows| 10 | No | No | Acceder a la web  realizar pruebas | |
-| Interfaz de usuario (Frontend) | | | | | |
+| Virtualización | Oracle VirtualBox | 7.x | No | Crear y gestionar máquinas virtuales | VirtualBox | [VirtualBox](https://www.virtualbox.org) |
+| Sistema operativo del servidor | Ubuntu server | 24.04 LTS | No | Alojar Apache, PHP, MYSQL y el servicio de Backup |  [Ubuntu](https://ubuntu.com/server) |
+| Sistema operativo del servidor | Windows server | 2016 | No | No | Instalar ADDS, DNS Y DHCP |  [Windows Server](https://learn.microsoft.com/es-es/windows-server/)  |
+| Sistema operativo del cliente | Windows| 10 | No | No | Acceder a la web  realizar pruebas | [Windows](https://www.microsoft.com/windows/) |
+| Interfaz de usuario (Frontend) | HTML y CSS | HTML5, CSS3 |  80/443 mediante Apache | Crear el diseño y los elementos interactivos de la web | [MDN](https://developer.mozilla.org/es/) |
 | Lógica de negocio (Backend) | | | | | |
 | Servidor web | | | | | |
 | Base de datos | | | | | |
