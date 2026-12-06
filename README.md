@@ -239,15 +239,15 @@ el frontend, backend y base de datos.
 | Componente del sistema | Tecnología o framework | Versión | Puerto | Descripción de uso o requisitos | Enlace a documentación |
 | --- | --- | --- | --- | --- | --- |
 | Hardware | Ordenadores y máquinas virtuales | - | No | Alojar los servidores y clientes | |
-| Virtualización | Oracle VirtualBox | 7.x | No | Crear y gestionar máquinas virtuales | VirtualBox | [VirtualBox](https://www.virtualbox.org) |
+| Virtualización | Oracle VirtualBox | 7.x | No | Crear y gestionar máquinas virtuales | [VirtualBox](https://www.virtualbox.org) |
 | Sistema operativo del servidor | Ubuntu server | 24.04 LTS | No | Alojar Apache, PHP, MYSQL y el servicio de Backup | [Ubuntu](https://ubuntu.com/server) |
-| Sistema operativo del servidor | Windows server | 2016 | No | Instalar ADDS, DNS Y DHCP |  [Windows Server](https://learn.microsoft.com/es-es/windows-server/)  |
+| Sistema operativo del servidor | Windows server | 2016 | No | Instalar ADDS, DNS Y DHCP | [Windows Server](https://learn.microsoft.com/es-es/windows-server/)  |
 | Sistema operativo del cliente | Windows| 10 | No | Acceder a la web  realizar pruebas | [Windows](https://www.microsoft.com/windows/) |
 | Interfaz de usuario (Frontend) | HTML y CSS | HTML5, CSS3 |  80/443 mediante Apache | Crear el diseño y los elementos interactivos de la web | [MDN](https://developer.mozilla.org/es/) |
-| Lógica de negocio (Backend) | | | | | |
-| Servidor web | | | | | |
-| Base de datos | | | | | |
-| Sistema gestor de base de datos | MYSQL Workbench | 8.0.x | TCP 3306 | Diseñar, administrar y consultar la base de datos |  |
+| Lógica de negocio (Backend) | PHP | 8.3 | 80/443 mediante Apache | Procesar búsquedas, formularios, recomendaciones y pedidos  | [PHP](https://www.php.net/docs.php) |
+| Servidor web |  Apache | 2.4 | TCP 80/443 | Alojar y mostrar la página web de NovaTech | [Apache](https://httpd.apache.org/docs/2.4/) |
+| Base de datos | MySQL Server  | 8.0 | TCP 3306 | Almacenar productos, clientes, categorías, pedidos y pagos |  [MySQL](https://dev.mysql.com/doc/) |
+| Sistema gestor de base de datos | MYSQL Workbench | 8.0.x | TCP 3306 | Diseñar, administrar y consultar la base de datos |  [Workbench](https://dev.mysql.com/doc/workbench/en/) |
 | Servicios de APIs |  | | | | |
 
 ### 5.1 Servicios de red
