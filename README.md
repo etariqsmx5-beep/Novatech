@@ -206,12 +206,12 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 | ID0 | Media | Registrar usuarios | Crear cuentas y permitir el inicio de sesión mediante LDAP | Registrarse/Iniciar sesión | 20/12/2026 | Pendiente |
 | ID1 | Alta | Mostrar la tienda  | Mostrar categorías, productos destacados y navegación principal | Entrar en la web  | 23/12/2026 | Pendiente |
 | ID2 | Alta | Consultar productos | Mostrar el catálogo con imágenes, nombres, descripciones y precios. | Ver productos | 25/12/2026 | Pendiente |
-| ID3 | Alta | | | | | |
-| ID4 | Alta | | | | | |
-| ID5 | Media | | | | | |
-| ID6 | Alta | | | | | |
-| ID7 | Alta | | | | | |
-| ID8 | Media | | | | | |
+| ID3 | Alta | Buscar productos | Buscar productos por nombre o categoría | Buscar|28/12/2026 | Pendiente |
+| ID4 | Alta | Filtrar productos  | Mostrar el producto según la categoría, el presupuesto y las necesidades del cliente | Aplicar filtros| 30/12/2026 | Pendiente |
+| ID5 | Media | Ordenar productos | Ordenar productos según la opción elegida | Ordenar por | 05/01/2027 | Pendiente |
+| ID6 | Alta | Ver detalles del producto | Mostrar las características, imágenes y precio del producto | Ver producto | 08/01/2027 | Pendiente |
+| ID7 | Alta | Ayudar el cliente | Recomendar productos según dónde los va a utilizar, para qué y cuánto quiere gastar | Ver recomendación | 12/01/2027 | Pendiente |
+| ID8 | Media | Modificar | | | | |
 | ID9 | Alta | | | | | |
 | ID10 | Alta | | | | | |
 | ID11 | Alta | | | | | |
