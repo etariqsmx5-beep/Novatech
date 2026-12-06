@@ -201,8 +201,6 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 
 ### 4.1 Matriz de requisitos y funcionalidades
 
-### 4.1 Matriz de requisitos y funcionalidades
-
 | ID | Prioridad | Objetivo | Funcionalidad | Disparador | Fecha entrega | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | ID0 | Media | | | | | |
