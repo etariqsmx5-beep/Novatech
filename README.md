@@ -201,6 +201,7 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 
 ### 4.1 Matriz de requisitos y funcionalidades
 
+
 | ID | Prioridad | Objetivo | Funcionalidad | Disparador | Fecha entrega | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | ID0 | Media | Registrar usuarios | Crear cuentas y permitir el inicio de sesión mediante LDAP | Registrarse/Iniciar sesión | 20/12/2026 | Pendiente |
@@ -221,6 +222,7 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 | ID15 | Media | Gestionar pagos | Guardar el importe, la forma de pago y el estado del pagoo realizado | Confirmar pago | 01/02/2027| Pendiente |
 | ID16 | Baja | Adaptar la web | Permitir que la web se ve bien | Entrar desde otro dispositivo | 04/02/2027 | Pendiente |
 
+
 ### 4.2 Arquitectura del sistema
 
 Aquí va la explicación cliente-servidor.
@@ -236,6 +238,7 @@ el frontend, backend y base de datos.
 
 ## 5. Tecnologías a utilizar
 
+
 | Componente del sistema | Tecnología o framework | Versión | Puerto | Descripción de uso o requisitos | Enlace a documentación |
 | --- | --- | --- | --- | --- | --- |
 | Hardware | Ordenadores y máquinas virtuales | - | No | Alojar los servidores y clientes | |
@@ -250,7 +253,9 @@ el frontend, backend y base de datos.
 | Sistema gestor de base de datos | MYSQL Workbench | 8.0.x | TCP 3306 | Diseñar, administrar y consultar la base de datos |  [Workbench](https://dev.mysql.com/doc/workbench/en/) |
 | Servicios de APIs |  | | | | |
 
+
 ### 5.1 Servicios de red
+
 
 | Servicio | Tecnología | Versión | Puerto | Descripción de uso | Documentación |
 | --- | --- | --- | --- | --- | --- |
@@ -264,7 +269,9 @@ el frontend, backend y base de datos.
 | Copias de seguridad | rsync, mysqldump y cron | Según paquete instalado | TCP 22 mediante SSH | Realizar y guardar copias de seguridad de los archivos y de la base de datos. | [rsync](https://rsync.samba.org/) |
 | Copias de seguridad | Cobian Reflector y mysqldump | Según versión instalada | TCP 22 (SFTP) | Realizar copias de seguridad automáticas de los archivos de la web y de las exportaciones de la base de datos. | [Cobian Reflector](https://www.cobiansoft.com/) |
 
+
 ### 5.2 Requisitos de hardware
+
 
 | Máquina virtual | Sistema operativo | Procesador | RAM | Disco duro | Adaptadores de red | Función |
 | --- | --- | --- | --- | --- | --- | --- |
