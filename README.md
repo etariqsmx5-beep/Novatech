@@ -241,7 +241,7 @@ el frontend, backend y base de datos.
 | Hardware | Ordenadores y máquinas virtuales | - | No | Alojar los servidores y clientes | |
 | Virtualización | Oracle VirtualBox | 7.x | No | Crear y gestionar máquinas virtuales | [VirtualBox](https://www.virtualbox.org) |
 | Sistema operativo del servidor | Ubuntu server | 24.04 LTS | No | Alojar Apache, PHP, MYSQL y el servicio de Backup | [Ubuntu](https://ubuntu.com/server) |
-| Sistema operativo del servidor | Windows server | 2016 | No | Instalar ADDS, DNS Y DHCP | [Windows Server](https://learn.microsoft.com/es-es/windows-server/)  |
+| Sistema operativo del servidor | Windows server | 2022 | No | Instalar ADDS, DNS Y DHCP | [Windows Server](https://learn.microsoft.com/es-es/windows-server/)  |
 | Sistema operativo del cliente | Windows| 10 | No | Acceder a la web  realizar pruebas | [Windows](https://www.microsoft.com/windows/) |
 | Interfaz de usuario (Frontend) | HTML y CSS | HTML5, CSS3 |  80/443 mediante Apache | Crear el diseño y los elementos interactivos de la web | [MDN](https://developer.mozilla.org/es/) |
 | Lógica de negocio (Backend) | PHP | 8.3 | 80/443 mediante Apache | Procesar búsquedas, formularios, recomendaciones y pedidos  | [PHP](https://www.php.net/docs.php) |
@@ -252,11 +252,29 @@ el frontend, backend y base de datos.
 
 ### 5.1 Servicios de red
 
-Aquí va la tabla de servicios adicionales.
+| Servicio | Tecnología | Versión | Puerto | Descripción de uso | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| DNS | Windows DNS Server | 2022 | TCP/UDP 53 | Resolver los nombres de dominio en direcciones IP. | [DNS](https://learn.microsoft.com/es-es/windows-server/networking/dns/) |
+| DHCP | Windows DHCP Server | 2022 | UDP 67/68 | Asignar automáticamente direcciones IP a los clientes. | [DHCP](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/) |
+| AD DS | Active Directory | 2022 | 88, 389, 445 y otros | Gestionar los usuarios, grupos y equipos del dominio. | [AD DS](https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/) |
+| LDAP | Active Directory LDAP/LDAPS | LDAP v3 | TCP 389/636 | Permitir la autenticación de los usuarios mediante el directorio. | [LDAP](https://learn.microsoft.com/windows-server/identity/ad-ds/) |
+| Firewall | pfSense CE | 2.9.2 | Según servicio | Proteger la red y controlar las conexiones entre las zonas. | [pfSense](https://docs.netgate.com/pfsense/en/latest/) |
+| FTPS | vsftpd | 3.0.x | TCP 21 y rango pasivo | Transferir archivos de forma cifrada al servidor. | [vsftpd](https://security.appspot.com/vsftpd.html) |
+| SSH | OpenSSH | 9.6.x | TCP 22 | Administrar los servidores Linux remotamente. | [OpenSSH](https://www.openssh.com/) |
+| Copias de seguridad | rsync, mysqldump y cron | Según paquete instalado | TCP 22 mediante SSH | Realizar y guardar copias de seguridad de los archivos y de la base de datos. | [rsync](https://rsync.samba.org/) |
+| Copias de seguridad | Cobian Reflector y mysqldump | Según versión instalada | TCP 22 (SFTP) | Realizar copias de seguridad automáticas de los archivos de la web y de las exportaciones de la base de datos. | [Cobian Reflector](https://www.cobiansoft.com/) |
 
 ### 5.2 Requisitos de hardware
 
-Aquí va la tabla de las máquinas virtuales.
+| Máquina virtual | Sistema operativo | Procesador | RAM | Disco duro | Adaptadores de red | Función |
+| --- | --- | --- | --- | --- | --- | --- |
+| VM Cliente | Windows 10 | 2 vCPU | 4 GB | 50 GB | 1 - Red Clientes | Acceder a la tienda y realizar pruebas. |
+| VM AD DS | Windows Server 2022 | 2 vCPU | 4 GB | 50 GB | 1 - Red Gestión | Gestionar usuarios y grupos. |
+| VM DHCP + DNS | Windows Server 2022 | 2 vCPU | 4 GB | 50 GB | 1 - Red Gestión | Asignar IP y resolver nombres de dominio. |
+| VM Base de datos | Ubuntu Server 24.04 | 2 vCPU | 2 GB | 30 GB | 1 - Red Gestión | Almacenar los datos mediante MySQL. |
+| VM Servidor web | Ubuntu Server 24.04 | 2 vCPU | 2 GB | 30 GB | 1 - Red DMZ | Alojar la web con Apache y PHP. |
+| VM Backup | Windows Server 2022 | 2 vCPU | 4 GB | 50 GB + almacenamiento adicional | 1 - Red Backup | Realizar copias de seguridad mediante Cobian Reflector. |
+| VM Firewall | pfSense | 2 vCPU | 2 GB | 20 GB | 5 - WAN, Clientes, Gestión, DMZ y Backup | Proteger y conectar las diferentes redes. |
 
 [↑ Volver al índice](#1-índice)
 
