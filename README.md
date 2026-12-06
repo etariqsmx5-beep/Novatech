@@ -199,7 +199,18 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 
 ## 4. Arquitectura del software
 
-Aquí escribiremos la arquitectura.
+### 4.1 Matriz de requisitos y funcionalidades
+
+Aquí va la primera tabla.
+
+### 4.2 Arquitectura del sistema
+
+Aquí va la explicación cliente-servidor.
+
+### 4.3 Comunicación entre componentes
+
+Aquí explicamos cómo se comunican
+el frontend, backend y base de datos.
 
 [↑ Volver al índice](#1-índice)
 
@@ -207,7 +218,15 @@ Aquí escribiremos la arquitectura.
 
 ## 5. Tecnologías a utilizar
 
-Aquí escribiremos las tecnologías.
+Aquí va la segunda tabla de tecnologías.
+
+### 5.1 Servicios de red
+
+Aquí va la tabla de servicios adicionales.
+
+### 5.2 Requisitos de hardware
+
+Aquí va la tabla de las máquinas virtuales.
 
 [↑ Volver al índice](#1-índice)
 
