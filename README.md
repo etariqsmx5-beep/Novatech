@@ -218,8 +218,8 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 | ID12 | Media | Recomendar accesorios | Mostrar accesorios relacionados con el producto | Ver producto | 24/01/2027 | Pendiente |
 | ID13 | Media | Guardar direcciones | Guardar las direcciones de envío del cliente | Guardar dirección | 26/01/2027 | Pendiente |
 | ID14 | Media | Gestionar pedidos| Guardar el pedido, los productos, las cantidades y el estado | Confirmar pedido | 27/01/2027 | Pendiente |
-| ID15 | Media | | | | | |
-| ID16 | Baja | | | | | |
+| ID15 | Media | Gestionar pagos | Guardar el importe, la forma de pago y el estado del pagoo realizado | Confirmar pago | 01/02/2027| Pendiente |
+| ID16 | Baja | Adaptar la web | Permitir que la web se ve bien | Entrar desde otro dispositivo | 04/02/2027 | Pendiente |
 
 ### 4.2 Arquitectura del sistema
 
