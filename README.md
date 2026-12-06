@@ -239,7 +239,7 @@ el frontend, backend y base de datos.
 | Componente del sistema | Tecnología o framework | Versión | Puerto | Descripción de uso o requisitos | Enlace a documentación |
 | --- | --- | --- | --- | --- | --- |
 | Hardware | | | No | | |
-| Virtualización | | | No | | |
+| Virtualización | Oracle VirtualBox | 7.x | No | Crear y gestionar máquinas virtuales | VirtualBox | https://www.virtualbox.org/manual/?|
 | Sistema operativo del servidor | | | No | | |
 | Sistema operativo del cliente | | | No | | |
 | Interfaz de usuario (Frontend) | | | | | |
