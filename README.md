@@ -204,7 +204,7 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 | ID | Prioridad | Objetivo | Funcionalidad | Disparador | Fecha entrega | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | ID0 | Media | Registrar usuarios | Crear cuentas y permitir el inicio de sesión mediante LDAP | Registrarse/Iniciar sesión | 20/12/2026 | Pendiente |
-| ID1 | Alta | | | | | |
+| ID1 | Alta | Mostrar la tienda  | Mostrar categorías, productos destacados y navegación principal | Entrar en la web  | 23/12/2026 | Pendiente |
 | ID2 | Alta | | | | | |
 | ID3 | Alta | | | | | |
 | ID4 | Alta | | | | | |
