@@ -332,7 +332,7 @@ Aquí pondremos la base de datos.
 
 ### h. DNS
 
-Aquí explicaremos DNS.
+
 
 ### i. DHCP
 
