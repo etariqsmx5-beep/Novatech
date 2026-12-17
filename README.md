@@ -337,7 +337,197 @@ Aquí explicaremos DNS.
 
 ### i. DHCP
 
-Aquí explicaremos DHCP.
+# Guía de uso: DHCP
+
+## 1. Introducción al servicio
+
+En NovaTech utilizamos DHCP para asignar automáticamente direcciones IP y otros parámetros de red a los equipos que se conectan a la infraestructura.
+
+El servicio DHCP estará instalado en una máquina virtual independiente con Windows Server 2022, ubicada en la red GESTIÓN.
+
+## 2. ¿Qué es DHCP?
+
+DHCP significa *Dynamic Host Configuration Protocol*. Es un protocolo que permite asignar automáticamente a los dispositivos una dirección IP, una máscara de subred, una puerta de enlace, servidores DNS y un sufijo DNS.
+
+## 3. ¿Por qué es necesario en NovaTech?
+
+DHCP evita tener que configurar manualmente cada equipo cliente. Reduce errores de configuración y facilita la administración de la red.
+
+En NovaTech, el servidor DHCP estará en GESTIÓN y asignará direcciones a los equipos de CLIENTES.
+
+## 4. ¿Dónde hay información oficial?
+
+- [Microsoft Learn – Instalar y configurar DHCP Server](https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
+- [Netgate – DHCP Relay en pfSense](https://docs.netgate.com/pfsense/en/latest/services/dhcp/relay.html)
+
+## 5. Extras
+
+### 5.1. Funcionamiento de DHCP: DORA
+
+1. **Discover:** el cliente busca un servidor DHCP.
+2. **Offer:** el servidor ofrece una dirección IP.
+3. **Request:** el cliente solicita la dirección ofrecida.
+4. **Acknowledge:** el servidor confirma la asignación.
+
+### 5.2. Ámbito DHCP
+
+Un ámbito DHCP define el rango de direcciones que el servidor puede asignar a los clientes de una subred.
+
+### 5.3. DHCP Relay
+
+El servidor DHCP estará en GESTIÓN (**192.168.20.10**) y los clientes estarán en CLIENTES (**192.168.10.0/24**). Como son redes distintas, pfSense deberá reenviar las peticiones DHCP mediante DHCP Relay.
+
+En pfSense no se debe ejecutar DHCP Server y DHCP Relay simultáneamente en la misma interfaz.
+
+## 6. Instalación
+
+### 6.1. Detalles de la máquina virtual
+
+| Campo | Configuración prevista |
+|---|---|
+| Nombre en VirtualBox | NOVATECH_DHCP |
+| Sistema operativo | Windows Server 2022 Standard Evaluation (Desktop Experience) |
+| RAM | 2048 MB como referencia inicial |
+| CPU | 1 vCPU como referencia inicial |
+| Disco | 40 GB, dinámicamente asignado |
+| Red | GESTIÓN |
+| IP estática | 192.168.20.10 |
+| DNS preferido | 192.168.20.11 |
+| Dominio | novatech.test |
+
+Los recursos son una propuesta inicial para el portátil. Antes de entregar, deben coincidir con la configuración real de la VM.
+
+### 6.2. Pasos a seguir
+
+#### Paso 1. Crear y configurar la máquina virtual
+
+En VirtualBox crear o reutilizar la máquina **NOVATECH_DHCP**. Si aún no tiene sistema operativo, instalar Windows Server 2022 Standard Evaluation con Desktop Experience.
+
+Asignar los recursos de referencia de la tabla anterior. Conectar su adaptador de red a la misma red Host-Only que pfSense utiliza para GESTIÓN.
+
+#### Paso 2. Cambiar el nombre del servidor
+
+En Windows Server abrir **Server Manager > Local Server > Computer Name > Change**.
+
+Establecer el nombre **DHCP01** y reiniciar el servidor.
+
+#### Paso 3. Configurar la IP estática
+
+Abrir **Windows + R > ncpa.cpl**, entrar en las propiedades IPv4 del adaptador Ethernet y configurar:
+
+| Parámetro | Valor |
+|---|---|
+| IP | 192.168.20.10 |
+| Máscara | 255.255.255.0 |
+| Gateway | 192.168.20.1 |
+| DNS preferido | 192.168.20.11 |
+
+El DNS debe apuntar al controlador de dominio.
+
+Comprobar:
+
+```cmd
+ipconfig /all
+ping 192.168.20.11
+```
+
+DC01 debe estar encendido para responder.
+
+#### Paso 4. Unir DHCP01 al dominio
+
+Con DC01 encendido, abrir **Server Manager > Local Server > Computer Name > Change**.
+
+Seleccionar Domain e introducir **novatech.test**. Introducir credenciales autorizadas del dominio y reiniciar DHCP01.
+
+#### Paso 5. Instalar el rol DHCP
+
+En Server Manager:
+
+1. Seleccionar **Manage**.
+2. Abrir **Add Roles and Features**.
+3. Seleccionar **Role-based or feature-based installation**.
+4. Elegir DHCP01.
+5. Marcar **DHCP Server**.
+6. Añadir las herramientas requeridas.
+7. Continuar y pulsar **Install**.
+8. Completar la configuración posterior desde la notificación de Server Manager.
+
+#### Paso 6. Autorizar el servidor DHCP
+
+Abrir **Server Manager > Tools > DHCP**.
+
+Expandir DHCP01, hacer clic derecho sobre su nombre y seleccionar **Authorize**. Actualizar la consola.
+
+También se puede comprobar en PowerShell como administrador:
+
+```powershell
+Get-DhcpServerInDC
+```
+
+Debe aparecer DHCP01 con la IP **192.168.20.10**.
+
+#### Paso 7. Crear el ámbito de CLIENTES
+
+En DHCP Manager:
+
+1. Expandir DHCP01.
+2. Hacer clic derecho en IPv4.
+3. Seleccionar **New Scope**.
+4. Nombre: **NOVATECH-CLIENTES**.
+5. Inicio: **192.168.10.100**.
+6. Final: **192.168.10.200**.
+7. Máscara: **255.255.255.0**.
+8. Duración prevista: 8 días.
+
+#### Paso 8. Configurar las opciones del ámbito
+
+| Opción | Valor |
+|---|---|
+| Router / Default Gateway | 192.168.10.1 |
+| DNS Server | 192.168.20.11 |
+| DNS Domain Name | novatech.test |
+
+Activar el ámbito al finalizar.
+
+**Importante:** el ámbito puede estar creado y activado sin que todavía aparezcan concesiones. Las concesiones se verán cuando CLIENTES, DHCP Relay y un equipo cliente estén configurados.
+
+## 7. Capturas DHCP
+
+Guardar las evidencias en **docs/capturas/DHCP/**.
+
+- DHCP-01-vm-resources.png: recursos reales de la VM.
+- DHCP-02-network.png: adaptador Host-Only de GESTIÓN.
+- DHCP-03-windows-installed.png: Windows Server instalado.
+- DHCP-04-static-ip.png: IP estática 192.168.20.10.
+- DHCP-05-domain-joined.png: pertenencia al dominio.
+- DHCP-06-role-installed.png: rol DHCP instalado.
+- DHCP-07-authorized.png: servidor DHCP autorizado.
+- DHCP-08-scope-range.png: ámbito y rango.
+- DHCP-09-scope-options.png: gateway, DNS y sufijo.
+- DHCP-10-address-leases.png: concesión al cliente cuando se realice la prueba final.
+
+## 8. Prueba final prevista
+
+Cuando se configure CLIENTES y DHCP Relay, en el equipo cliente se ejecutará:
+
+```cmd
+ipconfig /release
+ipconfig /renew
+ipconfig /all
+```
+
+Se comprobará que recibe una IP del rango **192.168.10.100–192.168.10.200**, gateway **192.168.10.1**, DNS **192.168.20.11** y sufijo **novatech.test**.
+
+En DHCP Manager se comprobará la concesión dentro de **Address Leases**.
+
+## 9. Estado actual
+
+La máquina virtual **NOVATECH_DHCP** aparece creada en VirtualBox. La instalación de Windows Server, la configuración IP, la unión al dominio, el rol DHCP y el ámbito están pendientes.
+
+## 10. Incidencias
+
+Se documentarán los problemas reales que aparezcan durante la instalación. Para cada incidencia se indicará el problema, el mensaje de error, la causa comprobada o probable, la solución y el resultado.
+
 
 ### j. Apache
 
