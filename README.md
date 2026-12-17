@@ -283,6 +283,7 @@ el frontend, backend y base de datos.
 | VM Backup | Windows Server 2022 | 2 vCPU | 4 GB | 50 GB + almacenamiento adicional | 1 - Red Backup | Realizar copias de seguridad mediante Cobian Reflector. |
 | VM Firewall | pfSense | 2 vCPU | 2 GB | 20 GB | 5 - WAN, Clientes, Gestión, DMZ y Backup | Proteger y conectar las diferentes redes. |
 
+
 [↑ Volver al índice](#1-índice)
 
 ---
@@ -328,7 +329,7 @@ Aquí pondremos la base de datos.
 
 ---
 
-## 8. Servicios explicado de un modo sencillo
+## 8. Servicios explicado:
 
 ### h. DNS
 
