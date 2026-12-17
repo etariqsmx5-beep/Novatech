@@ -329,13 +329,364 @@ Aquí pondremos la base de datos.
 
 ---
 
-## 8. Servicios explicado:
+## 8. Servicios explicados:
 
-### h. DNS
+# Guía de uso: pfSense
 
-Aquí explicaremos DNS.
+## 1. Introducción al servicio
 
-### i. DHCP
+En NovaTech utilizamos pfSense Community Edition como firewall y router para conectar las redes internas y controlar el tráfico entre ellas.
+
+En la primera fase se han configurado la conexión WAN y la interfaz GESTIÓN.
+
+## 2. ¿Qué es pfSense?
+
+pfSense es un sistema basado en FreeBSD que proporciona funciones de firewall, enrutamiento y servicios de red.
+
+## 3. ¿Por qué es necesario en NovaTech?
+
+NovaTech tendrá diferentes segmentos de red: GESTIÓN, CLIENTES, DMZ y BACKUP. pfSense permitirá controlar la comunicación entre estas redes y la conexión exterior.
+
+Por ejemplo, los clientes podrán acceder a la web mediante reglas específicas, mientras que la base de datos no deberá estar expuesta directamente a Internet.
+
+## 4. ¿Dónde hay información oficial?
+
+- [Netgate – Instalar pfSense](https://docs.netgate.com/pfsense/en/latest/install/install-pfsense.html)
+- [Netgate – Asistente de instalación](https://docs.netgate.com/pfsense/en/latest/install/install-walkthrough.html)
+- [Netgate – Configuración de interfaces](https://docs.netgate.com/pfsense/en/latest/config/interface-configuration.html)
+- [Netgate – DHCP Relay](https://docs.netgate.com/pfsense/en/latest/services/dhcp/relay.html)
+
+## 5. Extras
+
+### 5.1. WAN
+
+WAN es la interfaz que conecta el firewall con la red exterior. En este laboratorio utiliza VirtualBox NAT y recibe la configuración IP automáticamente mediante DHCP.
+
+### 5.2. LAN
+
+LAN conecta pfSense con la red interna GESTIÓN.
+
+### 5.3. DHCP
+
+En este diseño, DHCP se ejecutará en un Windows Server independiente. Por eso el servidor DHCP de pfSense está desactivado en la interfaz GESTIÓN.
+
+### 5.4. DHCP Relay
+
+En una fase posterior, pfSense reenviará las peticiones DHCP de CLIENTES al servidor DHCP de Windows situado en GESTIÓN.
+
+## 6. Instalación
+
+### 6.1. Detalles reales de la máquina virtual
+
+| Campo | Configuración |
+|---|---|
+| Nombre en VirtualBox | NOVATECH_PFSENSE |
+| Sistema operativo | pfSense CE 2.9.2 |
+| RAM | 1024 MB |
+| CPU | 1 vCPU |
+| Disco virtual | 8 GB |
+| Sistema de archivos elegido | ZFS |
+| Esquema de particiones | GPT |
+| Adaptador 1 | NAT, WAN |
+| Adaptador 2 | Host-Only, GESTIÓN |
+
+Los valores se han contrastado con las capturas y la configuración mostrada en VirtualBox. El instalador mostró ZFS y GPT; la documentación refleja la selección real.
+
+### 6.2. Pasos a seguir
+
+#### Paso 1. Crear o reutilizar la máquina virtual
+
+En VirtualBox crear o reutilizar **NOVATECH_PFSENSE**.
+
+Configurar 1024 MB de RAM y un disco virtual de 8 GB. Seleccionar FreeBSD de 64 bits como tipo de sistema.
+
+#### Paso 2. Configurar los adaptadores
+
+**Adaptador 1:** habilitado, conectado a NAT y con el cable conectado.
+
+**Adaptador 2:** habilitado, conectado a Host-Only, seleccionar el adaptador Host-Only utilizado para GESTIÓN y marcar Cable conectado.
+
+Los adaptadores adicionales permanecen desactivados en esta primera fase.
+
+#### Paso 3. Conectar el instalador
+
+Conectar el archivo ISO de Netgate desde **Configuración > Almacenamiento > Unidad óptica**.
+
+Iniciar la VM y seleccionar **Install**.
+
+#### Paso 4. Configurar WAN
+
+Asignar como WAN la interfaz que corresponde al Adaptador 1 de VirtualBox.
+
+Seleccionar **DHCP (client)** para que VirtualBox NAT entregue la IP, gateway y DNS automáticamente.
+
+No configurar PPPoE ni introducir credenciales de usuario.
+
+#### Paso 5. Configurar GESTIÓN / LAN
+
+Asignar como LAN la interfaz que corresponde al Adaptador 2.
+
+- Modo: STATIC.
+- Dirección: **192.168.20.1/24**.
+- DHCPD Enabled: **false**.
+- VLAN: desactivada.
+
+La puerta de enlace de GESTIÓN será **192.168.20.1**.
+
+#### Paso 6. Instalar Community Edition
+
+Cuando el instalador indique que no hay una suscripción Plus activa, seleccionar **Install CE**.
+
+Seleccionar **pfSense CE 2.9.2 (current)** en la pantalla de versiones.
+
+#### Paso 7. Seleccionar disco y particiones
+
+Seleccionar únicamente el disco virtual de 8 GB de NOVATECH_PFSENSE.
+
+En el laboratorio se seleccionó:
+
+- Sistema de archivos: ZFS.
+- Esquema de particiones: GPT.
+
+Confirmar el disco virtual y dejar finalizar la instalación.
+
+#### Paso 8. Comprobar el primer arranque
+
+Después de reiniciar y retirar el ISO, comprobar en la consola:
+
+| Interfaz | Dirección observada |
+|---|---|
+| WAN (em0) | 10.0.2.15/24, recibida por DHCP |
+| LAN (em1) | 192.168.20.1/24 |
+
+La dirección WAN puede cambiar porque VirtualBox NAT la entrega automáticamente.
+
+#### Paso 9. Configurar el adaptador Host-Only del portátil
+
+En el ordenador físico, abrir **Windows + R > ncpa.cpl**.
+
+Editar IPv4 del adaptador Host-Only:
+
+| Parámetro | Valor |
+|---|---|
+| IP | 192.168.20.254 |
+| Máscara | 255.255.255.0 |
+| Gateway | Vacío |
+| DNS | Vacío |
+
+No modificar el adaptador Wi-Fi.
+
+#### Paso 10. Comprobar conectividad y acceso web
+
+En CMD del portátil:
+
+```cmd
+ping 192.168.20.1
+```
+
+Las capturas muestran respuestas correctas.
+
+Después abrir **https://192.168.20.1**.
+
+El navegador puede avisar de un certificado autofirmado. En este laboratorio local, comprobar que la dirección es la del firewall y continuar con la excepción del navegador.
+
+#### Paso 11. Completar el asistente inicial
+
+Las evidencias aportadas muestran el inicio de sesión web y la primera pantalla del asistente de configuración. Se debe terminar el asistente y cambiar la contraseña administrativa antes de dar la configuración inicial por terminada.
+
+Valores previstos:
+
+- Hostname: **pfsense**.
+- Domain: **novatech.test**.
+- Zona horaria: **Europe/Madrid**.
+- WAN: DHCP.
+- LAN: **192.168.20.1/24**.
+
+No se debe dejar la contraseña predeterminada en el equipo.
+
+#### Paso 12. Comprobar DHCP en pfSense
+
+El DHCP de pfSense debe permanecer desactivado en GESTIÓN porque el servicio DHCP estará en **NOVATECH_DHCP** (**192.168.20.10**).
+
+## 7. Capturas
+
+Guardar las capturas en **docs/capturas/PFSENSE/**.
+
+- PFSENSE-01-vm-settings.png: recursos de la máquina.
+- PFSENSE-02-adapters.png: WAN NAT y GESTIÓN Host-Only.
+- PFSENSE-03-wan-dhcp.png: WAN en DHCP.
+- PFSENSE-04-lan-gestion.png: LAN 192.168.20.1/24 y DHCPD desactivado.
+- PFSENSE-05-install-ce.png: selección de Install CE.
+- PFSENSE-06-version-2.9.2.png: versión instalada.
+- PFSENSE-07-zfs-gpt.png: sistema de archivos y particiones seleccionados.
+- PFSENSE-08-console-interfaces.png: consola con WAN y LAN.
+- PFSENSE-09-hostonly-ip.png: Host-Only del portátil en 192.168.20.254.
+- PFSENSE-10-ping.png: ping correcto a 192.168.20.1.
+- PFSENSE-11-login.png: inicio de sesión web.
+- PFSENSE-12-setup-wizard.png: primera pantalla del asistente; falta nueva captura de su finalización.
+
+## 8. Resultado actual
+
+Las capturas aportadas muestran que pfSense CE 2.9.2 está instalado, WAN recibe **10.0.2.15/24**, LAN está configurada como **192.168.20.1/24**, el portátil usa **192.168.20.254/24**, el ping a LAN funciona y se ha accedido a la página de inicio de sesión.
+
+El asistente inicial aparece iniciado en la última evidencia revisada. Queda pendiente documentar su finalización y revisar las reglas definitivas.
+
+## 9. Incidencias
+
+
+
+# Guía de uso: DNS
+
+## 1. Introducción al servicio
+
+En NovaTech utilizamos DNS para que los equipos puedan localizar los servidores mediante nombres en lugar de recordar sus direcciones IP.
+
+El servidor DNS se alojará en Windows Server 2022 junto con Active Directory Domain Services (AD DS), siguiendo el esquema de red del proyecto.
+
+El dominio interno previsto es **novatech.test**.
+
+## 2. ¿Qué es DNS?
+
+DNS significa *Domain Name System* o Sistema de Nombres de Dominio. Es un servicio que traduce los nombres de los equipos y servidores a direcciones IP.
+
+Ejemplo: **dc01.novatech.test → 192.168.20.11**.
+
+## 3. ¿Por qué es necesario en NovaTech?
+
+NovaTech tendrá varios servidores con funciones diferentes: Active Directory, DHCP, MySQL, servidor web y copias de seguridad. DNS permite localizar estos equipos mediante nombres.
+
+Además, Active Directory necesita DNS para que los equipos del dominio puedan localizar el controlador de dominio y sus servicios.
+
+## 4. ¿Dónde hay información oficial?
+
+- [Microsoft Learn – Instalar y configurar DNS Server](https://learn.microsoft.com/en-us/windows-server/networking/dns/quickstart-install-configure-dns-server)
+- [Microsoft Learn – DNS y Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/dns-and-ad-ds)
+- [Microsoft Learn – Instalar Active Directory Domain Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
+
+## 5. Extras
+
+### 5.1. Registros DNS
+
+| Tipo | Función |
+|---|---|
+| A | Relaciona un nombre con una dirección IPv4. |
+| AAAA | Relaciona un nombre con una dirección IPv6. |
+| CNAME | Crea un alias de otro nombre. |
+| MX | Identifica servidores de correo. |
+| PTR | Permite resolver una dirección IP a un nombre. |
+
+En NovaTech utilizaremos principalmente registros A.
+
+### 5.2. Zona DNS
+
+Una zona DNS contiene los registros de los equipos y servidores de un dominio. Nuestra zona principal será **novatech.test**.
+
+### 5.3. Relación entre DNS y AD DS
+
+AD DS utiliza DNS para localizar el controlador de dominio y otros servicios. Por eso el controlador de dominio debe tener una dirección IP estática y una configuración DNS correcta.
+
+## 6. Instalación
+
+### 6.1. Detalles de la máquina virtual
+
+| Campo | Configuración |
+|---|---|
+| Nombre en VirtualBox | NOVATECH_ADDS Y DNS |
+| Sistema operativo | Windows Server 2022 |
+| RAM de referencia | 4096 MB; comprobar la configuración real |
+| CPU | Comprobar en VirtualBox |
+| Disco | Mantener el disco de la VM existente |
+| Red | GESTIÓN |
+| IP prevista | 192.168.20.11 |
+| Dominio | novatech.test |
+
+**Importante:** se reutilizará la máquina virtual existente. Si ya está promocionada como controlador de dominio, no volver a crear el bosque ni renombrar el controlador de dominio sin un procedimiento de migración.
+
+### 6.2. Pasos a seguir
+
+#### Paso 1. Comprobar la máquina existente
+
+Iniciar la VM de AD DS/DNS y ejecutar:
+
+```cmd
+hostname
+ipconfig /all
+```
+
+Comprobar que el dominio **novatech.test** existe en Active Directory Users and Computers y que aparece la zona DNS en DNS Manager.
+
+#### Paso 2. Conectar la VM a GESTIÓN
+
+Apagar Windows Server de forma normal. En VirtualBox abrir **NOVATECH_ADDS Y DNS > Configuración > Red > Adaptador 1**.
+
+Seleccionar el mismo adaptador Host-Only utilizado por la interfaz GESTIÓN de pfSense. Marcar Cable conectado. No modificar la configuración del adaptador Wi-Fi físico.
+
+#### Paso 3. Configurar la IP estática
+
+Abrir **Windows + R > ncpa.cpl**. Entrar en las propiedades IPv4 del adaptador Ethernet.
+
+| Parámetro | Valor |
+|---|---|
+| IP | 192.168.20.11 |
+| Máscara | 255.255.255.0 |
+| Gateway | 192.168.20.1 |
+| DNS preferido | 192.168.20.11 |
+
+La dirección 192.168.20.1 corresponde a pfSense GESTIÓN. El DNS preferido del controlador de dominio apunta a sí mismo.
+
+#### Paso 4. Comprobar la zona DNS
+
+Abrir **Server Manager > Tools > DNS**.
+
+1. Expandir el servidor.
+2. Abrir **Forward Lookup Zones**.
+3. Comprobar que existe la zona **novatech.test**.
+
+Si el servidor ya está promocionado como controlador de dominio, no repetir la promoción.
+
+#### Paso 5. Comprobar o actualizar el registro A
+
+Dentro de la zona **novatech.test**, localizar el registro del controlador de dominio. El nombre real debe coincidir con el resultado del comando hostname.
+
+Comprobar que su dirección apunta a **192.168.20.11**. Si la dirección anterior era la del laboratorio Host-Only antiguo, actualizar el registro para que coincida con la nueva IP de GESTIÓN.
+
+#### Paso 6. Registrar y limpiar DNS
+
+En CMD como administrador:
+
+```cmd
+ipconfig /registerdns
+ipconfig /flushdns
+```
+
+#### Paso 7. Probar DNS
+
+Utilizar el nombre real del servidor. Si su hostname es DC01:
+
+```cmd
+nslookup dc01.novatech.test 192.168.20.11
+```
+
+Resultado esperado: el nombre se resuelve a **192.168.20.11**.
+
+## 7. Capturas DNS
+
+Guardar las evidencias en **docs/capturas/DNS/**.
+
+- DNS-01-server-manager.png: Server Manager con el servidor.
+- DNS-02-domain.png: dominio visible en Active Directory Users and Computers.
+- DNS-03-static-ip.png: configuración IPv4 de GESTIÓN.
+- DNS-04-zone.png: zona novatech.test en DNS Manager.
+- DNS-05-record-a.png: registro A del controlador de dominio.
+- DNS-06-nslookup.png: resultado correcto de nslookup.
+
+## 8. Incidencias
+
+Se documentarán los problemas reales que aparezcan durante la adaptación de la IP, la zona DNS o los registros. Para cada incidencia se indicará el problema, el mensaje, la causa comprobada o probable, la solución y el resultado.
+
+## 9. Estado actual
+
+La VM de AD DS/DNS ya existía antes de preparar pfSense. La adaptación y verificación final de su dirección en GESTIÓN, así como las capturas de la zona y la prueba DNS con **192.168.20.11**, están pendientes.
 
 # Guía de uso: DHCP
 
