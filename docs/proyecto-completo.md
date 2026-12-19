@@ -1077,6 +1077,11 @@ La salida de `ipconfig /all` muestra la dirección **192.168.20.10**, máscara *
 
 <img width="509" alt="Captura previa de ipconfig: configuración IP correcta, pero hostname WIN-NIH7CFVB550 pendiente de comprobar" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5" />
 
+<img width="491" height="435" alt="image" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953" />
+
+
+
+
 ##### 7.4. Panel de Server Manager
 
 El panel muestra el rol DHCP instalado en el servidor.
@@ -1093,7 +1098,8 @@ Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado
 
 La consola DHCP muestra la advertencia **«Requiere configuración para Servidor DHCP en DHCP01»**. También aparecen eventos 1035, 1036 y 10020. Es evidencia de que se debe revisar y completar la configuración posterior, no de que el ámbito ya esté creado.
 
-![Advertencia de configuración posterior del rol DHCP y eventos visibles](capturas/DHCP/DHCP-01-install-warning.webp)
+
+
 
 #### 8. Prueba final prevista
 
