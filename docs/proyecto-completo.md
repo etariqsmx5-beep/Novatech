@@ -1077,11 +1077,6 @@ La salida de `ipconfig /all` muestra la dirección **192.168.20.10**, máscara *
 
 <img width="509" alt="Captura previa de ipconfig: configuración IP correcta, pero hostname WIN-NIH7CFVB550 pendiente de comprobar" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5" />
 
-<img width="491" height="435" alt="image" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953" />
-
-
-
-
 ##### 7.4. Panel de Server Manager
 
 El panel muestra el rol DHCP instalado en el servidor.
@@ -1094,9 +1089,13 @@ Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado
 
 <img width="527" alt="Lista de todos los servidores: DHCP01 en línea con IPv4 192.168.20.10" src="https://github.com/user-attachments/assets/86c53685-5f3e-45ae-9103-5417710c7f51" />
 
-##### 7.6. Advertencia de configuración posterior del rol DHCP
+##### 7.6. 
 
-La consola DHCP muestra la advertencia **«Requiere configuración para Servidor DHCP en DHCP01»**. También aparecen eventos 1035, 1036 y 10020. Es evidencia de que se debe revisar y completar la configuración posterior, no de que el ámbito ya esté creado.
+<img width="491" height="435" alt="image" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953" />
+
+<img width="503" height="412" alt="image" src="https://github.com/user-attachments/assets/5dcd78a2-4643-4ad6-a954-bf7f490dd513" />
+
+
 
 
 
@@ -1125,36 +1124,10 @@ Se comprobará que recibe una IP del rango **192.168.10.100–192.168.10.200**, 
 | Adaptador | Host-Only |
 | IP estática | 192.168.20.10/24 |
 | Gateway / DNS | 192.168.20.1 / 192.168.20.11 |
-| Nombre DHCP01 | Aparece en Server Manager; falta confirmar con un `hostname` actual |
-| Rol DHCP | Instalado |
-| Configuración posterior del rol | Advertencia pendiente en la captura |
-| Eventos 1035 / 1036 | Errores de creación o localización de los grupos locales DHCP; revisar el código de error completo |
-| Evento 10020 | Advertencia del servicio DHCPv6 sobre IPv6 dinámica |
-| Pertenencia al dominio | Pendiente de comprobar |
-| Autorización en Active Directory | Pendiente de comprobar |
-| Ámbito NOVATECH-CLIENTES | Pendiente |
-| DHCP Relay en pfSense | Pendiente |
-| Concesión a un cliente | Pendiente |
+|
 
 #### 10. Incidencias
 
-**Incidencia 1. Configuración posterior del rol DHCP pendiente**
-
-Server Manager muestra **«Requiere configuración para Servidor DHCP en DHCP01»**. Se debe ejecutar el asistente de configuración posterior una vez comprobada la pertenencia al dominio y usar una cuenta con permisos suficientes.
-
-**Incidencia 2. Eventos 1035 y 1036**
-
-Microsoft identifica el evento **1035** con la imposibilidad de crear o localizar el grupo local **DHCP Users**, y el evento **1036** con el grupo local **DHCP Administrators**. Para encontrar la causa concreta se debe abrir cada evento en el Visor de eventos y copiar el texto de la pestaña **General** y el código de error de **Detalles**. No se debe aplicar una solución sin conocer ese código.
-
-**Incidencia 3. Evento 10020**
-
-El evento **10020** corresponde a DHCPv6 e indica que el servidor tiene al menos una dirección IPv6 dinámica. Es una advertencia relacionada con DHCPv6; no demuestra por sí sola un fallo del ámbito IPv4 de CLIENTES.
-
-**Incidencia 4. Nombre de equipo distinto en una captura**
-
-Una captura anterior de `ipconfig /all` muestra **WIN-NIH7CFVB550**, mientras que Server Manager muestra **DHCP01**. Se debe ejecutar `hostname` y obtener una captura actual para confirmar el nombre configurado.
-
-**Nota de red:** DHCP01 utiliza una IP estática. Que `ipconfig /all` indique **DHCP habilitado: No** es correcto para este servidor y no significa que el rol DHCP esté desactivado.
 
 [↑ Volver al índice](../README.md#1-índice)
 
