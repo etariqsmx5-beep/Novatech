@@ -781,7 +781,7 @@ La VM de AD DS/DNS ya existía antes de preparar pfSense. La adaptación y verif
 
 En NovaTech utilizamos DHCP para asignar automáticamente direcciones IP y otros parámetros de red a los equipos que se conectan a la infraestructura.
 
-El servicio DHCP estará instalado en una máquina virtual independiente con Windows Server 2022, ubicada en la red GESTIÓN.
+El servicio DHCP está instalado en una máquina virtual independiente con Windows Server 2022, ubicada en la red GESTIÓN.
 
 #### 2. ¿Qué es DHCP?
 
@@ -813,41 +813,46 @@ Un ámbito DHCP define el rango de direcciones que el servidor puede asignar a l
 
 ##### 5.3. DHCP Relay
 
-El servidor DHCP estará en GESTIÓN (**192.168.20.10**) y los clientes estarán en CLIENTES (**192.168.10.0/24**). Como son redes distintas, pfSense deberá reenviar las peticiones DHCP mediante DHCP Relay.
+El servidor DHCP está en GESTIÓN (**192.168.20.10**) y los clientes estarán en CLIENTES (**192.168.10.0/24**). Como son redes distintas, pfSense deberá reenviar las peticiones DHCP mediante DHCP Relay.
 
 En pfSense no se debe ejecutar DHCP Server y DHCP Relay simultáneamente en la misma interfaz.
 
 #### 6. Instalación
 
-##### 6.1. Detalles de la máquina virtual
+##### 6.1. Detalles de la máquina virtual (comprobados con las capturas)
 
-| Campo | Configuración prevista |
+| Campo | Configuración observada |
 |---|---|
 | Nombre en VirtualBox | NOVATECH_DHCP |
-| Sistema operativo | Windows Server 2022 Standard Evaluation (Desktop Experience) |
-| RAM | 2048 MB como referencia inicial |
-| CPU | 1 vCPU como referencia inicial |
-| Disco | 40 GB, dinámicamente asignado |
-| Red | GESTIÓN |
-| IP estática | 192.168.20.10 |
+| Sistema operativo | Windows Server 2022 (64-bit) |
+| RAM | 2048 MB |
+| CPU | No se distingue en las capturas aportadas |
+| Disco virtual | 40 GB |
+| Adaptador de red | Adaptador 1: Host-Only, conectado a GESTIÓN |
+| Nombre del servidor mostrado en Server Manager | DHCP01 |
+| Dirección IPv4 | 192.168.20.10 |
+| Máscara | 255.255.255.0 |
+| Puerta de enlace | 192.168.20.1 |
 | DNS preferido | 192.168.20.11 |
-| Dominio | novatech.test |
+| Dominio | Pendiente de comprobar con una captura actual |
 
-Los recursos son una propuesta inicial para el portátil. Antes de entregar, deben coincidir con la configuración real de la VM.
+Los valores de RAM, disco y adaptador se han tomado de la información visible de VirtualBox. La dirección IP y la puerta de enlace se contrastan con la ventana de propiedades IPv4. La captura de Server Manager muestra el servidor **DHCP01** con la IP **192.168.20.10**.
 
 ##### 6.2. Pasos a seguir
 
 ###### Paso 1. Crear y configurar la máquina virtual
 
-En VirtualBox crear o reutilizar la máquina **NOVATECH_DHCP**. Si aún no tiene sistema operativo, instalar Windows Server 2022 Standard Evaluation con Desktop Experience.
-
-Asignar los recursos de referencia de la tabla anterior. Conectar su adaptador de red a la misma red Host-Only que pfSense utiliza para GESTIÓN.
+La máquina **NOVATECH_DHCP** está creada y aparece en ejecución en VirtualBox. En las capturas se observan **2048 MB de RAM**, un disco virtual de **40 GB** y un adaptador Host-Only conectado a la red GESTIÓN.
 
 ###### Paso 2. Cambiar el nombre del servidor
 
-En Windows Server abrir **Server Manager > Local Server > Computer Name > Change**.
+El Administrador del servidor identifica el equipo como **DHCP01**. Se debe mantener ese nombre y comprobarlo en el propio servidor con:
 
-Establecer el nombre **DHCP01** y reiniciar el servidor.
+```cmd
+hostname
+```
+
+Hay una captura anterior de `ipconfig` que todavía muestra el nombre `WIN-NIH7CFVB550`. Se conserva como incidencia/evidencia anterior, pero no se usa como prueba del nombre actual DHCP01.
 
 ###### Paso 3. Configurar la IP estática
 
@@ -859,17 +864,20 @@ Abrir **Windows + R > ncpa.cpl**, entrar en las propiedades IPv4 del adaptador E
 | Máscara | 255.255.255.0 |
 | Gateway | 192.168.20.1 |
 | DNS preferido | 192.168.20.11 |
+| DNS alternativo | Vacío |
 
-El DNS debe apuntar al controlador de dominio.
+La captura de propiedades IPv4 muestra estos valores. El servidor DHCP debe conservar una dirección estática para que pfSense y los demás equipos puedan localizarlo.
 
-Comprobar:
+Comprobar el nombre y la configuración actual:
 
 ```cmd
+hostname
 ipconfig /all
+ping 192.168.20.1
 ping 192.168.20.11
 ```
 
-DC01 debe estar encendido para responder.
+DC01 debe estar encendido para responder al segundo ping.
 
 ###### Paso 4. Unir DHCP01 al dominio
 
@@ -877,22 +885,19 @@ Con DC01 encendido, abrir **Server Manager > Local Server > Computer Name > Chan
 
 Seleccionar Domain e introducir **novatech.test**. Introducir credenciales autorizadas del dominio y reiniciar DHCP01.
 
-###### Paso 5. Instalar el rol DHCP
+**Estado:** todavía no hay una captura que demuestre la unión de DHCP01 al dominio. Se debe realizar y documentar esta comprobación antes de marcarla como terminada.
 
-En Server Manager:
+###### Paso 5. Instalar el rol DHCP y completar su configuración posterior
 
-1. Seleccionar **Manage**.
-2. Abrir **Add Roles and Features**.
-3. Seleccionar **Role-based or feature-based installation**.
-4. Elegir DHCP01.
-5. Marcar **DHCP Server**.
-6. Añadir las herramientas requeridas.
-7. Continuar y pulsar **Install**.
-8. Completar la configuración posterior desde la notificación de Server Manager.
+Las capturas del Panel de Server Manager y de la consola DHCP muestran que el rol **DHCP** aparece instalado.
+
+Sin embargo, la pantalla de DHCP muestra una advertencia amarilla: **“Requiere configuración para Servidor DHCP en DHCP01”**. También aparecen eventos con los identificadores **10020, 1035 y 1036**.
+
+Por tanto, el rol está instalado, pero estas capturas no demuestran que la configuración posterior esté terminada ni que el servicio DHCP esté listo para asignar direcciones. Hay que abrir **Más…** en la advertencia y revisar el detalle de los eventos antes de continuar.
 
 ###### Paso 6. Autorizar el servidor DHCP
 
-Abrir **Server Manager > Tools > DHCP**.
+Cuando el servidor esté unido al dominio, abrir **Server Manager > Tools > DHCP**.
 
 Expandir DHCP01, hacer clic derecho sobre su nombre y seleccionar **Authorize**. Actualizar la consola.
 
@@ -903,6 +908,8 @@ Get-DhcpServerInDC
 ```
 
 Debe aparecer DHCP01 con la IP **192.168.20.10**.
+
+**Estado:** pendiente de evidencia. Las capturas actuales no demuestran que el servidor ya esté autorizado.
 
 ###### Paso 7. Crear el ámbito de CLIENTES
 
@@ -916,6 +923,8 @@ En DHCP Manager:
 6. Final: **192.168.10.200**.
 7. Máscara: **255.255.255.0**.
 8. Duración prevista: 8 días.
+
+**Estado:** pendiente. Las capturas actuales todavía no muestran el ámbito.
 
 ###### Paso 8. Configurar las opciones del ámbito
 
@@ -931,18 +940,43 @@ Activar el ámbito al finalizar.
 
 #### 7. Capturas DHCP
 
-Guardar las evidencias en **docs/capturas/DHCP/**.
+Las siguientes imágenes se han añadido a la documentación del proyecto y corresponden a las seis capturas compartidas.
 
-- DHCP-01-vm-resources.png: recursos reales de la VM.
-- DHCP-02-network.png: adaptador Host-Only de GESTIÓN.
-- DHCP-03-windows-installed.png: Windows Server instalado.
-- DHCP-04-static-ip.png: IP estática 192.168.20.10.
-- DHCP-05-domain-joined.png: pertenencia al dominio.
-- DHCP-06-role-installed.png: rol DHCP instalado.
-- DHCP-07-authorized.png: servidor DHCP autorizado.
-- DHCP-08-scope-range.png: ámbito y rango.
-- DHCP-09-scope-options.png: gateway, DNS y sufijo.
-- DHCP-10-address-leases.png: concesión al cliente cuando se realice la prueba final.
+##### 7.1. Máquina virtual en VirtualBox
+
+Se observa la máquina **NOVATECH_DHCP**, Windows Server 2022 (64-bit), con **2048 MB de RAM**, disco virtual de **40 GB** y adaptador Host-Only.
+
+![Configuración de la máquina virtual NOVATECH_DHCP en VirtualBox](capturas/DHCP/DHCP-01-vm-virtualbox.webp)
+
+##### 7.2. Configuración IPv4 estática
+
+La tarjeta Ethernet utiliza **192.168.20.10/24**, puerta de enlace **192.168.20.1** y DNS preferido **192.168.20.11**.
+
+![Propiedades IPv4 con la dirección estática del servidor DHCP](capturas/DHCP/DHCP-02-ipv4-static.webp)
+
+##### 7.3. Panel de Server Manager
+
+El panel muestra el rol DHCP instalado en el servidor.
+
+![Panel de Server Manager con el rol DHCP](capturas/DHCP/DHCP-03-server-manager-dashboard.webp)
+
+##### 7.4. Servidor en la lista de administración
+
+Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado en línea.
+
+![DHCP01 en la lista de todos los servidores](capturas/DHCP/DHCP-04-all-servers.webp)
+
+##### 7.5. Consola de DHCP y advertencia de configuración
+
+La consola DHCP reconoce DHCP01 y muestra una advertencia de configuración posterior pendiente. Los eventos visibles incluyen **10020, 1035 y 1036**. Todavía no se debe considerar el servicio completamente configurado.
+
+![Consola DHCP con advertencia de configuración posterior](capturas/DHCP/DHCP-05-post-install-warning.webp)
+
+##### Evidencia anterior que debe revisarse
+
+La salida de `ipconfig` muestra la dirección **192.168.20.10**, pero el nombre de host que aparece es **WIN-NIH7CFVB550**, no **DHCP01**. Puede corresponder a una captura anterior al cambio de nombre. Se conserva como incidencia y debe sustituirse por una captura nueva de `hostname` e `ipconfig /all` cuando se confirme el nombre actual.
+
+![Captura anterior de ipconfig con un nombre de host distinto de DHCP01](capturas/DHCP/INCIDENCIA-ipconfig-hostname-previo.webp)
 
 #### 8. Prueba final prevista
 
@@ -960,11 +994,35 @@ En DHCP Manager se comprobará la concesión dentro de **Address Leases**.
 
 #### 9. Estado actual
 
-La máquina virtual **NOVATECH_DHCP** aparece creada en VirtualBox. La instalación de Windows Server, la configuración IP, la unión al dominio, el rol DHCP y el ámbito están pendientes.
+| Elemento | Estado según las capturas |
+|---|---|
+| VM NOVATECH_DHCP | Creada y en ejecución |
+| Windows Server 2022 | Se observa Server Manager |
+| RAM / disco | 2048 MB / 40 GB |
+| Red Host-Only | Visible en VirtualBox |
+| IP estática | 192.168.20.10/24, gateway 192.168.20.1, DNS 192.168.20.11 |
+| Nombre DHCP01 | Aparece en Server Manager; falta una comprobación actual con `hostname` porque una captura anterior muestra otro nombre |
+| Rol DHCP | Aparece instalado |
+| Configuración posterior del rol | Advertencia pendiente en Server Manager |
+| Unión al dominio | No demostrada con estas capturas |
+| Autorización DHCP | Pendiente de comprobar |
+| Ámbito NOVATECH-CLIENTES | Pendiente |
+| DHCP Relay | Pendiente |
+| Concesión a un cliente | Pendiente |
 
 #### 10. Incidencias
 
-Se documentarán los problemas reales que aparezcan durante la instalación. Para cada incidencia se indicará el problema, el mensaje de error, la causa comprobada o probable, la solución y el resultado.
+**Incidencia 1. Advertencia de configuración posterior del rol DHCP**
+
+Server Manager muestra **“Requiere configuración para Servidor DHCP en DHCP01”** y eventos con identificadores **10020, 1035 y 1036**. Las capturas no contienen el detalle de los mensajes, por lo que todavía no se puede afirmar cuál es la causa. Abrir **Más…** y consultar los eventos en el Visor de eventos; documentar el mensaje completo, la causa confirmada y la solución.
+
+**Incidencia 2. Diferencia en el nombre del equipo**
+
+Una captura anterior de `ipconfig` muestra el hostname **WIN-NIH7CFVB550**, mientras que Server Manager identifica el servidor como **DHCP01**. Comprobar el nombre actual con `hostname` y obtener una captura nueva de `hostname` e `ipconfig /all`. No usar la captura anterior para afirmar que el nombre DHCP01 está confirmado por CMD.
+
+**Nota sobre la IP estática**
+
+La configuración estática **192.168.20.10/24** es correcta para el servidor DHCP en la red GESTIÓN. Que la tarjeta de red no tenga DHCP habilitado es normal para un servidor con IP estática; no es un error.
 
 [↑ Volver al índice](../README.md#1-índice)
 
