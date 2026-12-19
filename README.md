@@ -556,23 +556,33 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 - PFSENSE-07-zfs-gpt.png: sistema de archivos y particiones seleccionados.
 
-<img width="374" height="212" alt="image24" src="https://github.com/user-attachments/assets/ef6b2160-b7e3-4cfa-be1c-9a08cdbebb3c" />
+<img width="383" height="224" alt="image21" src="https://github.com/user-attachments/assets/de59a024-3d84-4d42-bb58-21857c0e20d2" />
 
+<img width="374" height="212" alt="image24" src="https://github.com/user-attachments/assets/ef6b2160-b7e3-4cfa-be1c-9a08cdbebb3c" />
 
 - PFSENSE-08-console-interfaces.png: consola con WAN y LAN.
 
-
+<img width="398" height="373" alt="image15" src="https://github.com/user-attachments/assets/b99f4f3d-85c5-4a64-a9a4-b58c5231de62" />
 
 - PFSENSE-09-hostonly-ip.png: Host-Only del portátil en 192.168.20.254.
 
+<img width="703" height="323" alt="image26" src="https://github.com/user-attachments/assets/28a530de-4a09-4e90-a915-aaec70c8af94" />
+
+<img width="299" height="355" alt="image11" src="https://github.com/user-attachments/assets/2c538795-ea86-49d5-af0a-1ce4dccb1505" />
 
 - PFSENSE-10-ping.png: ping correcto a 192.168.20.1.
 
+<img width="425" height="214" alt="image36" src="https://github.com/user-attachments/assets/1b3bb488-907d-4ce5-9668-7561bd73de52" />
 
 - PFSENSE-11-login.png: inicio de sesión web.
 
+<img width="557" height="484" alt="image19" src="https://github.com/user-attachments/assets/23f220af-2b4b-4f43-8f04-f5ebb72e69b7" />
 
-- PFSENSE-12-setup-wizard.png: primera pantalla del asistente; falta nueva captura de su finalización.
+<img width="660" height="452" alt="image22" src="https://github.com/user-attachments/assets/4d401ca2-888a-4643-9bec-528e7f172a51" />
+
+- PFSENSE-12-setup-wizard.png: primera pantalla del asistente
+
+<img width="398" height="373" alt="image15" src="https://github.com/user-attachments/assets/db3787a0-dc1f-4b20-b5b1-54fbe6c81ee1" />
 
 ## 8. Resultado actual
 
