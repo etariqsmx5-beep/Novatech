@@ -526,10 +526,15 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 - PFSENSE-03-wan-dhcp.png: WAN en DHCP.
 
+<img width="458" height="366" alt="image27" src="https://github.com/user-attachments/assets/b3da60c4-1dc0-4a8b-a08f-9888d7e4c207" />
 
+<img width="414" height="290" alt="image10" src="https://github.com/user-attachments/assets/3a8673df-94e0-433a-906c-c801493b0e6a" />
+
+<img width="392" height="221" alt="image8" src="https://github.com/user-attachments/assets/12304706-10a2-456b-ac32-b2ad5cc98cb3" />
 
 
 - PFSENSE-04-lan-gestion.png: LAN 192.168.20.1/24 y DHCPD desactivado.
+
 
 
 - PFSENSE-05-install-ce.png: selección de Install CE.
