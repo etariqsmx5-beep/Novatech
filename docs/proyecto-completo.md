@@ -384,7 +384,11 @@ Por ejemplo, los clientes podrán acceder a la web mediante reglas específicas,
 
 - [Netgate – Instalar pfSense](https://docs.netgate.com/pfsense/en/latest/install/install-pfsense.html)
 - [Netgate – Asistente de instalación](https://docs.netgate.com/pfsense/en/latest/install/install-walkthrough.html)
+- [Netgate – Asistente de configuración (Setup Wizard)](https://docs.netgate.com/pfsense/en/latest/config/setup-wizard.html)
+- [Netgate – Bloqueo de redes privadas en WAN](https://docs.netgate.com/pfsense/en/latest/firewall/rule-methodology.html)
+- [Netgate – Modo del DNS Resolver](https://docs.netgate.com/pfsense/en/latest/services/dns/resolver-modes.html)
 - [Netgate – Configuración de interfaces](https://docs.netgate.com/pfsense/en/latest/config/interface-configuration.html)
+- [Netgate – Credenciales predeterminadas](https://docs.netgate.com/pfsense/en/latest/usermanager/defaults.html)
 - [Netgate – DHCP Relay](https://docs.netgate.com/pfsense/en/latest/services/dhcp/relay.html)
 
 #### 5. Extras
@@ -523,27 +527,125 @@ El navegador puede avisar de un certificado autofirmado. En este laboratorio loc
 
 ###### Paso 11. Completar el asistente inicial
 
-**Estado: pendiente de completar en la máquina virtual.** La captura disponible demuestra que se ha abierto el asistente, pero no demuestra que se haya finalizado ni que se haya cambiado la contraseña administrativa. No se marca como completado hasta realizar la operación en pfSense.
+**Estado actual: pendiente de completar en la máquina virtual.** Las capturas demuestran que se llegó a la primera pantalla del asistente, pero no demuestran que se haya finalizado ni que se haya cambiado la contraseña de administración. No se debe marcar esta tarea como completada hasta realizar y comprobar los pasos siguientes.
 
-Completar el asistente desde el panel web de pfSense con estos valores:
+Si se cerró el asistente, se puede volver a abrir desde el menú superior de pfSense:
 
-- Hostname: **pfsense**.
-- Domain: **novatech.test**.
-- Zona horaria: **Europe/Madrid**.
-- WAN: **DHCP**.
-- LAN: **192.168.20.1/24**.
+**System > Setup Wizard**
 
-En el paso de contraseña administrativa, establecer una contraseña nueva y segura. Guardar y finalizar el asistente. Después, cerrar la sesión y comprobar que se puede volver a entrar con la nueva contraseña. Añadir una captura de la configuración final y del acceso correcto como evidencia.
+El asistente se puede volver a ejecutar desde el propio panel web. Antes de empezar, comprobar que el navegador está conectado a **https://192.168.20.1** y que se tiene la contraseña actual de **admin**.
 
-**Importante:** la contraseña debe cambiarse directamente en la máquina virtual; editar este README no completa el asistente ni cambia la contraseña del firewall.
+**Pantalla 1. Bienvenida**
+
+1. En la pantalla inicial, pulsar **Next**.
+2. En la pantalla de información de soporte de Netgate, pulsar **Next** para comenzar la configuración.
+
+**Pantalla 2. General Information**
+
+Introducir:
+
+| Campo | Valor |
+|---|---|
+| Hostname | pfsense |
+| Domain | novatech.test |
+| Primary DNS Server | Dejar vacío |
+| Secondary DNS Server | Dejar vacío |
+| Override DNS | Mantener activado |
+
+El dominio novatech.test coincide con el dominio interno que ya utiliza NovaTech. No crear un dominio nuevo.
+
+Los campos DNS pueden quedar vacíos porque el DNS Resolver de pfSense funciona por defecto en modo *resolver*: consulta directamente a los servidores raíz y autoritativos, sin necesitar servidores DNS de reenvío. Como WAN utiliza DHCP, también puede recibir servidores DNS dinámicos. Mantener **Override DNS** activo permite que los DNS recibidos por WAN sustituyan a los configurados manualmente, si los hubiera.
+
+Pulsar **Next**.
+
+**Pantalla 3. NTP / Time Server**
+
+| Campo | Valor |
+|---|---|
+| Time server hostname | Mantener 2.pfsense.pool.ntp.org |
+| Timezone | Europe/Madrid |
+
+Pulsar **Next**.
+
+**Pantalla 4. WAN Configuration**
+
+Seleccionar:
+
+| Campo | Valor |
+|---|---|
+| WAN Type | **DHCP** |
+| MAC Address | Vacío |
+| MTU | Vacío |
+| MSS | Vacío |
+| DHCP Hostname | Vacío |
+
+No seleccionar **STATIC**, PPPoE ni PPTP. VirtualBox NAT ya entregó a WAN la dirección dinámica **10.0.2.15/24** en la captura de la consola.
+
+En la parte inferior, revisar estas dos opciones:
+
+- **Block RFC1918 Private Networks:** desmarcarla para este laboratorio, porque la WAN recibe una dirección privada de VirtualBox NAT (**10.0.2.15**). Esta opción filtra tráfico que entra por WAN con direcciones de origen privadas; no cambia la IP de WAN.
+- **Block Bogon Networks:** mantener el valor predeterminado.
+
+Pulsar **Next**.
+
+**Pantalla 5. LAN Configuration**
+
+Mantener exactamente:
+
+| Campo | Valor |
+|---|---|
+| LAN IP Address | **192.168.20.1** |
+| Subnet Mask | **/24 (255.255.255.0)** |
+
+No sustituirlo por 192.168.1.1 ni por otra dirección. El portátil Host-Only y DHCP01 utilizan la red GESTIÓN 192.168.20.0/24.
+
+Pulsar **Next**.
+
+**Pantalla 6. Set Admin Password**
+
+Introducir una contraseña nueva y segura en:
+
+- **Admin Password**
+- **Admin Password AGAIN**
+
+No utilizar pfsense como contraseña. Guardar la nueva contraseña en un lugar seguro. No incluirla en GitHub ni en las capturas.
+
+Pulsar **Next**.
+
+**Pantalla 7. Reload y Finish**
+
+1. Revisar el resumen de configuración.
+2. Pulsar **Reload**.
+3. Esperar a que pfSense aplique los cambios y recargue los servicios.
+4. Cuando aparezca la pantalla de acceso, iniciar sesión con el usuario **admin** y la contraseña nueva.
+5. En la pantalla final del asistente, pulsar **Finish**.
+
+Si se pierde temporalmente la página durante Reload, esperar a que vuelva a responder y acceder otra vez a **https://192.168.20.1**. No reinstalar pfSense por este motivo.
+
+**Comprobación posterior del asistente**
+
+Después de iniciar sesión:
+
+- Abrir **Status > Interfaces** y comprobar WAN con dirección DHCP (la dirección puede cambiar; en la captura anterior era **10.0.2.15/24**).
+- Comprobar LAN con **192.168.20.1/24**.
+- Abrir **Services > DHCP Server > LAN** y comprobar que el servidor DHCP de pfSense sigue desactivado en GESTIÓN.
+- Cerrar sesión y volver a entrar con la nueva contraseña.
+
+**Capturas que faltan para cerrar esta tarea:** la pantalla de General Information, zona horaria, WAN DHCP, LAN, recarga/finalización y la verificación posterior de las interfaces y el DHCP de LAN. No fotografiar ni guardar la contraseña.
 
 ###### Paso 12. Comprobar DHCP en pfSense
 
-El DHCP de pfSense debe permanecer desactivado en GESTIÓN porque el servicio DHCP estará en **NOVATECH_DHCP** (**192.168.20.10**).
+Después de terminar el asistente, entrar en:
+
+**Services > DHCP Server > LAN**
+
+Comprobar que la opción **Enable DHCP server on LAN interface** permanece desactivada. No activar DHCP en GESTIÓN: el servidor Windows **DHCP01 (192.168.20.10)** será el encargado de prestar el servicio DHCP.
+
+Esta comprobación debe hacerse después de Reload, aunque antes de ejecutar el asistente la consola ya mostraba **DHCPD Enabled: false**.
 
 #### 7. Capturas
 
-Guardar las capturas en **docs/capturas/PFSENSE/**.
+Las capturas de esta sección están insertadas directamente en la memoria mediante adjuntos de GitHub. Actualmente no existe una carpeta física **docs/capturas/PFSENSE/** en el repositorio.
 
 - PFSENSE-01-vm-settings.png: recursos de la máquina.
 
@@ -610,23 +712,43 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 <img width="398" alt="Primera pantalla del asistente de configuración de pfSense" src="https://github.com/user-attachments/assets/db3787a0-dc1f-4b20-b5b1-54fbe6c81ee1" />
 
-<img width="809" height="494" alt="image" src="https://github.com/user-attachments/assets/0b4ace9e-309d-49c3-bb27-55eb3773c015" />
+**Capturas adicionales compartidas junto con el asistente** (se conservan como evidencia complementaria):
 
-<img width="506" height="371" alt="image" src="https://github.com/user-attachments/assets/9981e9d3-8f81-468f-9bc5-9b2e4a922210" />
+<img width="809" height="494" alt="Captura complementaria 1 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0b4ace9e-309d-49c3-bb27-55eb3773c015" />
 
-<img width="442" height="361" alt="image" src="https://github.com/user-attachments/assets/02c67d66-51c9-497c-969f-5c5972e63f5e" />
+<img width="506" height="371" alt="Captura complementaria 2 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/9981e9d3-8f81-468f-9bc5-9b2e4a922210" />
 
-<img width="451" height="368" alt="image" src="https://github.com/user-attachments/assets/0a7aa536-50cc-4390-9bc3-b9ba1c989ecc" />
+<img width="442" height="361" alt="Captura complementaria 3 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/02c67d66-51c9-497c-969f-5c5972e63f5e" />
 
-<img width="451" height="368" alt="image" src="https://github.com/user-attachments/assets/ffb41d83-b91d-4710-844b-cdc32d3785f2" />
+<img width="451" height="368" alt="Captura complementaria 4 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0a7aa536-50cc-4390-9bc3-b9ba1c989ecc" />
 
-<img width="761" height="500" alt="image" src="https://github.com/user-attachments/assets/0dac095e-1eab-4311-a240-873ad146a31f" />
+<img width="451" height="368" alt="Captura complementaria 5 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/ffb41d83-b91d-4710-844b-cdc32d3785f2" />
+
+<img width="761" height="500" alt="Captura complementaria 6 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0dac095e-1eab-4311-a240-873ad146a31f" />
 
 #### 8. Resultado actual
 
-Las capturas aportadas muestran que pfSense CE 2.9.2 está instalado, WAN recibe **10.0.2.15/24**, LAN está configurada como **192.168.20.1/24**, el portátil usa **192.168.20.254/24**, el ping a LAN funciona y se ha accedido a la página de inicio de sesión.
+**Estado según las evidencias disponibles en el repositorio:**
 
-El asistente inicial aparece iniciado, pero su finalización y el cambio de la contraseña administrativa siguen pendientes. También queda pendiente revisar y documentar las reglas definitivas.
+| Elemento | Estado |
+|---|---|
+| pfSense CE 2.9.2 instalado | Comprobado en las capturas |
+| VM NOVATECH_PFSENSE | Comprobada: 1 vCPU, 1024 MB RAM, disco 16 GB |
+| Disco / particiones | ZFS y GPT seleccionados |
+| Adaptador 1 / WAN | NAT de VirtualBox |
+| Adaptador 2 / GESTIÓN | Host-Only |
+| WAN | DHCP; la consola mostró 10.0.2.15/24 en la captura |
+| LAN / GESTIÓN | 192.168.20.1/24 |
+| DHCP de pfSense en GESTIÓN | Desactivado en la evidencia de configuración inicial |
+| Host-Only del portátil | 192.168.20.254/24 |
+| Conectividad hacia pfSense | Ping correcto y acceso al panel web comprobados |
+| Setup Wizard | Primera pantalla documentada; finalización no demostrada |
+| Contraseña administrativa nueva | Pendiente de demostrar |
+| CLIENTES / DMZ / BACKUP | No configuradas todavía en las capturas disponibles |
+| Reglas de firewall entre redes | Pendientes de diseñar, configurar y probar |
+| DHCP Relay | Pendiente |
+
+La dirección **10.0.2.15/24** es la dirección observada en una captura, no una IP fija. VirtualBox NAT puede asignar otra dirección en una conexión posterior.
 
 #### 9. Incidencias
 
@@ -1154,7 +1276,11 @@ Apache será el servidor web previsto para alojar la aplicación NovaTech. Se in
 
 ### l. Firewall
 
-pfSense será el firewall y router de NovaTech. La instalación de pfSense CE 2.9.2 y la conexión inicial WAN/GESTIÓN están documentadas en el apartado **h. pfSense**. **Pendiente:** completar el asistente, cambiar la contraseña administrativa, añadir las interfaces restantes y definir/probar las reglas de firewall.
+pfSense será el firewall y router de NovaTech. La instalación de pfSense CE 2.9.2 y la conexión inicial WAN/GESTIÓN están documentadas en el apartado **h. pfSense**.
+
+En la configuración inicial estándar, pfSense bloquea las conexiones entrantes desde WAN y permite el tráfico originado desde LAN. Esta política inicial no sustituye a las reglas específicas que necesita NovaTech: cuando se creen CLIENTES, DMZ y BACKUP, habrá que definir y probar qué servicios puede alcanzar cada red.
+
+**Pendiente:** terminar el Setup Wizard, cambiar y verificar la contraseña administrativa, añadir las interfaces restantes, revisar las reglas iniciales y aplicar reglas de mínimo privilegio entre las zonas. No se debe afirmar que la red está segmentada o completamente protegida hasta realizar esas pruebas.
 
 [↑ Volver al índice](../README.md#1-índice)
 
