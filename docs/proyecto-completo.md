@@ -359,7 +359,7 @@ En una fase posterior, pfSense reenviará las peticiones DHCP de CLIENTES al ser
 | Sistema operativo | pfSense CE 2.9.2 |
 | RAM | 1024 MB |
 | CPU | 1 vCPU |
-| Disco virtual | 8 GB |
+| Disco virtual | 16 GB |
 | Sistema de archivos elegido | ZFS |
 | Esquema de particiones | GPT |
 | Adaptador 1 | NAT, WAN |
@@ -373,7 +373,7 @@ Los valores se han contrastado con las capturas y la configuración mostrada en 
 
 En VirtualBox crear o reutilizar **NOVATECH_PFSENSE**.
 
-Configurar 1024 MB de RAM y un disco virtual de 8 GB. Seleccionar FreeBSD de 64 bits como tipo de sistema.
+Configurar 1024 MB de RAM y un disco virtual de 16 GB. Seleccionar FreeBSD de 64 bits como tipo de sistema.
 
 ###### Paso 2. Configurar los adaptadores
 
@@ -416,7 +416,7 @@ Seleccionar **pfSense CE 2.9.2 (current)** en la pantalla de versiones.
 
 ###### Paso 7. Seleccionar disco y particiones
 
-Seleccionar únicamente el disco virtual de 8 GB de NOVATECH_PFSENSE.
+Seleccionar únicamente el disco virtual de 16 GB de NOVATECH_PFSENSE.
 
 En el laboratorio se seleccionó:
 
@@ -467,17 +467,19 @@ El navegador puede avisar de un certificado autofirmado. En este laboratorio loc
 
 ###### Paso 11. Completar el asistente inicial
 
-Las evidencias aportadas muestran el inicio de sesión web y la primera pantalla del asistente de configuración. Se debe terminar el asistente y cambiar la contraseña administrativa antes de dar la configuración inicial por terminada.
+**Estado: pendiente de completar en la máquina virtual.** La captura disponible demuestra que se ha abierto el asistente, pero no demuestra que se haya finalizado ni que se haya cambiado la contraseña administrativa. No se marca como completado hasta realizar la operación en pfSense.
 
-Valores previstos:
+Completar el asistente desde el panel web de pfSense con estos valores:
 
 - Hostname: **pfsense**.
 - Domain: **novatech.test**.
 - Zona horaria: **Europe/Madrid**.
-- WAN: DHCP.
+- WAN: **DHCP**.
 - LAN: **192.168.20.1/24**.
 
-No se debe dejar la contraseña predeterminada en el equipo.
+En el paso de contraseña administrativa, establecer una contraseña nueva y segura. Guardar y finalizar el asistente. Después, cerrar la sesión y comprobar que se puede volver a entrar con la nueva contraseña. Añadir una captura de la configuración final y del acceso correcto como evidencia.
+
+**Importante:** la contraseña debe cambiarse directamente en la máquina virtual; editar este README no completa el asistente ni cambia la contraseña del firewall.
 
 ###### Paso 12. Comprobar DHCP en pfSense
 
@@ -500,13 +502,9 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 <img width="959" alt="Adaptador de red Host-Only para la red GESTIÓN" src="https://github.com/user-attachments/assets/e9d36149-0305-4a29-b0cb-b6d02f779906" />
 
 
-- PFSENSE-03-wan-dhcp.png: WAN en DHCP.
+- PFSENSE-03-wan-dhcp.png: selección de DHCP para la interfaz WAN.
 
-<img width="458" alt="Configuración WAN de pfSense en DHCP, captura 1 de 3" src="https://github.com/user-attachments/assets/b3da60c4-1dc0-4a8b-a08f-9888d7e4c207" />
-
-<img width="458" alt="Configuración WAN de pfSense en DHCP, captura 2 de 3" src="https://github.com/user-attachments/assets/3a8673df-94e0-433a-906c-c801493b0e6a" />
-
-<img width="458" alt="Configuración WAN de pfSense en DHCP, captura 3 de 3" src="https://github.com/user-attachments/assets/12304706-10a2-456b-ac32-b2ad5cc98cb3" />
+<img width="458" alt="Configuración final de WAN en modo DHCP (cliente)" src="https://github.com/user-attachments/assets/12304706-10a2-456b-ac32-b2ad5cc98cb3" />
 
 
 - PFSENSE-04-lan-gestion.png: LAN 192.168.20.1/24 y DHCPD desactivado.
@@ -560,9 +558,27 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 Las capturas aportadas muestran que pfSense CE 2.9.2 está instalado, WAN recibe **10.0.2.15/24**, LAN está configurada como **192.168.20.1/24**, el portátil usa **192.168.20.254/24**, el ping a LAN funciona y se ha accedido a la página de inicio de sesión.
 
-El asistente inicial aparece iniciado en la última evidencia revisada. Queda pendiente documentar su finalización y revisar las reglas definitivas.
+El asistente inicial aparece iniciado, pero su finalización y el cambio de la contraseña administrativa siguen pendientes. También queda pendiente revisar y documentar las reglas definitivas.
 
 #### 9. Incidencias
+
+##### Incidencia 1. Primeros intentos de configuración de WAN
+
+Durante los primeros intentos se seleccionaron modos WAN que no correspondían a la configuración definitiva de este laboratorio. Se conservan estas capturas como historial de la incidencia; no deben interpretarse como la configuración final. La WAN definitiva utiliza **DHCP (client)**, y la consola muestra que recibió **10.0.2.15/24**.
+
+**Captura del primer intento con WAN en modo STATIC:**
+
+<img width="458" alt="Incidencia: primer intento de configuración de WAN con modo STATIC; no es la configuración final" src="https://github.com/user-attachments/assets/b3da60c4-1dc0-4a8b-a08f-9888d7e4c207" />
+
+**Captura de otro intento inicial de modo WAN, antes de dejar DHCP como configuración final:**
+
+<img width="458" alt="Incidencia: intento inicial de configuración de WAN antes de seleccionar DHCP" src="https://github.com/user-attachments/assets/3a8673df-94e0-433a-906c-c801493b0e6a" />
+
+**Corrección aplicada:** seleccionar **DHCP (client)** en WAN. La captura de selección DHCP y la dirección WAN que aparece en la consola documentan el resultado final.
+
+##### Pendiente. Finalizar el asistente y cambiar la contraseña
+
+El asistente inicial está abierto, pero todavía no hay una captura que demuestre que se haya completado ni que la contraseña administrativa se haya cambiado. Esta tarea debe realizarse directamente en la máquina virtual antes de considerar terminada la configuración inicial.
 
 [↑ Volver al índice](../README.md#1-índice)
 
