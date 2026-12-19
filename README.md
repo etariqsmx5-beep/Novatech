@@ -730,21 +730,30 @@ Resultado esperado: el nombre se resuelve a **192.168.20.11**.
 
 <img width="618" height="492" alt="image2" src="https://github.com/user-attachments/assets/cafcce82-d27a-491b-831c-8c2c254ca1e4" />
 
+
 <img width="395" height="422" alt="image12" src="https://github.com/user-attachments/assets/2c2a3d3b-7b97-4766-9b4a-aec0402324ab" />
+
 
 <img width="314" height="348" alt="image30" src="https://github.com/user-attachments/assets/8a366716-d50f-4ddd-9bb1-2585574d79d5" />
 
+
 <img width="449" height="350" alt="image7" src="https://github.com/user-attachments/assets/a9116867-6846-4e4f-8c60-f00a4c0e43a4" />
+
 
 <img width="449" height="425" alt="image31" src="https://github.com/user-attachments/assets/e4baacb0-c663-4d04-a8af-08b8b6f89f57" />
 
+
 <img width="446" height="425" alt="image33" src="https://github.com/user-attachments/assets/9bac5c1e-73af-4a7c-a9b9-aecc18ce0cd5" />
+
 
 <img width="467" height="427" alt="image25" src="https://github.com/user-attachments/assets/599af7d4-a567-4342-8ff9-287bac1d13e2" />
 
+
 <img width="461" height="251" alt="image20" src="https://github.com/user-attachments/assets/0323da01-b8b8-4d0a-8530-274d7102c5ee" />
 
+
 <img width="473" height="386" alt="image14" src="https://github.com/user-attachments/assets/fa02656c-f2a6-40c1-ac84-c35cfdd2dffa" />
+
 
 <img width="490" height="254" alt="image17" src="https://github.com/user-attachments/assets/628cd3f9-df06-4dc9-bbb0-8520f40882c0" />
 
