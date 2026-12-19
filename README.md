@@ -513,6 +513,9 @@ El DHCP de pfSense debe permanecer desactivado en GESTIÓN porque el servicio DH
 Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 - PFSENSE-01-vm-settings.png: recursos de la máquina.
+
+<img width="774" height="475" alt="image6" src="https://github.com/user-attachments/assets/c63c2e71-9f53-4b80-a2a8-875e1bfe3755" />
+
 - PFSENSE-02-adapters.png: WAN NAT y GESTIÓN Host-Only.
 - PFSENSE-03-wan-dhcp.png: WAN en DHCP.
 - PFSENSE-04-lan-gestion.png: LAN 192.168.20.1/24 y DHCPD desactivado.
