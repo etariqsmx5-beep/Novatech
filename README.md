@@ -548,14 +548,19 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 <img width="391" height="245" alt="image34" src="https://github.com/user-attachments/assets/093022a1-fd00-4aa5-a278-33cac98387c3" />
 
+<img width="391" height="245" alt="image34" src="https://github.com/user-attachments/assets/acfc4293-6ce8-4dca-8569-d36a84531169" />
 
 - PFSENSE-06-version-2.9.2.png: versión instalada.
 
+<img width="401" height="254" alt="image5" src="https://github.com/user-attachments/assets/b89c34d6-9a93-4b07-b874-b10778cc11e5" />
 
 - PFSENSE-07-zfs-gpt.png: sistema de archivos y particiones seleccionados.
 
+<img width="374" height="212" alt="image24" src="https://github.com/user-attachments/assets/ef6b2160-b7e3-4cfa-be1c-9a08cdbebb3c" />
+
 
 - PFSENSE-08-console-interfaces.png: consola con WAN y LAN.
+
 
 
 - PFSENSE-09-hostonly-ip.png: Host-Only del portátil en 192.168.20.254.
