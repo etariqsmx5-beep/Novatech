@@ -204,7 +204,6 @@ flowchart TD
 
 [↑ Volver al índice](../README.md#1-índice)
 
-[↑ Volver al índice](../README.md#1-índice)
 
 ### 4.3 Comunicación entre componentes
 
@@ -220,7 +219,6 @@ Este esquema describe el funcionamiento previsto. Las conexiones se marcarán co
 
 [↑ Volver al índice](../README.md#1-índice)
 
-[↑ Volver al índice](../README.md#1-índice)
 
 ## 5. Tecnologías a utilizar
 
@@ -275,7 +273,6 @@ La tabla distingue entre los valores comprobados mediante capturas y los recurso
 
 [↑ Volver al índice](../README.md#1-índice)
 
-[↑ Volver al índice](../README.md#1-índice)
 
 ## 6. Red
 
@@ -1201,14 +1198,3 @@ La infraestructura todavía no está terminada: falta completar el asistente de 
 - [Netgate – Documentación de pfSense](https://docs.netgate.com/pfsense/en/latest/)
 
 [↑ Volver al índice](../README.md#1-índice)
-
-https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma
-
-https://help.figma.com/hc/en-us/articles/26584819173271-Layers-101-Get-started-with-layers
-
-https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025
-
-https://dev.mysql.com/doc/workbench/en/wb-preferences-sql-editor.html
-
-[↑ Volver al índice](../README.md#1-índice)
-
