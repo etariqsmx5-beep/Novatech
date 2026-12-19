@@ -164,36 +164,61 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 | ID0 | Media | Registrar usuarios | Crear cuentas y permitir el inicio de sesión mediante LDAP | Registrarse/Iniciar sesión | 20/12/2026 | Pendiente |
 | ID1 | Alta | Mostrar la tienda  | Mostrar categorías, productos destacados y navegación principal | Entrar en la web  | 23/12/2026 | Pendiente |
 | ID2 | Alta | Consultar productos | Mostrar el catálogo con imágenes, nombres, descripciones y precios. | Ver productos | 25/12/2026 | Pendiente |
-| ID3 | Alta | Buscar productos | Buscar productos por nombre o categoría | Buscar|28/12/2026 | Pendiente |
-| ID4 | Alta | Filtrar productos  | Mostrar el producto según la categoría, el presupuesto y las necesidades del cliente | Aplicar filtros| 30/12/2026 | Pendiente |
+| ID3 | Alta | Buscar productos | Buscar productos por nombre o categoría | Buscar | 28/12/2026 | Pendiente |
+| ID4 | Alta | Filtrar productos | Mostrar productos según la categoría, el presupuesto y las necesidades del cliente | Aplicar filtros | 30/12/2026 | Pendiente |
 | ID5 | Media | Ordenar productos | Ordenar productos según la opción elegida | Ordenar por | 05/01/2027 | Pendiente |
 | ID6 | Alta | Ver detalles del producto | Mostrar las características, imágenes y precio del producto | Ver producto | 08/01/2027 | Pendiente |
-| ID7 | Alta | Ayudar el cliente | Recomendar productos según dónde los va a utilizar, para qué y cuánto quiere gastar | Ver recomendación | 12/01/2027 | Pendiente |
+| ID7 | Alta | Ayudar al cliente | Recomendar productos según el uso previsto y el presupuesto | Ver recomendación | 12/01/2027 | Pendiente |
 | ID8 | Media | Cambiar las respuestas | Borrar las respuestas del asistente y empezar de nuevo | Reiniciar respuestas | 15/01/2027 | Pendiente|
-| ID9 | Alta | Añadir productos | Añadir productos al carrito y comprobar hay stock | Añadir al carrito | 18/01/2027 | Pendiente |
+| ID9 | Alta | Añadir productos | Añadir productos al carrito y comprobar si hay existencias | Añadir al carrito | 18/01/2027 | Pendiente |
 | ID10 | Alta | Gestionar el carrito | Cambiar la cantidad de productos o eliminarlos del carrito | Botones +, - y eliminar | 20/01/2027| Pendiente |
 | ID11 | Alta | Calcular el precio total | Calcular el precio de los productos, el envío y el total | Modificar el carrito | 22/01/2027 | Pendiente |
 | ID12 | Media | Recomendar accesorios | Mostrar accesorios relacionados con el producto | Ver producto | 24/01/2027 | Pendiente |
 | ID13 | Media | Guardar direcciones | Guardar las direcciones de envío del cliente | Guardar dirección | 26/01/2027 | Pendiente |
 | ID14 | Media | Gestionar pedidos| Guardar el pedido, los productos, las cantidades y el estado | Confirmar pedido | 27/01/2027 | Pendiente |
-| ID15 | Media | Gestionar pagos | Guardar el importe, la forma de pago y el estado del pagoo realizado | Confirmar pago | 01/02/2027| Pendiente |
-| ID16 | Baja | Adaptar la web | Permitir que la web se ve bien | Entrar desde otro dispositivo | 04/02/2027 | Pendiente |
+| ID15 | Media | Gestionar pagos | Guardar el importe, la forma de pago y el estado del pago realizado | Confirmar pago | 01/02/2027 | Pendiente |
+| ID16 | Baja | Adaptar la web | Permitir que la web se vea correctamente en distintos dispositivos | Entrar desde otro dispositivo | 04/02/2027 | Pendiente |
 
 [↑ Volver al índice](../README.md#1-índice)
 
 ### 4.2 Arquitectura del sistema
 
-Aquí va la explicación cliente-servidor.
+**Arquitectura prevista del proyecto.** La tienda seguirá un modelo cliente-servidor:
+
+1. El usuario accederá a NovaTech desde un navegador.
+2. El servidor web Apache recibirá las peticiones HTTP/HTTPS.
+3. PHP procesará la lógica de la aplicación: búsquedas, filtros, recomendaciones y pedidos.
+4. MySQL almacenará los productos, categorías, usuarios, carritos y pedidos.
+5. Los servicios de red (AD DS, DNS, DHCP y pfSense) proporcionarán identidad, resolución de nombres, asignación de direcciones y protección de la infraestructura.
+
+En la fase actual se está trabajando en la infraestructura de red. No se debe presentar Apache, PHP, MySQL ni el asistente de recomendación como servicios terminados hasta que estén instalados y probados.
+
+```mermaid
+flowchart TD
+    U["Usuario / navegador"] --> WEB["Apache - servidor web"]
+    WEB --> PHP["PHP - lógica de NovaTech"]
+    PHP --> DB[("MySQL - base de datos")]
+    PHP --> REC["Filtros y recomendaciones"]
+    NET["pfSense + DNS + DHCP + AD DS"] -. "Servicios de infraestructura" .-> WEB
+```
+
+[↑ Volver al índice](../README.md#1-índice)
 
 [↑ Volver al índice](../README.md#1-índice)
 
 ### 4.3 Comunicación entre componentes
 
-Aquí explicamos cómo se comunican
-el frontend, backend y base de datos.
+La comunicación prevista será la siguiente:
 
+- **Navegador → Apache:** el cliente solicita la página web mediante HTTP o HTTPS.
+- **Apache → PHP:** Apache ejecuta el código PHP para procesar la petición.
+- **PHP → MySQL:** PHP consulta o actualiza los datos de productos, usuarios, carritos y pedidos.
+- **PHP → navegador:** la aplicación devuelve la página o los resultados solicitados.
+- **Infraestructura:** DNS permitirá localizar los servidores por nombre; DHCP asignará la configuración IP de los clientes; pfSense controlará el tráfico entre las redes.
 
----
+Este esquema describe el funcionamiento previsto. Las conexiones se marcarán como implementadas cuando existan pruebas de funcionamiento.
+
+[↑ Volver al índice](../README.md#1-índice)
 
 [↑ Volver al índice](../README.md#1-índice)
 
@@ -212,7 +237,7 @@ el frontend, backend y base de datos.
 | Servidor web |  Apache | 2.4 | TCP 80/443 | Alojar y mostrar la página web de NovaTech | [Apache](https://httpd.apache.org/docs/2.4/) |
 | Base de datos | MySQL Server  | 8.0 | TCP 3306 | Almacenar productos, clientes, categorías, pedidos y pagos |  [MySQL](https://dev.mysql.com/doc/) |
 | Sistema gestor de base de datos | MYSQL Workbench | 8.0.x | TCP 3306 | Diseñar, administrar y consultar la base de datos |  [Workbench](https://dev.mysql.com/doc/workbench/en/) |
-| Servicios de APIs |  | | | | |
+
 
 
 ### 5.1 Servicios de red
@@ -234,19 +259,21 @@ el frontend, backend y base de datos.
 
 ### 5.2 Requisitos de hardware
 
+La tabla distingue entre los valores comprobados mediante capturas y los recursos que siguen siendo una previsión de diseño.
 
-| Máquina virtual | Sistema operativo | Procesador | RAM | Disco duro | Adaptadores de red | Función |
-| --- | --- | --- | --- | --- | --- | --- |
-| VM Cliente | Windows 10 | 2 vCPU | 4 GB | 50 GB | 1 - Red Clientes | Acceder a la tienda y realizar pruebas. |
-| VM AD DS | Windows Server 2022 | 2 vCPU | 4 GB | 50 GB | 1 - Red Gestión | Gestionar usuarios y grupos. |
-| VM DHCP + DNS | Windows Server 2022 | 2 vCPU | 4 GB | 50 GB | 1 - Red Gestión | Asignar IP y resolver nombres de dominio. |
-| VM Base de datos | Ubuntu Server 24.04 | 2 vCPU | 2 GB | 30 GB | 1 - Red Gestión | Almacenar los datos mediante MySQL. |
-| VM Servidor web | Ubuntu Server 24.04 | 2 vCPU | 2 GB | 30 GB | 1 - Red DMZ | Alojar la web con Apache y PHP. |
-| VM Backup | Windows Server 2022 | 2 vCPU | 4 GB | 50 GB + almacenamiento adicional | 1 - Red Backup | Realizar copias de seguridad mediante Cobian Reflector. |
-| VM Firewall | pfSense | 2 vCPU | 2 GB | 20 GB | 5 - WAN, Clientes, Gestión, DMZ y Backup | Proteger y conectar las diferentes redes. |
+| Máquina virtual | Sistema operativo | Procesador | RAM | Disco duro | Red | Estado de los datos |
+|---|---|---:|---:|---:|---|---|
+| VM Cliente | Windows 10 | 2 vCPU (previsto) | 4 GB (previsto) | 50 GB (previsto) | CLIENTES | Previsto |
+| VM AD DS / DNS | Windows Server 2022 | Por comprobar | 4 GB (previsto) | 50 GB (previsto) | GESTIÓN | VM existente; comprobar recursos reales |
+| VM DHCP | Windows Server 2022 | Por comprobar | **2 GB** | **40 GB** | Host-Only / GESTIÓN | RAM y disco observados en VirtualBox |
+| VM Base de datos | Ubuntu Server 24.04 | 2 vCPU (previsto) | 2 GB (previsto) | 30 GB (previsto) | GESTIÓN | Previsto |
+| VM Servidor web | Ubuntu Server 24.04 | 2 vCPU (previsto) | 2 GB (previsto) | 30 GB (previsto) | DMZ | Previsto |
+| VM Backup | Windows Server 2022 | 2 vCPU (previsto) | 4 GB (previsto) | 50 GB + almacenamiento (previsto) | BACKUP | Previsto |
+| VM Firewall | pfSense CE 2.9.2 | **1 vCPU** | **1 GB** | **16 GB** | Actualmente NAT + Host-Only GESTIÓN | Valores observados en VirtualBox |
 
+**Nota:** la VM DHCP muestra 2048 MB de RAM y un disco virtual de 40 GB. En la captura no se puede comprobar el número de vCPU, por eso aparece como «Por comprobar». pfSense se documenta con 1 vCPU, 1024 MB y 16 GB según sus capturas. Las demás cifras son recursos previstos, no evidencias de máquinas terminadas.
 
----
+[↑ Volver al índice](../README.md#1-índice)
 
 [↑ Volver al índice](../README.md#1-índice)
 
@@ -254,22 +281,51 @@ el frontend, backend y base de datos.
 
 ### a. Diagrama de la red
 
-Aquí pondremos el diagrama.
+**Diagrama lógico previsto de NovaTech.** En la fase documentada, pfSense ya conecta la WAN de VirtualBox NAT con la red GESTIÓN. Las redes CLIENTES, DMZ y BACKUP forman parte del diseño y se configurarán posteriormente.
+
+```mermaid
+flowchart TB
+    EXT["Internet / VirtualBox NAT"] --> WAN["WAN pfSense - DHCP"]
+    WAN --> FW["NOVATECH_PFSENSE<br/>pfSense CE 2.9.2"]
+    FW --> MG["GESTIÓN<br/>192.168.20.0/24"]
+    FW -. "Pendiente de configurar" .-> CL["CLIENTES<br/>192.168.10.0/24"]
+    FW -. "Pendiente de configurar" .-> DMZ["DMZ<br/>192.168.30.0/24"]
+    FW -. "Pendiente de configurar" .-> BK["BACKUP<br/>192.168.40.0/24"]
+    MG --> DC["DC01 / AD DS + DNS<br/>192.168.20.11 (previsto)"]
+    MG --> DHCP["DHCP01<br/>192.168.20.10"]
+    CL --> CLIENT["Equipo cliente (pendiente)"]
+    DMZ --> WEB["Servidor web (previsto)"]
+    MG --> DB["MySQL (previsto)"]
+    BK --> BACK["Servidor de backup (previsto)"]
+```
 
 [↑ Volver al índice](../README.md#1-índice)
 
 ### b. Mapa físico
 
-Aquí pondremos el diagrama.
+La infraestructura se ejecuta en un ordenador físico que utiliza Oracle VirtualBox. Las máquinas virtuales se conectan mediante adaptadores de red virtuales:
+
+- **WAN:** Adaptador 1 de pfSense conectado a NAT de VirtualBox.
+- **GESTIÓN:** Adaptador Host-Only compartido por pfSense y los servidores internos.
+- **CLIENTES, DMZ y BACKUP:** redes internas previstas para separar los equipos cliente, el servidor web y las copias de seguridad.
+
+En la fase actual se ha comprobado el acceso desde el ordenador físico a pfSense a través del adaptador Host-Only. Las otras redes se deben documentar con capturas cuando se creen y conecten.
 
 [↑ Volver al índice](../README.md#1-índice)
 
 ### c. Mapa lógico
 
-Aquí pondremos el mapa lógico.
+| Zona | Red / máscara | Puerta de enlace pfSense | Equipos o servicios | Estado |
+|---|---|---|---|---|
+| WAN | Dirección dinámica de VirtualBox NAT | Asignada por NAT | Conexión exterior | Configurada |
+| GESTIÓN | 192.168.20.0/24 | 192.168.20.1 | DHCP01 .10; DC01/DNS .11 | En configuración |
+| CLIENTES | 192.168.10.0/24 | 192.168.10.1 | Equipos cliente | Pendiente |
+| DMZ | 192.168.30.0/24 | 192.168.30.1 | Servidor web | Pendiente |
+| BACKUP | 192.168.40.0/24 | 192.168.40.1 | Servidor de copias | Pendiente |
 
+Los servidores tendrán direcciones estáticas. El ámbito DHCP de CLIENTES asignará direcciones de **192.168.10.100 a 192.168.10.200**. Como el servidor DHCP está en GESTIÓN y los clientes en otra subred, se necesitará DHCP Relay en pfSense cuando la interfaz CLIENTES esté creada.
 
----
+Las rutas internas se generarán al configurar las interfaces correspondientes en pfSense. No se indican rutas estáticas adicionales porque todavía no se ha documentado que sean necesarias.
 
 [↑ Volver al índice](../README.md#1-índice)
 
@@ -277,7 +333,11 @@ Aquí pondremos el mapa lógico.
 
 ### d. Diseño
 
-Aquí pondremos el diseño.
+El diseño visual de NovaTech se ha trabajado en Figma. Se puede consultar el archivo del proyecto desde este enlace:
+
+[Ver el diseño de NovaTech en Figma](https://www.figma.com/design/PxMAjdW4qr5AVm0PDkqlrd/Novatech-proyecto-Bhavit-i-Eeman?node-id=0-1)
+
+Para completar este apartado de la memoria, falta incorporar una breve explicación de la estructura de la página, los colores, la tipografía y los elementos principales del diseño.
 
 [↑ Volver al índice](../README.md#1-índice)
 
@@ -289,16 +349,15 @@ Aquí pondremos el diseño.
 
 ### f. Mapa de navegabilidad
 
-Aquí pondremos el mapa de navegabilidad.
+**Pendiente de incorporar:** añadir el diagrama que muestre las páginas de NovaTech y las relaciones de navegación entre la página principal, el catálogo, los detalles de producto, el asistente de recomendaciones y el carrito.
 
 [↑ Volver al índice](../README.md#1-índice)
 
 ### g. Base de datos
 
-Aquí pondremos la base de datos.
+**Pendiente de incorporar:** añadir el diagrama entidad-relación o el modelo de tablas de MySQL, con las entidades principales y sus relaciones. La memoria no debe indicar que la base de datos está implementada hasta que exista una prueba de instalación y consulta.
 
 
----
 
 [↑ Volver al índice](../README.md#1-índice)
 
@@ -347,7 +406,7 @@ En este diseño, DHCP se ejecutará en un Windows Server independiente. Por eso 
 
 ##### 5.4. DHCP Relay
 
-En una fase posterior, pfSense reenviará las peticiones DHCP de CLIENTES al servidor DHCP de Windows situado en GESTIÓN.
+En una fase posterior, pfSense reenviará las peticiones DHCP de CLIENTES al servidor Windows DHCP01 (**192.168.20.10**) situado en GESTIÓN. Para activar DHCP Relay, el servicio DHCP Server de pfSense debe estar desactivado en todas las interfaces.
 
 #### 6. Instalación
 
@@ -779,23 +838,24 @@ La VM de AD DS/DNS ya existía antes de preparar pfSense. La adaptación y verif
 
 #### 1. Introducción al servicio
 
-En NovaTech utilizamos DHCP para asignar automáticamente direcciones IP y otros parámetros de red a los equipos que se conectan a la infraestructura.
+En NovaTech utilizamos DHCP para asignar automáticamente direcciones IP y otros parámetros de red a los equipos cliente.
 
-El servicio DHCP está instalado en una máquina virtual independiente con Windows Server 2022, ubicada en la red GESTIÓN.
+La máquina virtual **NOVATECH_DHCP** tiene Windows Server 2022, está conectada a GESTIÓN y aparece en las capturas con la dirección estática **192.168.20.10**. El rol DHCP está instalado, pero aún falta completar su configuración posterior, autorizar el servidor en el dominio y crear el ámbito de CLIENTES.
 
 #### 2. ¿Qué es DHCP?
 
-DHCP significa *Dynamic Host Configuration Protocol*. Es un protocolo que permite asignar automáticamente a los dispositivos una dirección IP, una máscara de subred, una puerta de enlace, servidores DNS y un sufijo DNS.
+DHCP significa *Dynamic Host Configuration Protocol*. Es un protocolo que asigna automáticamente a los dispositivos una dirección IP, una máscara de subred, una puerta de enlace, servidores DNS y un sufijo DNS.
 
 #### 3. ¿Por qué es necesario en NovaTech?
 
-DHCP evita tener que configurar manualmente cada equipo cliente. Reduce errores de configuración y facilita la administración de la red.
+DHCP evita configurar manualmente cada ordenador cliente. Reduce errores y facilita la administración de la red.
 
-En NovaTech, el servidor DHCP estará en GESTIÓN y asignará direcciones a los equipos de CLIENTES.
+En NovaTech el servidor DHCP se encuentra en GESTIÓN (**192.168.20.10**) y entregará direcciones a los equipos de CLIENTES (**192.168.10.0/24**). Como el servidor y los clientes están en subredes distintas, necesitaremos configurar DHCP Relay en pfSense.
 
 #### 4. ¿Dónde hay información oficial?
 
 - [Microsoft Learn – Instalar y configurar DHCP Server](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
+- [Microsoft Learn – Eventos del servidor DHCP](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/dhcp-server-events)
 - [Netgate – DHCP Relay en pfSense](https://docs.netgate.com/pfsense/en/latest/services/dhcp/relay.html)
 
 #### 5. Extras
@@ -809,15 +869,15 @@ En NovaTech, el servidor DHCP estará en GESTIÓN y asignará direcciones a los 
 
 ##### 5.2. Ámbito DHCP
 
-Un ámbito DHCP define el rango de direcciones que el servidor puede asignar a los clientes de una subred.
+Un ámbito DHCP define la subred y el rango de direcciones que el servidor puede asignar a los clientes. Para NovaTech crearemos un ámbito IPv4 llamado **NOVATECH-CLIENTES**.
 
 ##### 5.3. DHCP Relay
 
-El servidor DHCP está en GESTIÓN (**192.168.20.10**) y los clientes estarán en CLIENTES (**192.168.10.0/24**). Como son redes distintas, pfSense deberá reenviar las peticiones DHCP mediante DHCP Relay.
+Las solicitudes DHCP de los clientes son mensajes de difusión (*broadcast*) y normalmente no atraviesan routers. pfSense tendrá que recibirlas en la interfaz CLIENTES y reenviarlas al servidor DHCP **192.168.20.10**.
 
-En pfSense no se debe ejecutar DHCP Server y DHCP Relay simultáneamente en la misma interfaz.
+**Importante:** pfSense no permite usar DHCP Server y DHCP Relay al mismo tiempo. Antes de activar DHCP Relay se debe desactivar el servidor DHCP de pfSense en todas las interfaces.
 
-#### 6. Instalación
+#### 6. Instalación y configuración
 
 ##### 6.1. Detalles de la máquina virtual (comprobados con las capturas)
 
@@ -826,159 +886,167 @@ En pfSense no se debe ejecutar DHCP Server y DHCP Relay simultáneamente en la m
 | Nombre en VirtualBox | NOVATECH_DHCP |
 | Sistema operativo | Windows Server 2022 (64-bit) |
 | RAM | 2048 MB |
-| CPU | No se distingue en las capturas aportadas |
+| CPU | No se distingue en las capturas |
 | Disco virtual | 40 GB |
 | Adaptador de red | Adaptador 1: Host-Only, conectado a GESTIÓN |
-| Nombre del servidor mostrado en Server Manager | DHCP01 |
+| Nombre mostrado en Server Manager | DHCP01 |
 | Dirección IPv4 | 192.168.20.10 |
 | Máscara | 255.255.255.0 |
 | Puerta de enlace | 192.168.20.1 |
 | DNS preferido | 192.168.20.11 |
-| Dominio | Pendiente de comprobar con una captura actual |
+| Dominio | Pendiente de comprobar |
 
-Los valores de RAM, disco y adaptador se han tomado de la información visible de VirtualBox. La dirección IP y la puerta de enlace se contrastan con la ventana de propiedades IPv4. La captura de Server Manager muestra el servidor **DHCP01** con la IP **192.168.20.10**.
+La captura de configuración IPv4 confirma la IP, la máscara, la puerta de enlace y el DNS. La captura de VirtualBox confirma 2048 MB de RAM, 40 GB de disco y el adaptador Host-Only. No se inventa el número de CPU porque no se ve en las imágenes.
 
-##### 6.2. Pasos a seguir
+##### 6.2. Pasos de configuración
 
-###### Paso 1. Crear y configurar la máquina virtual
+###### Paso 1. Comprobar el nombre y la configuración del servidor
 
-La máquina **NOVATECH_DHCP** está creada y aparece en ejecución en VirtualBox. En las capturas se observan **2048 MB de RAM**, un disco virtual de **40 GB** y un adaptador Host-Only conectado a la red GESTIÓN.
-
-###### Paso 2. Cambiar el nombre del servidor
-
-El Administrador del servidor identifica el equipo como **DHCP01**. Se debe mantener ese nombre y comprobarlo en el propio servidor con:
-
-```cmd
-hostname
-```
-
-Hay una captura anterior de `ipconfig` que todavía muestra el nombre `WIN-NIH7CFVB550`. Se conserva como incidencia/evidencia anterior, pero no se usa como prueba del nombre actual DHCP01.
-
-###### Paso 3. Configurar la IP estática
-
-Abrir **Windows + R > ncpa.cpl**, entrar en las propiedades IPv4 del adaptador Ethernet y configurar:
-
-| Parámetro | Valor |
-|---|---|
-| IP | 192.168.20.10 |
-| Máscara | 255.255.255.0 |
-| Gateway | 192.168.20.1 |
-| DNS preferido | 192.168.20.11 |
-| DNS alternativo | Vacío |
-
-La captura de propiedades IPv4 muestra estos valores. El servidor DHCP debe conservar una dirección estática para que pfSense y los demás equipos puedan localizarlo.
-
-Comprobar el nombre y la configuración actual:
+En DHCP01 abrir **Símbolo del sistema (CMD)** y ejecutar:
 
 ```cmd
 hostname
 ipconfig /all
+```
+
+El nombre actual esperado es **DHCP01**. Una captura anterior muestra el nombre **WIN-NIH7CFVB550**, por lo que hay que comprobar cuál es el nombre actual antes de seguir. En **Administrador del servidor > Servidor local** también se puede comprobar el nombre del equipo y el dominio.
+
+La tarjeta Ethernet debe conservar estos valores:
+
+| Parámetro | Valor |
+|---|---|
+| Dirección IP | 192.168.20.10 |
+| Máscara | 255.255.255.0 |
+| Puerta de enlace | 192.168.20.1 |
+| DNS preferido | 192.168.20.11 |
+| DNS alternativo | Vacío |
+
+La opción «Obtener una dirección IP automáticamente» debe permanecer desactivada porque DHCP01 necesita IP estática.
+
+Comprobar conectividad:
+
+```cmd
 ping 192.168.20.1
 ping 192.168.20.11
+nslookup novatech.test 192.168.20.11
 ```
 
-DC01 debe estar encendido para responder al segundo ping.
+El primer ping comprueba pfSense GESTIÓN. El segundo y el nslookup requieren que DC01/DNS esté encendido y accesible.
 
-###### Paso 4. Unir DHCP01 al dominio
+###### Paso 2. Comprobar la pertenencia al dominio
 
-Con DC01 encendido, abrir **Server Manager > Local Server > Computer Name > Change**.
+En **Administrador del servidor > Servidor local**, localizar el campo **Dominio**.
 
-Seleccionar Domain e introducir **novatech.test**. Introducir credenciales autorizadas del dominio y reiniciar DHCP01.
+- Si aparece **novatech.test**, el servidor ya pertenece al dominio y se puede continuar.
+- Si aparece **WORKGROUP**, unirlo al dominio: hacer clic en el nombre del equipo o en **Grupo de trabajo > Cambiar**, seleccionar **Dominio**, escribir `novatech.test`, introducir credenciales autorizadas y reiniciar cuando Windows lo solicite.
 
-**Estado:** todavía no hay una captura que demuestre la unión de DHCP01 al dominio. Se debe realizar y documentar esta comprobación antes de marcarla como terminada.
+No volver a crear el dominio ni promocionar DHCP01 como controlador de dominio. El controlador de dominio es la máquina AD DS/DNS.
 
-###### Paso 5. Instalar el rol DHCP y completar su configuración posterior
+###### Paso 3. Completar la configuración posterior del rol DHCP
 
-Las capturas del Panel de Server Manager y de la consola DHCP muestran que el rol **DHCP** aparece instalado.
+En el Administrador del servidor, hacer clic en la bandera amarilla de notificaciones y abrir la opción **Completar configuración de DHCP** o **Más…**.
 
-Sin embargo, la pantalla de DHCP muestra una advertencia amarilla: **“Requiere configuración para Servidor DHCP en DHCP01”**. También aparecen eventos con los identificadores **10020, 1035 y 1036**.
+Cuando se abra el asistente de configuración posterior:
 
-Por tanto, el rol está instalado, pero estas capturas no demuestran que la configuración posterior esté terminada ni que el servicio DHCP esté listo para asignar direcciones. Hay que abrir **Más…** en la advertencia y revisar el detalle de los eventos antes de continuar.
+1. Comprobar que el servidor indicado es **DHCP01**.
+2. Utilizar una cuenta del dominio con permisos suficientes para crear los grupos de seguridad DHCP y autorizar el servidor (por ejemplo, una cuenta autorizada de administración del dominio).
+3. Ejecutar **Confirmar / Commit** para crear los grupos locales DHCP y registrar el servidor en Active Directory.
+4. Esperar al resultado del asistente y cerrar.
 
-###### Paso 6. Autorizar el servidor DHCP
+Si aparece un error, no repetir el asistente sin revisar el mensaje completo. Abrir **Visor de eventos > Registros de aplicaciones y servicios > Microsoft > Windows > DHCP-Server** y revisar la pestaña **General** de los eventos 1035 y 1036.
 
-Cuando el servidor esté unido al dominio, abrir **Server Manager > Tools > DHCP**.
+- **1035:** Windows no pudo crear o localizar el grupo local **DHCP Users**.
+- **1036:** Windows no pudo crear o localizar el grupo local **DHCP Administrators**.
+- **10020:** advertencia del servicio **DHCPv6** sobre una dirección IPv6 dinámica; no es, por sí sola, un error del ámbito IPv4 de CLIENTES.
 
-Expandir DHCP01, hacer clic derecho sobre su nombre y seleccionar **Authorize**. Actualizar la consola.
+Las capturas actuales muestran estos eventos, pero no muestran el texto completo ni el código de error. Por eso todavía no se puede afirmar cuál es la causa concreta. Después de corregir cualquier error, volver a abrir la notificación y comprobar si la configuración posterior se completa.
 
-También se puede comprobar en PowerShell como administrador:
+###### Paso 4. Comprobar que DHCP está autorizado
 
-```powershell
-Get-DhcpServerInDC
-```
+Abrir **Administrador del servidor > Herramientas > DHCP**.
 
-Debe aparecer DHCP01 con la IP **192.168.20.10**.
+En la consola DHCP:
 
-**Estado:** pendiente de evidencia. Las capturas actuales no demuestran que el servidor ya esté autorizado.
+1. Expandir el servidor **DHCP01**.
+2. Si el servidor aparece con una flecha roja o sin autorización, hacer clic derecho sobre **DHCP01**.
+3. Seleccionar **Autorizar**.
+4. Esperar unos segundos y hacer clic en **Actualizar**.
 
-###### Paso 7. Crear el ámbito de CLIENTES
+El servidor debe aparecer autorizado. En un dominio de Active Directory, un servidor DHCP no autorizado no debe entregar concesiones a los clientes.
 
-En DHCP Manager:
+###### Paso 5. Crear el ámbito IPv4 NOVATECH-CLIENTES
 
-1. Expandir DHCP01.
-2. Hacer clic derecho en IPv4.
-3. Seleccionar **New Scope**.
-4. Nombre: **NOVATECH-CLIENTES**.
-5. Inicio: **192.168.10.100**.
-6. Final: **192.168.10.200**.
-7. Máscara: **255.255.255.0**.
-8. Duración prevista: 8 días.
+En la consola DHCP:
 
-**Estado:** pendiente. Las capturas actuales todavía no muestran el ámbito.
+1. Expandir **DHCP01**.
+2. Hacer clic derecho sobre **IPv4**.
+3. Seleccionar **Ámbito nuevo…**.
+4. En **Nombre del ámbito**, escribir **NOVATECH-CLIENTES**.
+5. En la descripción, escribir: **Direcciones automáticas para la red CLIENTES de NovaTech (192.168.10.0/24)**.
+6. Pulsar **Siguiente**.
 
-###### Paso 8. Configurar las opciones del ámbito
+En **Intervalo de direcciones IP**, introducir:
 
-| Opción | Valor |
+| Campo | Valor |
 |---|---|
-| Router / Default Gateway | 192.168.10.1 |
-| DNS Server | 192.168.20.11 |
-| DNS Domain Name | novatech.test |
+| Dirección IP inicial | 192.168.10.100 |
+| Dirección IP final | 192.168.10.200 |
+| Longitud | 24 |
+| Máscara | 255.255.255.0 |
 
-Activar el ámbito al finalizar.
+Pulsar **Siguiente**.
 
-**Importante:** el ámbito puede estar creado y activado sin que todavía aparezcan concesiones. Las concesiones se verán cuando CLIENTES, DHCP Relay y un equipo cliente estén configurados.
+En **Agregar exclusiones y retraso**, no añadir exclusiones, porque el rango ya empieza en **.100** y no incluye la puerta de enlace ni las direcciones reservadas para servidores. Pulsar **Siguiente**.
 
-#### 7. Capturas DHCP
+En **Duración de la concesión**, introducir **8 días**, **0 horas** y **0 minutos**. Pulsar **Siguiente**.
 
-Las siguientes imágenes se han añadido a la documentación del proyecto y corresponden a las seis capturas compartidas.
+En **Configurar opciones DHCP**, seleccionar **Sí, deseo configurar estas opciones ahora** y pulsar **Siguiente**.
 
-##### 7.1. Máquina virtual en VirtualBox
+###### Paso 6. Configurar las opciones del ámbito
 
-Se observa la máquina **NOVATECH_DHCP**, Windows Server 2022 (64-bit), con **2048 MB de RAM**, disco virtual de **40 GB** y adaptador Host-Only.
+En **Enrutador (puerta de enlace predeterminada)** introducir:
 
-<img width="1081" height="754" alt="Imagen de ChatGPT 19 dic 2026, 14_05_19" src="https://github.com/user-attachments/assets/c74ae8a1-44ed-474c-91aa-29fb81c1450d" />
+`192.168.10.1`
 
+Pulsar **Agregar** y después **Siguiente**.
 
-##### 7.2. Configuración IPv4 estática
+En **Nombre de dominio y servidores DNS**:
 
-La tarjeta Ethernet utiliza **192.168.20.10/24**, puerta de enlace **192.168.20.1** y DNS preferido **192.168.20.11**.
+- **Dominio principal:** `novatech.test`
+- **Dirección IP del servidor DNS:** `192.168.20.11`
 
-<img width="509" height="439" alt="image" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5" />
+Pulsar **Agregar** y comprobar que la dirección aparece en la lista. Después pulsar **Siguiente**.
 
-<img width="389" height="342" alt="image" src="https://github.com/user-attachments/assets/84e1b8ab-984c-42bc-97ea-237c5cb5b154" />
+En **Servidores WINS**, no añadir nada porque NovaTech no utiliza WINS. Pulsar **Siguiente**.
 
-##### 7.3. Panel de Server Manager
+En **Activar ámbito**, seleccionar **Sí, deseo activar este ámbito ahora** y pulsar **Siguiente > Finalizar**.
 
-El panel muestra el rol DHCP instalado en el servidor.
+###### Paso 7. Comprobar el ámbito creado
 
-<img width="506" height="418" alt="image" src="https://github.com/user-attachments/assets/fcf44d38-b4d0-4c81-b0ef-ad6bc286ebcb" />
+En la consola DHCP expandir:
 
-##### 7.4. Servidor en la lista de administración
+**DHCP01 > IPv4 > NOVATECH-CLIENTES**
 
-Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado en línea.
+Comprobar lo siguiente:
 
-<img width="527" height="273" alt="image" src="https://github.com/user-attachments/assets/86c53685-5f3e-45ae-9103-5417710c7f51" />
+- En **Grupo de direcciones**, aparece el rango **192.168.10.100–192.168.10.200**.
+- En **Opciones de ámbito**, aparecen:
+  - **003 Router:** 192.168.10.1
+  - **006 Servidores DNS:** 192.168.20.11
+  - **015 Nombre de dominio DNS:** novatech.test
+- El ámbito aparece activado.
 
+Un ámbito puede estar creado y activado sin mostrar todavía concesiones. Las concesiones aparecerán cuando esté conectada la red CLIENTES, configurado DHCP Relay y encendido un cliente configurado para obtener IP automáticamente.
 
-##### Evidencia anterior que debe revisarse
+###### Paso 8. Preparar la prueba final con un cliente
 
-La salida de `ipconfig` muestra la dirección **192.168.20.10**, pero el nombre de host que aparece es **WIN-NIH7CFVB550**, no **DHCP01**. Puede corresponder a una captura anterior al cambio de nombre. Se conserva como incidencia y debe sustituirse por una captura nueva de `hostname` e `ipconfig /all` cuando se confirme el nombre actual.
+Este paso se realizará cuando esté configurada la interfaz CLIENTES de pfSense y DHCP Relay:
 
+- Interfaz CLIENTES de pfSense: **192.168.10.1/24**.
+- DHCP Relay: interfaz de bajada **CLIENTES** y servidor de destino **192.168.20.10**.
+- Adaptador de red del cliente: conectado a la red CLIENTES y con IPv4 automática.
 
-
-#### 8. Prueba final prevista
-
-Cuando se configure CLIENTES y DHCP Relay, en el equipo cliente se ejecutará:
+En el cliente ejecutar:
 
 ```cmd
 ipconfig /release
@@ -986,52 +1054,122 @@ ipconfig /renew
 ipconfig /all
 ```
 
-Se comprobará que recibe una IP del rango **192.168.10.100–192.168.10.200**, gateway **192.168.10.1**, DNS **192.168.20.11** y sufijo **novatech.test**.
+El resultado esperado será una dirección entre **192.168.10.100 y 192.168.10.200**, máscara **255.255.255.0**, gateway **192.168.10.1**, DNS **192.168.20.11** y sufijo **novatech.test**.
 
-En DHCP Manager se comprobará la concesión dentro de **Address Leases**.
+En DHCP Manager, abrir el ámbito y **Concesiones de direcciones** para comprobar que aparece la IP entregada al cliente.
+
+#### 7. Capturas DHCP
+
+Las siguientes capturas muestran el estado real de la VM, su dirección estática y la instalación del rol. La captura con el nombre antiguo se conserva como evidencia previa, no como prueba del nombre actual.
+
+##### 7.1. Máquina virtual en VirtualBox
+
+Se observa la máquina **NOVATECH_DHCP**, Windows Server 2022 (64-bit), con **2048 MB de RAM**, disco virtual de **40 GB** y adaptador Host-Only.
+
+<img width="1081" alt="Máquina virtual NOVATECH_DHCP en VirtualBox: 2048 MB de RAM, disco de 40 GB y adaptador Host-Only" src="https://github.com/user-attachments/assets/c74ae8a1-44ed-474c-91aa-29fb81c1450d" />
+
+##### 7.2. Configuración IPv4 estática
+
+La ventana de propiedades IPv4 muestra **192.168.20.10/24**, puerta de enlace **192.168.20.1** y DNS preferido **192.168.20.11**.
+
+<img width="389" alt="Propiedades IPv4 del servidor DHCP01: IP estática 192.168.20.10, gateway 192.168.20.1 y DNS 192.168.20.11" src="https://github.com/user-attachments/assets/84e1b8ab-984c-42bc-97ea-237c5cb5b154" />
+
+##### 7.3. Comprobación anterior mediante ipconfig
+
+La salida de `ipconfig /all` muestra la dirección **192.168.20.10**, máscara **255.255.255.0**, gateway **192.168.20.1** y DNS **192.168.20.11**. Sin embargo, también muestra el hostname **WIN-NIH7CFVB550**. Esta captura es anterior o no coincide con el nombre DHCP01 que aparece en Server Manager; hay que obtener una nueva captura después de comprobar `hostname`.
+
+<img width="509" alt="Captura previa de ipconfig: configuración IP correcta, pero hostname WIN-NIH7CFVB550 pendiente de comprobar" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5" />
+
+##### 7.4. Panel de Server Manager
+
+El panel muestra el rol DHCP instalado en el servidor.
+
+<img width="506" alt="Panel de Server Manager con el rol DHCP instalado" src="https://github.com/user-attachments/assets/fcf44d38-b4d0-4c81-b0ef-ad6bc286ebcb" />
+
+##### 7.5. Servidor en la lista de administración
+
+Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado en línea.
+
+<img width="527" alt="Lista de todos los servidores: DHCP01 en línea con IPv4 192.168.20.10" src="https://github.com/user-attachments/assets/86c53685-5f3e-45ae-9103-5417710c7f51" />
+
+##### 7.6. Advertencia de configuración posterior del rol DHCP
+
+La consola DHCP muestra la advertencia **«Requiere configuración para Servidor DHCP en DHCP01»**. También aparecen eventos 1035, 1036 y 10020. Es evidencia de que se debe revisar y completar la configuración posterior, no de que el ámbito ya esté creado.
+
+![Advertencia de configuración posterior del rol DHCP y eventos visibles](capturas/DHCP/DHCP-01-install-warning.webp)
+
+#### 8. Prueba final prevista
+
+La prueba final solo se podrá realizar cuando existan la interfaz CLIENTES de pfSense, DHCP Relay y un equipo cliente conectado a esa red.
+
+En el equipo cliente ejecutar:
+
+```cmd
+ipconfig /release
+ipconfig /renew
+ipconfig /all
+```
+
+Se comprobará que recibe una IP del rango **192.168.10.100–192.168.10.200**, gateway **192.168.10.1**, DNS **192.168.20.11** y sufijo **novatech.test**. En DHCP Manager se comprobará la concesión en **Concesiones de direcciones**.
 
 #### 9. Estado actual
 
-| Elemento | Estado según las capturas |
+| Elemento | Estado demostrado por las capturas |
 |---|---|
 | VM NOVATECH_DHCP | Creada y en ejecución |
-| Windows Server 2022 | Se observa Server Manager |
+| Windows Server 2022 | Server Manager abierto |
 | RAM / disco | 2048 MB / 40 GB |
-| Red Host-Only | Visible en VirtualBox |
-| IP estática | 192.168.20.10/24, gateway 192.168.20.1, DNS 192.168.20.11|
+| Adaptador | Host-Only |
+| IP estática | 192.168.20.10/24 |
+| Gateway / DNS | 192.168.20.1 / 192.168.20.11 |
+| Nombre DHCP01 | Aparece en Server Manager; falta confirmar con un `hostname` actual |
 | Rol DHCP | Instalado |
-| Unión al dominio |  |
-| Autorización DHCP |  |
-| Ámbito NOVATECH-CLIENTES |  |
-| DHCP Relay |  |
-| Concesión a un cliente |  |
+| Configuración posterior del rol | Advertencia pendiente en la captura |
+| Eventos 1035 / 1036 | Errores de creación o localización de los grupos locales DHCP; revisar el código de error completo |
+| Evento 10020 | Advertencia del servicio DHCPv6 sobre IPv6 dinámica |
+| Pertenencia al dominio | Pendiente de comprobar |
+| Autorización en Active Directory | Pendiente de comprobar |
+| Ámbito NOVATECH-CLIENTES | Pendiente |
+| DHCP Relay en pfSense | Pendiente |
+| Concesión a un cliente | Pendiente |
 
 #### 10. Incidencias
 
-**Incidencia 1. 
+**Incidencia 1. Configuración posterior del rol DHCP pendiente**
 
-**Incidencia 2.
+Server Manager muestra **«Requiere configuración para Servidor DHCP en DHCP01»**. Se debe ejecutar el asistente de configuración posterior una vez comprobada la pertenencia al dominio y usar una cuenta con permisos suficientes.
 
+**Incidencia 2. Eventos 1035 y 1036**
 
+Microsoft identifica el evento **1035** con la imposibilidad de crear o localizar el grupo local **DHCP Users**, y el evento **1036** con el grupo local **DHCP Administrators**. Para encontrar la causa concreta se debe abrir cada evento en el Visor de eventos y copiar el texto de la pestaña **General** y el código de error de **Detalles**. No se debe aplicar una solución sin conocer ese código.
 
+**Incidencia 3. Evento 10020**
+
+El evento **10020** corresponde a DHCPv6 e indica que el servidor tiene al menos una dirección IPv6 dinámica. Es una advertencia relacionada con DHCPv6; no demuestra por sí sola un fallo del ámbito IPv4 de CLIENTES.
+
+**Incidencia 4. Nombre de equipo distinto en una captura**
+
+Una captura anterior de `ipconfig /all` muestra **WIN-NIH7CFVB550**, mientras que Server Manager muestra **DHCP01**. Se debe ejecutar `hostname` y obtener una captura actual para confirmar el nombre configurado.
+
+**Nota de red:** DHCP01 utiliza una IP estática. Que `ipconfig /all` indique **DHCP habilitado: No** es correcto para este servidor y no significa que el rol DHCP esté desactivado.
 
 [↑ Volver al índice](../README.md#1-índice)
 
 ### k. Apache
 
-Aquí explicaremos Apache.
+Apache será el servidor web previsto para alojar la aplicación NovaTech. Se instalará en una máquina virtual Ubuntu Server situada en la red DMZ. **Pendiente:** instalación, configuración del sitio web y prueba de acceso desde CLIENTES.
 
 [↑ Volver al índice](../README.md#1-índice)
 
 ### l. Firewall
 
-Aquí explicaremos el firewall.
+pfSense será el firewall y router de NovaTech. La instalación de pfSense CE 2.9.2 y la conexión inicial WAN/GESTIÓN están documentadas en el apartado **h. pfSense**. **Pendiente:** completar el asistente, cambiar la contraseña administrativa, añadir las interfaces restantes y definir/probar las reglas de firewall.
 
 [↑ Volver al índice](../README.md#1-índice)
 
 ### m. Copias de seguridad
 
-Aquí explicaremos las copias.
+El proyecto prevé realizar copias de seguridad de los archivos y de la base de datos mediante herramientas como rsync, mysqldump y cron, según el servidor que finalmente se utilice. **Pendiente:** instalar las herramientas, programar las tareas y probar una restauración.
 
 
 ---
@@ -1040,7 +1178,11 @@ Aquí explicaremos las copias.
 
 ## 9. Conclusiones
 
-Aquí escribiremos las conclusiones.
+NovaTech plantea una tienda online de productos informáticos y una infraestructura que separa las redes de gestión, clientes, DMZ y copias de seguridad.
+
+En las evidencias actuales se ha instalado pfSense CE 2.9.2 y se ha comprobado su conectividad inicial con GESTIÓN. También se ha creado la máquina virtual NOVATECH_DHCP, se ha configurado su IP estática y se ha instalado el rol DHCP.
+
+La infraestructura todavía no está terminada: falta completar el asistente de pfSense, finalizar la configuración posterior de DHCP, autorizar DHCP01 en Active Directory, crear y activar el ámbito de CLIENTES, configurar DHCP Relay y comprobar una concesión real desde un equipo cliente. Los servicios web, base de datos y copias de seguridad también se documentarán cuando se implementen y prueben.
 
 
 ---
@@ -1048,6 +1190,17 @@ Aquí escribiremos las conclusiones.
 [↑ Volver al índice](../README.md#1-índice)
 
 ## 10. Bibliografía
+
+- [Figma – Guía de Auto Layout](https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma)
+- [Figma – Layers 101](https://help.figma.com/hc/en-us/articles/26584819173271-Layers-101-Get-started-with-layers)
+- [Figma – Figma Design para principiantes](https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-Design-for-beginners-2025)
+- [MySQL Workbench – SQL Editor Preferences](https://dev.mysql.com/doc/workbench/en/wb-preferences-sql-editor.html)
+- [Microsoft Learn – Instalar y configurar DHCP Server](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
+- [Microsoft Learn – Eventos del servidor DHCP](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/dhcp-server-events)
+- [Netgate – DHCP Relay en pfSense](https://docs.netgate.com/pfsense/en/latest/services/dhcp/relay.html)
+- [Netgate – Documentación de pfSense](https://docs.netgate.com/pfsense/en/latest/)
+
+[↑ Volver al índice](../README.md#1-índice)
 
 https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma
 
