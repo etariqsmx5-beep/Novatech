@@ -517,15 +517,42 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 <img width="774" height="475" alt="image6" src="https://github.com/user-attachments/assets/c63c2e71-9f53-4b80-a2a8-875e1bfe3755" />
 
 - PFSENSE-02-adapters.png: WAN NAT y GESTIÓN Host-Only.
+  
+<img width="796" height="504" alt="image" src="https://github.com/user-attachments/assets/a3b5071a-a37e-4164-b847-0f0bfbdd2e41" />
+
+
+<img width="959" height="492" alt="image" src="https://github.com/user-attachments/assets/e9d36149-0305-4a29-b0cb-b6d02f779906" />
+
+
 - PFSENSE-03-wan-dhcp.png: WAN en DHCP.
+
+
+
+
 - PFSENSE-04-lan-gestion.png: LAN 192.168.20.1/24 y DHCPD desactivado.
+
+
 - PFSENSE-05-install-ce.png: selección de Install CE.
+
+
 - PFSENSE-06-version-2.9.2.png: versión instalada.
+
+
 - PFSENSE-07-zfs-gpt.png: sistema de archivos y particiones seleccionados.
+
+
 - PFSENSE-08-console-interfaces.png: consola con WAN y LAN.
+
+
 - PFSENSE-09-hostonly-ip.png: Host-Only del portátil en 192.168.20.254.
+
+
 - PFSENSE-10-ping.png: ping correcto a 192.168.20.1.
+
+
 - PFSENSE-11-login.png: inicio de sesión web.
+
+
 - PFSENSE-12-setup-wizard.png: primera pantalla del asistente; falta nueva captura de su finalización.
 
 ## 8. Resultado actual
