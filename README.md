@@ -515,72 +515,72 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 - PFSENSE-01-vm-settings.png: recursos de la máquina.
 
-<img width="774" height="475" alt="image6" src="https://github.com/user-attachments/assets/c63c2e71-9f53-4b80-a2a8-875e1bfe3755" />
+<img width="774" alt="Máquina virtual NOVATECH_PFSENSE: recursos, captura 1 de 2" src="https://github.com/user-attachments/assets/c63c2e71-9f53-4b80-a2a8-875e1bfe3755" />
 
-<img width="361" height="224" alt="image29" src="https://github.com/user-attachments/assets/2a93b170-cf8e-4764-9185-4774951b651f" />
+<img width="361" alt="Máquina virtual NOVATECH_PFSENSE: detalles de configuración, captura 2 de 2" src="https://github.com/user-attachments/assets/2a93b170-cf8e-4764-9185-4774951b651f" />
 
 - PFSENSE-02-adapters.png: WAN NAT y GESTIÓN Host-Only.
   
-<img width="796" height="504" alt="image" src="https://github.com/user-attachments/assets/a3b5071a-a37e-4164-b847-0f0bfbdd2e41" />
+<img width="796" alt="Adaptador de red NAT para la interfaz WAN de pfSense" src="https://github.com/user-attachments/assets/a3b5071a-a37e-4164-b847-0f0bfbdd2e41" />
 
-<img width="959" height="492" alt="image" src="https://github.com/user-attachments/assets/e9d36149-0305-4a29-b0cb-b6d02f779906" />
+<img width="959" alt="Adaptador de red Host-Only para la red GESTIÓN" src="https://github.com/user-attachments/assets/e9d36149-0305-4a29-b0cb-b6d02f779906" />
 
 
 - PFSENSE-03-wan-dhcp.png: WAN en DHCP.
 
-<img width="458" height="366" alt="image27" src="https://github.com/user-attachments/assets/b3da60c4-1dc0-4a8b-a08f-9888d7e4c207" />
+<img width="458" alt="Configuración WAN de pfSense en DHCP, captura 1 de 3" src="https://github.com/user-attachments/assets/b3da60c4-1dc0-4a8b-a08f-9888d7e4c207" />
 
-<img width="458" height="366" alt="image10" src="https://github.com/user-attachments/assets/3a8673df-94e0-433a-906c-c801493b0e6a" />
+<img width="458" alt="Configuración WAN de pfSense en DHCP, captura 2 de 3" src="https://github.com/user-attachments/assets/3a8673df-94e0-433a-906c-c801493b0e6a" />
 
-<img width="458" height="366" alt="image8" src="https://github.com/user-attachments/assets/12304706-10a2-456b-ac32-b2ad5cc98cb3" />
+<img width="458" alt="Configuración WAN de pfSense en DHCP, captura 3 de 3" src="https://github.com/user-attachments/assets/12304706-10a2-456b-ac32-b2ad5cc98cb3" />
 
 
 - PFSENSE-04-lan-gestion.png: LAN 192.168.20.1/24 y DHCPD desactivado.
 
-<img width="377" height="232" alt="image" src="https://github.com/user-attachments/assets/15a6a70c-99f0-4d40-9209-19ba669638db" />
+<img width="377" alt="Interfaz LAN de pfSense con dirección 192.168.20.1/24, captura 1 de 3" src="https://github.com/user-attachments/assets/15a6a70c-99f0-4d40-9209-19ba669638db" />
 
-<img width="398" height="262" alt="image16" src="https://github.com/user-attachments/assets/a5ee81a5-7ddf-4b9e-b1ba-e5003847f24f" />
+<img width="398" alt="Configuración de DHCPD desactivado en GESTIÓN, captura 2 de 3" src="https://github.com/user-attachments/assets/a5ee81a5-7ddf-4b9e-b1ba-e5003847f24f" />
 
-<img width="445" height="319" alt="image23" src="https://github.com/user-attachments/assets/92615134-51a0-4f29-9aa1-42df722bfd8f" />
+<img width="445" alt="Detalles de la configuración LAN de GESTIÓN, captura 3 de 3" src="https://github.com/user-attachments/assets/92615134-51a0-4f29-9aa1-42df722bfd8f" />
 
 
 - PFSENSE-05-install-ce.png: selección de Install CE.
 
-<img width="391" height="245" alt="image34" src="https://github.com/user-attachments/assets/093022a1-fd00-4aa5-a278-33cac98387c3" />
+<img width="391" alt="Instalador de pfSense con la opción Install CE seleccionada" src="https://github.com/user-attachments/assets/093022a1-fd00-4aa5-a278-33cac98387c3" />
 
 - PFSENSE-06-version-2.9.2.png: versión instalada.
 
-<img width="401" height="254" alt="image5" src="https://github.com/user-attachments/assets/b89c34d6-9a93-4b07-b874-b10778cc11e5" />
+<img width="401" alt="Versión instalada de pfSense CE 2.9.2" src="https://github.com/user-attachments/assets/b89c34d6-9a93-4b07-b874-b10778cc11e5" />
 
 - PFSENSE-07-zfs-gpt.png: sistema de archivos y particiones seleccionados.
 
-<img width="383" height="224" alt="image21" src="https://github.com/user-attachments/assets/de59a024-3d84-4d42-bb58-21857c0e20d2" />
+<img width="383" alt="Selección del sistema de archivos ZFS, captura 1 de 2" src="https://github.com/user-attachments/assets/de59a024-3d84-4d42-bb58-21857c0e20d2" />
 
-<img width="374" height="212" alt="image24" src="https://github.com/user-attachments/assets/ef6b2160-b7e3-4cfa-be1c-9a08cdbebb3c" />
+<img width="374" alt="Selección del esquema de particiones GPT, captura 2 de 2" src="https://github.com/user-attachments/assets/ef6b2160-b7e3-4cfa-be1c-9a08cdbebb3c" />
 
 - PFSENSE-08-console-interfaces.png: consola con WAN y LAN.
 
-<img width="398" height="373" alt="image15" src="https://github.com/user-attachments/assets/b99f4f3d-85c5-4a64-a9a4-b58c5231de62" />
+<img width="398" alt="Consola de pfSense con las interfaces WAN y LAN" src="https://github.com/user-attachments/assets/b99f4f3d-85c5-4a64-a9a4-b58c5231de62" />
 
 - PFSENSE-09-hostonly-ip.png: Host-Only del portátil en 192.168.20.254.
 
-<img width="703" height="323" alt="image26" src="https://github.com/user-attachments/assets/28a530de-4a09-4e90-a915-aaec70c8af94" />
+<img width="703" alt="Adaptador Host-Only del portátil, captura 1 de 2" src="https://github.com/user-attachments/assets/28a530de-4a09-4e90-a915-aaec70c8af94" />
 
-<img width="299" height="355" alt="image11" src="https://github.com/user-attachments/assets/2c538795-ea86-49d5-af0a-1ce4dccb1505" />
+<img width="299" alt="Configuración IPv4 del Host-Only del portátil en 192.168.20.254, captura 2 de 2" src="https://github.com/user-attachments/assets/2c538795-ea86-49d5-af0a-1ce4dccb1505" />
 
 - PFSENSE-10-ping.png: ping correcto a 192.168.20.1.
 
-<img width="425" height="214" alt="image36" src="https://github.com/user-attachments/assets/1b3bb488-907d-4ce5-9668-7561bd73de52" />
+<img width="425" alt="Prueba de conectividad mediante ping a 192.168.20.1" src="https://github.com/user-attachments/assets/1b3bb488-907d-4ce5-9668-7561bd73de52" />
 
 - PFSENSE-11-login.png: inicio de sesión web.
 
-<img width="557" height="484" alt="image19" src="https://github.com/user-attachments/assets/23f220af-2b4b-4f43-8f04-f5ebb72e69b7" />
+<img width="557" alt="Inicio de sesión en el panel web de pfSense, captura 1 de 2" src="https://github.com/user-attachments/assets/23f220af-2b4b-4f43-8f04-f5ebb72e69b7" />
 
-<img width="660" height="452" alt="image22" src="https://github.com/user-attachments/assets/4d401ca2-888a-4643-9bec-528e7f172a51" />
+<img width="660" alt="Inicio de sesión en el panel web de pfSense, captura 2 de 2" src="https://github.com/user-attachments/assets/4d401ca2-888a-4643-9bec-528e7f172a51" />
 
 - PFSENSE-12-setup-wizard.png: primera pantalla del asistente
 
-<img width="398" height="373" alt="image15" src="https://github.com/user-attachments/assets/db3787a0-dc1f-4b20-b5b1-54fbe6c81ee1" />
+<img width="398" alt="Primera pantalla del asistente de configuración de pfSense" src="https://github.com/user-attachments/assets/db3787a0-dc1f-4b20-b5b1-54fbe6c81ee1" />
 
 ## 8. Resultado actual
 
@@ -728,37 +728,39 @@ Resultado esperado: el nombre se resuelve a **192.168.20.11**.
 
 ## 7. Capturas DNS
 
-<img width="618" height="492" alt="image2" src="https://github.com/user-attachments/assets/cafcce82-d27a-491b-831c-8c2c254ca1e4" />
+Las capturas siguientes se conservan en el orden en que se añadieron. Se ha mantenido cada imagen original y se ha corregido su texto alternativo para identificarla mejor.
+
+<img width="618" alt="Captura de DNS 01" src="https://github.com/user-attachments/assets/cafcce82-d27a-491b-831c-8c2c254ca1e4" />
 
 
-<img width="395" height="422" alt="image12" src="https://github.com/user-attachments/assets/2c2a3d3b-7b97-4766-9b4a-aec0402324ab" />
+<img width="395" alt="Captura de DNS 02" src="https://github.com/user-attachments/assets/2c2a3d3b-7b97-4766-9b4a-aec0402324ab" />
 
 
-<img width="314" height="348" alt="image30" src="https://github.com/user-attachments/assets/8a366716-d50f-4ddd-9bb1-2585574d79d5" />
+<img width="314" alt="Captura de DNS 03" src="https://github.com/user-attachments/assets/8a366716-d50f-4ddd-9bb1-2585574d79d5" />
 
 
-<img width="449" height="350" alt="image7" src="https://github.com/user-attachments/assets/a9116867-6846-4e4f-8c60-f00a4c0e43a4" />
+<img width="449" alt="Captura de DNS 04" src="https://github.com/user-attachments/assets/a9116867-6846-4e4f-8c60-f00a4c0e43a4" />
 
 
-<img width="449" height="425" alt="image31" src="https://github.com/user-attachments/assets/e4baacb0-c663-4d04-a8af-08b8b6f89f57" />
+<img width="449" alt="Captura de DNS 05" src="https://github.com/user-attachments/assets/e4baacb0-c663-4d04-a8af-08b8b6f89f57" />
 
 
-<img width="446" height="425" alt="image33" src="https://github.com/user-attachments/assets/9bac5c1e-73af-4a7c-a9b9-aecc18ce0cd5" />
+<img width="446" alt="Captura de DNS 06" src="https://github.com/user-attachments/assets/9bac5c1e-73af-4a7c-a9b9-aecc18ce0cd5" />
 
 
-<img width="467" height="427" alt="image25" src="https://github.com/user-attachments/assets/599af7d4-a567-4342-8ff9-287bac1d13e2" />
+<img width="467" alt="Captura de DNS 07" src="https://github.com/user-attachments/assets/599af7d4-a567-4342-8ff9-287bac1d13e2" />
 
 
-<img width="461" height="251" alt="image20" src="https://github.com/user-attachments/assets/0323da01-b8b8-4d0a-8530-274d7102c5ee" />
+<img width="461" alt="Captura de DNS 08" src="https://github.com/user-attachments/assets/0323da01-b8b8-4d0a-8530-274d7102c5ee" />
 
 
-<img width="473" height="386" alt="image14" src="https://github.com/user-attachments/assets/fa02656c-f2a6-40c1-ac84-c35cfdd2dffa" />
+<img width="473" alt="Captura de DNS 09" src="https://github.com/user-attachments/assets/fa02656c-f2a6-40c1-ac84-c35cfdd2dffa" />
 
 
-<img width="490" height="254" alt="image17" src="https://github.com/user-attachments/assets/628cd3f9-df06-4dc9-bbb0-8520f40882c0" />
+<img width="490" alt="Captura de DNS 10" src="https://github.com/user-attachments/assets/628cd3f9-df06-4dc9-bbb0-8520f40882c0" />
 
 
-
+### Nombres recomendados para guardar las evidencias
 
 Guardar las evidencias en **docs/capturas/DNS/**.
 
