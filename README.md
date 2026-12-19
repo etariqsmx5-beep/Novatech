@@ -9,6 +9,8 @@
 
 ---
 
+[↑ Volver al índice](#1-índice)
+
 ## 1. Índice
 
 ### Presentación del proyecto
@@ -24,24 +26,33 @@
   - [3.7 Materiales lógicos](#37-materiales-lógicos)
   - [3.8 Recursos](#38-recursos)
 
-### Arquitectura y tecnologías
+[↑ Volver al índice](#1-índice)
+
+### Arquitectura del proyecto
 
 - [4. Arquitectura del software](#4-arquitectura-del-software)
   - [4.1 Matriz de requisitos y funcionalidades](#41-matriz-de-requisitos-y-funcionalidades)
   - [4.2 Arquitectura del sistema](#42-arquitectura-del-sistema)
   - [4.3 Comunicación entre componentes](#43-comunicación-entre-componentes)
 
- 
-### Arquitectura y tecnologías
+[↑ Volver al índice](#1-índice)
+
+### Tecnologías e infraestructura
 
 - [5. Tecnologías a utilizar](#5-tecnologías-a-utilizar)
-  
+  - [5.1 Servicios de red](#51-servicios-de-red)
+  - [5.2 Requisitos de hardware](#52-requisitos-de-hardware)
+
+[↑ Volver al índice](#1-índice)
+
 ### Red
 
 - [6. Red](#6-red)
   - [a. Diagrama de la red](#a-diagrama-de-la-red)
   - [b. Mapa físico](#b-mapa-físico)
   - [c. Mapa lógico](#c-mapa-lógico)
+
+[↑ Volver al índice](#1-índice)
 
 ### Web
 
@@ -51,22 +62,28 @@
   - [f. Mapa de navegabilidad](#f-mapa-de-navegabilidad)
   - [g. Base de datos](#g-base-de-datos)
 
+[↑ Volver al índice](#1-índice)
+
 ### Servicios
 
 - [8. Servicios explicados de forma sencilla](#8-servicios-explicados-de-forma-sencilla)
-  - [h. PfSense](#h-pfsense)
+  - [h. pfSense](#h-pfsense)
   - [i. DNS](#i-dns)
   - [j. DHCP](#j-dhcp)
   - [k. Apache](#k-apache)
   - [l. Firewall](#l-firewall)
   - [m. Copias de seguridad](#m-copias-de-seguridad)
-  
+
+[↑ Volver al índice](#1-índice)
+
 ### Final del proyecto
 
 - [9. Conclusiones](#9-conclusiones)
 - [10. Bibliografía](#10-bibliografía)
 
 ---
+
+[↑ Volver al índice](#1-índice)
 
 ## 2. Introducción - ¿Qué estamos haciendo?
 
@@ -76,9 +93,10 @@ El objetivo principal es facilitar la búsqueda y elección de productos, especi
 
 Además, el proyecto incluye la infraestructura necesaria para su funcionamiento, como una base de datos, un servidor web, una red protegida por un firewall y un sistema de copias de seguridad.
 
-[↑ Volver al índice](#1-índice)
 
 ---
+
+[↑ Volver al índice](#1-índice)
 
 ## 3. Briefing de ideas
 
@@ -90,11 +108,15 @@ NovaTech será una tienda online de productos informáticos. En ella se podrán 
 
 Tendrá un asistente de recomendación que ayudará al usuario a encontrar un producto según sus necesidades y su presupuesto.
 
+[↑ Volver al índice](#1-índice)
+
 ### 3.2 Justificación
 
 Hemos elegido esta idea porque muchas personas quieren comprar productos informáticos, pero no entienden bien todas sus características técnicas.
 
 Con NovaTech queremos hacer que la búsqueda y elección de productos sea más sencilla y fácil de entender. Por eso, proponemos una tienda con información clara, categorías organizadas y un asistente que ayude a elegir según las necesidades y el presupuesto de cada usuario
+
+[↑ Volver al índice](#1-índice)
 
 ### 3.3 Objetivos
 
@@ -118,11 +140,15 @@ Diseñar y desarrollar una tienda online de productos informáticos que facilite
 
 - Aplicar medidas de seguridad y establecer un sistema de copias de seguridad.
 
+[↑ Volver al índice](#1-índice)
+
 ### 3.4 Público objetivo
 
 El proyecto está dirigido principalmente a personas que quieren comprar productos informáticos pero no tienen muchos conocimientos técnicos.
 
 También puede servir a usuarios que saben qué necesitan hacer, pero no saben qué características debe tener el producto que necesitan.
+
+[↑ Volver al índice](#1-índice)
 
 ### 3.5 Módulos del ciclo relacionados
 
@@ -136,6 +162,8 @@ Los módulos de SMX que están relacionados con nuestro proyecto son:
 
 - **Digitalización:** para trabajar con herramientas digitales y la organización del proyecto.
 
+[↑ Volver al índice](#1-índice)
+
 ### 3.6 Materiales físicos
 
 Para realizar el proyecto necesitaremos:
@@ -146,6 +174,8 @@ Para realizar el proyecto necesitaremos:
 - Router/firewall.
 - Cables de red.
 - Discos o almacenamiento para las copias de seguridad.
+
+[↑ Volver al índice](#1-índice)
 
 ### 3.7 Materiales lógicos
 
@@ -161,6 +191,8 @@ Necesitaremos:
 - pfSense para el firewall.
 - GitHub para guardar y documentar el proyecto.
 - Trello para organizar las tareas.
+
+[↑ Volver al índice](#1-índice)
 
 ### 3.8 Recursos
 
@@ -194,9 +226,10 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 - Virtualización con VirtualBox.
 - Configuración de pfSense.
 
-[↑ Volver al índice](#1-índice)
 
 ---
+
+[↑ Volver al índice](#1-índice)
 
 ## 4. Arquitectura del software
 
@@ -223,19 +256,23 @@ También utilizaremos tutoriales y vídeos educativos para aprender y resolver d
 | ID15 | Media | Gestionar pagos | Guardar el importe, la forma de pago y el estado del pagoo realizado | Confirmar pago | 01/02/2027| Pendiente |
 | ID16 | Baja | Adaptar la web | Permitir que la web se ve bien | Entrar desde otro dispositivo | 04/02/2027 | Pendiente |
 
+[↑ Volver al índice](#1-índice)
 
 ### 4.2 Arquitectura del sistema
 
 Aquí va la explicación cliente-servidor.
+
+[↑ Volver al índice](#1-índice)
 
 ### 4.3 Comunicación entre componentes
 
 Aquí explicamos cómo se comunican
 el frontend, backend y base de datos.
 
-[↑ Volver al índice](#1-índice)
 
 ---
+
+[↑ Volver al índice](#1-índice)
 
 ## 5. Tecnologías a utilizar
 
@@ -270,6 +307,7 @@ el frontend, backend y base de datos.
 | Copias de seguridad | rsync, mysqldump y cron | Según paquete instalado | TCP 22 mediante SSH | Realizar y guardar copias de seguridad de los archivos y de la base de datos. | [rsync](https://rsync.samba.org/) |
 | Copias de seguridad | Cobian Reflector y mysqldump | Según versión instalada | TCP 22 (SFTP) | Realizar copias de seguridad automáticas de los archivos de la web y de las exportaciones de la base de datos. | [Cobian Reflector](https://www.cobiansoft.com/) |
 
+[↑ Volver al índice](#1-índice)
 
 ### 5.2 Requisitos de hardware
 
@@ -285,9 +323,9 @@ el frontend, backend y base de datos.
 | VM Firewall | pfSense | 2 vCPU | 2 GB | 20 GB | 5 - WAN, Clientes, Gestión, DMZ y Backup | Proteger y conectar las diferentes redes. |
 
 
-[↑ Volver al índice](#1-índice)
-
 ---
+
+[↑ Volver al índice](#1-índice)
 
 ## 6. Red
 
@@ -295,17 +333,22 @@ el frontend, backend y base de datos.
 
 Aquí pondremos el diagrama.
 
+[↑ Volver al índice](#1-índice)
+
 ### b. Mapa físico
 
 Aquí pondremos el diagrama.
+
+[↑ Volver al índice](#1-índice)
 
 ### c. Mapa lógico
 
 Aquí pondremos el mapa lógico.
 
-[↑ Volver al índice](#1-índice)
 
 ---
+
+[↑ Volver al índice](#1-índice)
 
 ## 7. Web
 
@@ -313,71 +356,79 @@ Aquí pondremos el mapa lógico.
 
 Aquí pondremos el diseño.
 
+[↑ Volver al índice](#1-índice)
+
 ### e. Mockup
 
 [Marco+Board+Bhavit+y+Eeman.pdf](https://github.com/user-attachments/files/35216187/Marco%2BBoard%2BBhavit%2By%2BEeman.pdf)
 
+[↑ Volver al índice](#1-índice)
 
 ### f. Mapa de navegabilidad
 
 Aquí pondremos el mapa de navegabilidad.
 
+[↑ Volver al índice](#1-índice)
+
 ### g. Base de datos
 
 Aquí pondremos la base de datos.
 
-[↑ Volver al índice](#1-índice)
 
 ---
 
-## 8. Servicios explicados:
+[↑ Volver al índice](#1-índice)
 
-# Guía de uso: pfSense
+## 8. Servicios explicados de forma sencilla
 
-## 1. Introducción al servicio
+### h. pfSense
+
+#### Guía de uso: pfSense
+
+#### 1. Introducción al servicio
 
 En NovaTech utilizamos pfSense Community Edition como firewall y router para conectar las redes internas y controlar el tráfico entre ellas.
 
 En la primera fase se han configurado la conexión WAN y la interfaz GESTIÓN.
 
-## 2. ¿Qué es pfSense?
+#### 2. ¿Qué es pfSense?
 
 pfSense es un sistema basado en FreeBSD que proporciona funciones de firewall, enrutamiento y servicios de red.
 
-## 3. ¿Por qué es necesario en NovaTech?
+#### 3. ¿Por qué es necesario en NovaTech?
 
 NovaTech tendrá diferentes segmentos de red: GESTIÓN, CLIENTES, DMZ y BACKUP. pfSense permitirá controlar la comunicación entre estas redes y la conexión exterior.
 
 Por ejemplo, los clientes podrán acceder a la web mediante reglas específicas, mientras que la base de datos no deberá estar expuesta directamente a Internet.
 
-## 4. ¿Dónde hay información oficial?
+#### 4. ¿Dónde hay información oficial?
 
 - [Netgate – Instalar pfSense](https://docs.netgate.com/pfsense/en/latest/install/install-pfsense.html)
 - [Netgate – Asistente de instalación](https://docs.netgate.com/pfsense/en/latest/install/install-walkthrough.html)
 - [Netgate – Configuración de interfaces](https://docs.netgate.com/pfsense/en/latest/config/interface-configuration.html)
 - [Netgate – DHCP Relay](https://docs.netgate.com/pfsense/en/latest/services/dhcp/relay.html)
 
-## 5. Extras
+#### 5. Extras
 
-### 5.1. WAN
+##### 5.1. WAN
 
 WAN es la interfaz que conecta el firewall con la red exterior. En este laboratorio utiliza VirtualBox NAT y recibe la configuración IP automáticamente mediante DHCP.
 
-### 5.2. LAN
+##### 5.2. LAN
 
 LAN conecta pfSense con la red interna GESTIÓN.
 
-### 5.3. DHCP
+##### 5.3. DHCP
 
 En este diseño, DHCP se ejecutará en un Windows Server independiente. Por eso el servidor DHCP de pfSense está desactivado en la interfaz GESTIÓN.
 
-### 5.4. DHCP Relay
+##### 5.4. DHCP Relay
 
 En una fase posterior, pfSense reenviará las peticiones DHCP de CLIENTES al servidor DHCP de Windows situado en GESTIÓN.
 
-## 6. Instalación
+#### 6. Instalación
 
-### 6.1. Detalles reales de la máquina virtual
+##### 6.1. Detalles reales de la máquina virtual
 
 | Campo | Configuración |
 |---|---|
@@ -393,15 +444,15 @@ En una fase posterior, pfSense reenviará las peticiones DHCP de CLIENTES al ser
 
 Los valores se han contrastado con las capturas y la configuración mostrada en VirtualBox. El instalador mostró ZFS y GPT; la documentación refleja la selección real.
 
-### 6.2. Pasos a seguir
+##### 6.2. Pasos a seguir
 
-#### Paso 1. Crear o reutilizar la máquina virtual
+###### Paso 1. Crear o reutilizar la máquina virtual
 
 En VirtualBox crear o reutilizar **NOVATECH_PFSENSE**.
 
 Configurar 1024 MB de RAM y un disco virtual de 8 GB. Seleccionar FreeBSD de 64 bits como tipo de sistema.
 
-#### Paso 2. Configurar los adaptadores
+###### Paso 2. Configurar los adaptadores
 
 **Adaptador 1:** habilitado, conectado a NAT y con el cable conectado.
 
@@ -409,13 +460,13 @@ Configurar 1024 MB de RAM y un disco virtual de 8 GB. Seleccionar FreeBSD de 64 
 
 Los adaptadores adicionales permanecen desactivados en esta primera fase.
 
-#### Paso 3. Conectar el instalador
+###### Paso 3. Conectar el instalador
 
 Conectar el archivo ISO de Netgate desde **Configuración > Almacenamiento > Unidad óptica**.
 
 Iniciar la VM y seleccionar **Install**.
 
-#### Paso 4. Configurar WAN
+###### Paso 4. Configurar WAN
 
 Asignar como WAN la interfaz que corresponde al Adaptador 1 de VirtualBox.
 
@@ -423,7 +474,7 @@ Seleccionar **DHCP (client)** para que VirtualBox NAT entregue la IP, gateway y 
 
 No configurar PPPoE ni introducir credenciales de usuario.
 
-#### Paso 5. Configurar GESTIÓN / LAN
+###### Paso 5. Configurar GESTIÓN / LAN
 
 Asignar como LAN la interfaz que corresponde al Adaptador 2.
 
@@ -434,13 +485,13 @@ Asignar como LAN la interfaz que corresponde al Adaptador 2.
 
 La puerta de enlace de GESTIÓN será **192.168.20.1**.
 
-#### Paso 6. Instalar Community Edition
+###### Paso 6. Instalar Community Edition
 
 Cuando el instalador indique que no hay una suscripción Plus activa, seleccionar **Install CE**.
 
 Seleccionar **pfSense CE 2.9.2 (current)** en la pantalla de versiones.
 
-#### Paso 7. Seleccionar disco y particiones
+###### Paso 7. Seleccionar disco y particiones
 
 Seleccionar únicamente el disco virtual de 8 GB de NOVATECH_PFSENSE.
 
@@ -451,7 +502,7 @@ En el laboratorio se seleccionó:
 
 Confirmar el disco virtual y dejar finalizar la instalación.
 
-#### Paso 8. Comprobar el primer arranque
+###### Paso 8. Comprobar el primer arranque
 
 Después de reiniciar y retirar el ISO, comprobar en la consola:
 
@@ -462,7 +513,7 @@ Después de reiniciar y retirar el ISO, comprobar en la consola:
 
 La dirección WAN puede cambiar porque VirtualBox NAT la entrega automáticamente.
 
-#### Paso 9. Configurar el adaptador Host-Only del portátil
+###### Paso 9. Configurar el adaptador Host-Only del portátil
 
 En el ordenador físico, abrir **Windows + R > ncpa.cpl**.
 
@@ -477,7 +528,7 @@ Editar IPv4 del adaptador Host-Only:
 
 No modificar el adaptador Wi-Fi.
 
-#### Paso 10. Comprobar conectividad y acceso web
+###### Paso 10. Comprobar conectividad y acceso web
 
 En CMD del portátil:
 
@@ -491,7 +542,7 @@ Después abrir **https://192.168.20.1**.
 
 El navegador puede avisar de un certificado autofirmado. En este laboratorio local, comprobar que la dirección es la del firewall y continuar con la excepción del navegador.
 
-#### Paso 11. Completar el asistente inicial
+###### Paso 11. Completar el asistente inicial
 
 Las evidencias aportadas muestran el inicio de sesión web y la primera pantalla del asistente de configuración. Se debe terminar el asistente y cambiar la contraseña administrativa antes de dar la configuración inicial por terminada.
 
@@ -505,11 +556,11 @@ Valores previstos:
 
 No se debe dejar la contraseña predeterminada en el equipo.
 
-#### Paso 12. Comprobar DHCP en pfSense
+###### Paso 12. Comprobar DHCP en pfSense
 
 El DHCP de pfSense debe permanecer desactivado en GESTIÓN porque el servicio DHCP estará en **NOVATECH_DHCP** (**192.168.20.10**).
 
-## 7. Capturas
+#### 7. Capturas
 
 Guardar las capturas en **docs/capturas/PFSENSE/**.
 
@@ -582,19 +633,21 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 <img width="398" alt="Primera pantalla del asistente de configuración de pfSense" src="https://github.com/user-attachments/assets/db3787a0-dc1f-4b20-b5b1-54fbe6c81ee1" />
 
-## 8. Resultado actual
+#### 8. Resultado actual
 
 Las capturas aportadas muestran que pfSense CE 2.9.2 está instalado, WAN recibe **10.0.2.15/24**, LAN está configurada como **192.168.20.1/24**, el portátil usa **192.168.20.254/24**, el ping a LAN funciona y se ha accedido a la página de inicio de sesión.
 
 El asistente inicial aparece iniciado en la última evidencia revisada. Queda pendiente documentar su finalización y revisar las reglas definitivas.
 
-## 9. Incidencias
+#### 9. Incidencias
 
+[↑ Volver al índice](#1-índice)
 
+### i. DNS
 
-# Guía de uso: DNS
+#### Guía de uso: DNS
 
-## 1. Introducción al servicio
+#### 1. Introducción al servicio
 
 En NovaTech utilizamos DNS para que los equipos puedan localizar los servidores mediante nombres en lugar de recordar sus direcciones IP.
 
@@ -602,27 +655,27 @@ El servidor DNS se alojará en Windows Server 2022 junto con Active Directory Do
 
 El dominio interno previsto es **novatech.test**.
 
-## 2. ¿Qué es DNS?
+#### 2. ¿Qué es DNS?
 
 DNS significa *Domain Name System* o Sistema de Nombres de Dominio. Es un servicio que traduce los nombres de los equipos y servidores a direcciones IP.
 
 Ejemplo: **dc01.novatech.test → 192.168.20.11**.
 
-## 3. ¿Por qué es necesario en NovaTech?
+#### 3. ¿Por qué es necesario en NovaTech?
 
 NovaTech tendrá varios servidores con funciones diferentes: Active Directory, DHCP, MySQL, servidor web y copias de seguridad. DNS permite localizar estos equipos mediante nombres.
 
 Además, Active Directory necesita DNS para que los equipos del dominio puedan localizar el controlador de dominio y sus servicios.
 
-## 4. ¿Dónde hay información oficial?
+#### 4. ¿Dónde hay información oficial?
 
 - [Microsoft Learn – Instalar y configurar DNS Server](https://learn.microsoft.com/en-us/windows-server/networking/dns/quickstart-install-configure-dns-server)
 - [Microsoft Learn – DNS y Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/dns-and-ad-ds)
 - [Microsoft Learn – Instalar Active Directory Domain Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
 
-## 5. Extras
+#### 5. Extras
 
-### 5.1. Registros DNS
+##### 5.1. Registros DNS
 
 | Tipo | Función |
 |---|---|
@@ -634,17 +687,17 @@ Además, Active Directory necesita DNS para que los equipos del dominio puedan l
 
 En NovaTech utilizaremos principalmente registros A.
 
-### 5.2. Zona DNS
+##### 5.2. Zona DNS
 
 Una zona DNS contiene los registros de los equipos y servidores de un dominio. Nuestra zona principal será **novatech.test**.
 
-### 5.3. Relación entre DNS y AD DS
+##### 5.3. Relación entre DNS y AD DS
 
 AD DS utiliza DNS para localizar el controlador de dominio y otros servicios. Por eso el controlador de dominio debe tener una dirección IP estática y una configuración DNS correcta.
 
-## 6. Instalación
+#### 6. Instalación
 
-### 6.1. Detalles de la máquina virtual
+##### 6.1. Detalles de la máquina virtual
 
 | Campo | Configuración |
 |---|---|
@@ -659,9 +712,9 @@ AD DS utiliza DNS para localizar el controlador de dominio y otros servicios. Po
 
 **Importante:** se reutilizará la máquina virtual existente. Si ya está promocionada como controlador de dominio, no volver a crear el bosque ni renombrar el controlador de dominio sin un procedimiento de migración.
 
-### 6.2. Pasos a seguir
+##### 6.2. Pasos a seguir
 
-#### Paso 1. Comprobar la máquina existente
+###### Paso 1. Comprobar la máquina existente
 
 Iniciar la VM de AD DS/DNS y ejecutar:
 
@@ -672,13 +725,13 @@ ipconfig /all
 
 Comprobar que el dominio **novatech.test** existe en Active Directory Users and Computers y que aparece la zona DNS en DNS Manager.
 
-#### Paso 2. Conectar la VM a GESTIÓN
+###### Paso 2. Conectar la VM a GESTIÓN
 
 Apagar Windows Server de forma normal. En VirtualBox abrir **NOVATECH_ADDS Y DNS > Configuración > Red > Adaptador 1**.
 
 Seleccionar el mismo adaptador Host-Only utilizado por la interfaz GESTIÓN de pfSense. Marcar Cable conectado. No modificar la configuración del adaptador Wi-Fi físico.
 
-#### Paso 3. Configurar la IP estática
+###### Paso 3. Configurar la IP estática
 
 Abrir **Windows + R > ncpa.cpl**. Entrar en las propiedades IPv4 del adaptador Ethernet.
 
@@ -691,7 +744,7 @@ Abrir **Windows + R > ncpa.cpl**. Entrar en las propiedades IPv4 del adaptador E
 
 La dirección 192.168.20.1 corresponde a pfSense GESTIÓN. El DNS preferido del controlador de dominio apunta a sí mismo.
 
-#### Paso 4. Comprobar la zona DNS
+###### Paso 4. Comprobar la zona DNS
 
 Abrir **Server Manager > Tools > DNS**.
 
@@ -701,13 +754,13 @@ Abrir **Server Manager > Tools > DNS**.
 
 Si el servidor ya está promocionado como controlador de dominio, no repetir la promoción.
 
-#### Paso 5. Comprobar o actualizar el registro A
+###### Paso 5. Comprobar o actualizar el registro A
 
 Dentro de la zona **novatech.test**, localizar el registro del controlador de dominio. El nombre real debe coincidir con el resultado del comando hostname.
 
 Comprobar que su dirección apunta a **192.168.20.11**. Si la dirección anterior era la del laboratorio Host-Only antiguo, actualizar el registro para que coincida con la nueva IP de GESTIÓN.
 
-#### Paso 6. Registrar y limpiar DNS
+###### Paso 6. Registrar y limpiar DNS
 
 En CMD como administrador:
 
@@ -716,7 +769,7 @@ ipconfig /registerdns
 ipconfig /flushdns
 ```
 
-#### Paso 7. Probar DNS
+###### Paso 7. Probar DNS
 
 Utilizar el nombre real del servidor. Si su hostname es DC01:
 
@@ -726,7 +779,7 @@ nslookup dc01.novatech.test 192.168.20.11
 
 Resultado esperado: el nombre se resuelve a **192.168.20.11**.
 
-## 7. Capturas DNS
+#### 7. Capturas DNS
 
 Las capturas siguientes se conservan en el orden en que se añadieron. Se ha mantenido cada imagen original y se ha corregido su texto alternativo para identificarla mejor.
 
@@ -760,7 +813,7 @@ Las capturas siguientes se conservan en el orden en que se añadieron. Se ha man
 <img width="490" alt="Captura de DNS 10" src="https://github.com/user-attachments/assets/628cd3f9-df06-4dc9-bbb0-8520f40882c0" />
 
 
-### Nombres recomendados para guardar las evidencias
+##### Nombres recomendados para guardar las evidencias
 
 Guardar las evidencias en **docs/capturas/DNS/**.
 
@@ -771,59 +824,63 @@ Guardar las evidencias en **docs/capturas/DNS/**.
 - DNS-05-record-a.png: registro A del controlador de dominio.
 - DNS-06-nslookup.png: resultado correcto de nslookup.
 
-## 8. Incidencias
+#### 8. Incidencias
 
 Se documentarán los problemas reales que aparezcan durante la adaptación de la IP, la zona DNS o los registros. Para cada incidencia se indicará el problema, el mensaje, la causa comprobada o probable, la solución y el resultado.
 
-## 9. Estado actual
+#### 9. Estado actual
 
 La VM de AD DS/DNS ya existía antes de preparar pfSense. La adaptación y verificación final de su dirección en GESTIÓN, así como las capturas de la zona y la prueba DNS con **192.168.20.11**, están pendientes.
 
-# Guía de uso: DHCP
+[↑ Volver al índice](#1-índice)
 
-## 1. Introducción al servicio
+### j. DHCP
+
+#### Guía de uso: DHCP
+
+#### 1. Introducción al servicio
 
 En NovaTech utilizamos DHCP para asignar automáticamente direcciones IP y otros parámetros de red a los equipos que se conectan a la infraestructura.
 
 El servicio DHCP estará instalado en una máquina virtual independiente con Windows Server 2022, ubicada en la red GESTIÓN.
 
-## 2. ¿Qué es DHCP?
+#### 2. ¿Qué es DHCP?
 
 DHCP significa *Dynamic Host Configuration Protocol*. Es un protocolo que permite asignar automáticamente a los dispositivos una dirección IP, una máscara de subred, una puerta de enlace, servidores DNS y un sufijo DNS.
 
-## 3. ¿Por qué es necesario en NovaTech?
+#### 3. ¿Por qué es necesario en NovaTech?
 
 DHCP evita tener que configurar manualmente cada equipo cliente. Reduce errores de configuración y facilita la administración de la red.
 
 En NovaTech, el servidor DHCP estará en GESTIÓN y asignará direcciones a los equipos de CLIENTES.
 
-## 4. ¿Dónde hay información oficial?
+#### 4. ¿Dónde hay información oficial?
 
 - [Microsoft Learn – Instalar y configurar DHCP Server](https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
 - [Netgate – DHCP Relay en pfSense](https://docs.netgate.com/pfsense/en/latest/services/dhcp/relay.html)
 
-## 5. Extras
+#### 5. Extras
 
-### 5.1. Funcionamiento de DHCP: DORA
+##### 5.1. Funcionamiento de DHCP: DORA
 
 1. **Discover:** el cliente busca un servidor DHCP.
 2. **Offer:** el servidor ofrece una dirección IP.
 3. **Request:** el cliente solicita la dirección ofrecida.
 4. **Acknowledge:** el servidor confirma la asignación.
 
-### 5.2. Ámbito DHCP
+##### 5.2. Ámbito DHCP
 
 Un ámbito DHCP define el rango de direcciones que el servidor puede asignar a los clientes de una subred.
 
-### 5.3. DHCP Relay
+##### 5.3. DHCP Relay
 
 El servidor DHCP estará en GESTIÓN (**192.168.20.10**) y los clientes estarán en CLIENTES (**192.168.10.0/24**). Como son redes distintas, pfSense deberá reenviar las peticiones DHCP mediante DHCP Relay.
 
 En pfSense no se debe ejecutar DHCP Server y DHCP Relay simultáneamente en la misma interfaz.
 
-## 6. Instalación
+#### 6. Instalación
 
-### 6.1. Detalles de la máquina virtual
+##### 6.1. Detalles de la máquina virtual
 
 | Campo | Configuración prevista |
 |---|---|
@@ -839,21 +896,21 @@ En pfSense no se debe ejecutar DHCP Server y DHCP Relay simultáneamente en la m
 
 Los recursos son una propuesta inicial para el portátil. Antes de entregar, deben coincidir con la configuración real de la VM.
 
-### 6.2. Pasos a seguir
+##### 6.2. Pasos a seguir
 
-#### Paso 1. Crear y configurar la máquina virtual
+###### Paso 1. Crear y configurar la máquina virtual
 
 En VirtualBox crear o reutilizar la máquina **NOVATECH_DHCP**. Si aún no tiene sistema operativo, instalar Windows Server 2022 Standard Evaluation con Desktop Experience.
 
 Asignar los recursos de referencia de la tabla anterior. Conectar su adaptador de red a la misma red Host-Only que pfSense utiliza para GESTIÓN.
 
-#### Paso 2. Cambiar el nombre del servidor
+###### Paso 2. Cambiar el nombre del servidor
 
 En Windows Server abrir **Server Manager > Local Server > Computer Name > Change**.
 
 Establecer el nombre **DHCP01** y reiniciar el servidor.
 
-#### Paso 3. Configurar la IP estática
+###### Paso 3. Configurar la IP estática
 
 Abrir **Windows + R > ncpa.cpl**, entrar en las propiedades IPv4 del adaptador Ethernet y configurar:
 
@@ -875,13 +932,13 @@ ping 192.168.20.11
 
 DC01 debe estar encendido para responder.
 
-#### Paso 4. Unir DHCP01 al dominio
+###### Paso 4. Unir DHCP01 al dominio
 
 Con DC01 encendido, abrir **Server Manager > Local Server > Computer Name > Change**.
 
 Seleccionar Domain e introducir **novatech.test**. Introducir credenciales autorizadas del dominio y reiniciar DHCP01.
 
-#### Paso 5. Instalar el rol DHCP
+###### Paso 5. Instalar el rol DHCP
 
 En Server Manager:
 
@@ -894,7 +951,7 @@ En Server Manager:
 7. Continuar y pulsar **Install**.
 8. Completar la configuración posterior desde la notificación de Server Manager.
 
-#### Paso 6. Autorizar el servidor DHCP
+###### Paso 6. Autorizar el servidor DHCP
 
 Abrir **Server Manager > Tools > DHCP**.
 
@@ -908,7 +965,7 @@ Get-DhcpServerInDC
 
 Debe aparecer DHCP01 con la IP **192.168.20.10**.
 
-#### Paso 7. Crear el ámbito de CLIENTES
+###### Paso 7. Crear el ámbito de CLIENTES
 
 En DHCP Manager:
 
@@ -921,7 +978,7 @@ En DHCP Manager:
 7. Máscara: **255.255.255.0**.
 8. Duración prevista: 8 días.
 
-#### Paso 8. Configurar las opciones del ámbito
+###### Paso 8. Configurar las opciones del ámbito
 
 | Opción | Valor |
 |---|---|
@@ -933,7 +990,7 @@ Activar el ámbito al finalizar.
 
 **Importante:** el ámbito puede estar creado y activado sin que todavía aparezcan concesiones. Las concesiones se verán cuando CLIENTES, DHCP Relay y un equipo cliente estén configurados.
 
-## 7. Capturas DHCP
+#### 7. Capturas DHCP
 
 Guardar las evidencias en **docs/capturas/DHCP/**.
 
@@ -948,7 +1005,7 @@ Guardar las evidencias en **docs/capturas/DHCP/**.
 - DHCP-09-scope-options.png: gateway, DNS y sufijo.
 - DHCP-10-address-leases.png: concesión al cliente cuando se realice la prueba final.
 
-## 8. Prueba final prevista
+#### 8. Prueba final prevista
 
 Cuando se configure CLIENTES y DHCP Relay, en el equipo cliente se ejecutará:
 
@@ -962,38 +1019,45 @@ Se comprobará que recibe una IP del rango **192.168.10.100–192.168.10.200**, 
 
 En DHCP Manager se comprobará la concesión dentro de **Address Leases**.
 
-## 9. Estado actual
+#### 9. Estado actual
 
 La máquina virtual **NOVATECH_DHCP** aparece creada en VirtualBox. La instalación de Windows Server, la configuración IP, la unión al dominio, el rol DHCP y el ámbito están pendientes.
 
-## 10. Incidencias
+#### 10. Incidencias
 
 Se documentarán los problemas reales que aparezcan durante la instalación. Para cada incidencia se indicará el problema, el mensaje de error, la causa comprobada o probable, la solución y el resultado.
 
+[↑ Volver al índice](#1-índice)
 
-### j. Apache
+### k. Apache
 
 Aquí explicaremos Apache.
 
-### k. Firewall
+[↑ Volver al índice](#1-índice)
+
+### l. Firewall
 
 Aquí explicaremos el firewall.
 
-### l. Copias de seguridad
+[↑ Volver al índice](#1-índice)
+
+### m. Copias de seguridad
 
 Aquí explicaremos las copias.
 
-[↑ Volver al índice](#1-índice)
 
 ---
+
+[↑ Volver al índice](#1-índice)
 
 ## 9. Conclusiones
 
 Aquí escribiremos las conclusiones.
 
-[↑ Volver al índice](#1-índice)
 
 ---
+
+[↑ Volver al índice](#1-índice)
 
 ## 10. Bibliografía
 
@@ -1005,11 +1069,4 @@ https://help.figma.com/hc/en-us/articles/30848209492887-Course-overview-Figma-De
 
 https://dev.mysql.com/doc/workbench/en/wb-preferences-sql-editor.html
 
-
-
 [↑ Volver al índice](#1-índice)
-
-
-
-
-
