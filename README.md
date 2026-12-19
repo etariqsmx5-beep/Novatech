@@ -53,13 +53,14 @@
 
 ### Servicios
 
-- [8. Servicios explicado de un modo sencillo](#8-servicios-explicado-de-un-modo-sencillo)
-  - [h. DNS](#h-dns)
-  - [i. DHCP](#i-dhcp)
-  - [j. Apache](#j-apache)
-  - [k. Firewall](#k-firewall)
-  - [l. Copias de seguridad](#l-copias-de-seguridad)
-
+- [8. Servicios explicados de forma sencilla](#8-servicios-explicados-de-forma-sencilla)
+  - [h. PfSense](#h-pfsense)
+  - [i. DNS](#i-dns)
+  - [j. DHCP](#j-dhcp)
+  - [k. Apache](#k-apache)
+  - [l. Firewall](#l-firewall)
+  - [m. Copias de seguridad](#m-copias-de-seguridad)
+  
 ### Final del proyecto
 
 - [9. Conclusiones](#9-conclusiones)
