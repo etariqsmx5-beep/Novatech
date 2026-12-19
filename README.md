@@ -517,6 +517,8 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 <img width="774" height="475" alt="image6" src="https://github.com/user-attachments/assets/c63c2e71-9f53-4b80-a2a8-875e1bfe3755" />
 
+<img width="361" height="224" alt="image29" src="https://github.com/user-attachments/assets/2a93b170-cf8e-4764-9185-4774951b651f" />
+
 - PFSENSE-02-adapters.png: WAN NAT y GESTIÓN Host-Only.
   
 <img width="796" height="504" alt="image" src="https://github.com/user-attachments/assets/a3b5071a-a37e-4164-b847-0f0bfbdd2e41" />
@@ -535,10 +537,16 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 - PFSENSE-04-lan-gestion.png: LAN 192.168.20.1/24 y DHCPD desactivado.
 
+<img width="377" height="232" alt="image" src="https://github.com/user-attachments/assets/15a6a70c-99f0-4d40-9209-19ba669638db" />
 
+<img width="398" height="262" alt="image16" src="https://github.com/user-attachments/assets/a5ee81a5-7ddf-4b9e-b1ba-e5003847f24f" />
+
+<img width="445" height="319" alt="image23" src="https://github.com/user-attachments/assets/92615134-51a0-4f29-9aa1-42df722bfd8f" />
 
 
 - PFSENSE-05-install-ce.png: selección de Install CE.
+
+<img width="391" height="245" alt="image34" src="https://github.com/user-attachments/assets/093022a1-fd00-4aa5-a278-33cac98387c3" />
 
 
 - PFSENSE-06-version-2.9.2.png: versión instalada.
