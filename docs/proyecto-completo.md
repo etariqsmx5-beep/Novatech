@@ -955,29 +955,25 @@ La tarjeta Ethernet utiliza **192.168.20.10/24**, puerta de enlace **192.168.20.
 
 <img width="509" height="439" alt="image" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5" />
 
+<img width="389" height="342" alt="image" src="https://github.com/user-attachments/assets/84e1b8ab-984c-42bc-97ea-237c5cb5b154" />
+
 ##### 7.3. Panel de Server Manager
 
 El panel muestra el rol DHCP instalado en el servidor.
 
-<img width="1017" height="532" alt="Imagen de ChatGPT 19 dic 2026, 14_06_22" src="https://github.com/user-attachments/assets/d74a7f51-c2c1-4978-a265-9fd0094f4742" />
+<img width="506" height="418" alt="image" src="https://github.com/user-attachments/assets/fcf44d38-b4d0-4c81-b0ef-ad6bc286ebcb" />
 
 ##### 7.4. Servidor en la lista de administración
 
 Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado en línea.
 
-<img width="1017" height="532" alt="Imagen de ChatGPT 19 dic 2026, 14_06_22" src="https://github.com/user-attachments/assets/4062fcb9-40dc-4a53-a077-ea2125b8309e" />
-
-##### 7.5. Consola de DHCP y advertencia de configuración
-
-La consola DHCP reconoce DHCP01 y muestra una advertencia de configuración posterior pendiente. Los eventos visibles incluyen **10020, 1035 y 1036**. Todavía no se debe considerar el servicio completamente configurado.
-
-![Consola DHCP con advertencia de configuración posterior](capturas/DHCP/DHCP-05-post-install-warning.webp)
+<img width="1017" height="532" alt="Imagen de ChatGPT 19 dic 2026, 14_06_56" src="https://github.com/user-attachments/assets/e212a682-3c02-44ef-9428-f4ff16b044fb" />
 
 ##### Evidencia anterior que debe revisarse
 
 La salida de `ipconfig` muestra la dirección **192.168.20.10**, pero el nombre de host que aparece es **WIN-NIH7CFVB550**, no **DHCP01**. Puede corresponder a una captura anterior al cambio de nombre. Se conserva como incidencia y debe sustituirse por una captura nueva de `hostname` e `ipconfig /all` cuando se confirme el nombre actual.
 
-![Captura anterior de ipconfig con un nombre de host distinto de DHCP01](capturas/DHCP/INCIDENCIA-ipconfig-hostname-previo.webp)
+
 
 #### 8. Prueba final prevista
 
