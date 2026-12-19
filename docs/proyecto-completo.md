@@ -768,7 +768,7 @@ Durante los primeros intentos se seleccionaron modos WAN que no correspondían a
 
 ##### Pendiente. Finalizar el asistente y cambiar la contraseña
 
-El asistente inicial está abierto, pero todavía no hay una captura que demuestre que se haya completado ni que la contraseña administrativa se haya cambiado. Esta tarea debe realizarse directamente en la máquina virtual antes de considerar terminada la configuración inicial.
+La evidencia disponible muestra que se abrió la primera pantalla del asistente, pero no demuestra que se haya completado ni que la contraseña administrativa se haya cambiado. El asistente se puede volver a abrir desde **System > Setup Wizard**. Esta tarea debe realizarse directamente en la máquina virtual antes de considerar terminada la configuración inicial.
 
 [↑ Volver al índice](../README.md#1-índice)
 
