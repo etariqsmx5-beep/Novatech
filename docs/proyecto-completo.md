@@ -610,6 +610,8 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 <img width="398" alt="Primera pantalla del asistente de configuración de pfSense" src="https://github.com/user-attachments/assets/db3787a0-dc1f-4b20-b5b1-54fbe6c81ee1" />
 
+<img width="809" height="494" alt="image" src="https://github.com/user-attachments/assets/0b4ace9e-309d-49c3-bb27-55eb3773c015" />
+
 #### 8. Resultado actual
 
 Las capturas aportadas muestran que pfSense CE 2.9.2 está instalado, WAN recibe **10.0.2.15/24**, LAN está configurada como **192.168.20.1/24**, el portátil usa **192.168.20.254/24**, el ping a LAN funciona y se ha accedido a la página de inicio de sesión.
@@ -1102,7 +1104,6 @@ Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado
 <img width="529" height="332" alt="image" src="https://github.com/user-attachments/assets/e5de5f44-3cc2-4bf1-9368-51f300e6ee42" />
 
 <img width="491" height="427" alt="image" src="https://github.com/user-attachments/assets/49570dd3-5f7f-4c5e-aa9f-00b5f36edf24" />
-
 
 #### 8. Prueba final prevista
 
