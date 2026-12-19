@@ -612,6 +612,16 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 <img width="809" height="494" alt="image" src="https://github.com/user-attachments/assets/0b4ace9e-309d-49c3-bb27-55eb3773c015" />
 
+<img width="506" height="371" alt="image" src="https://github.com/user-attachments/assets/9981e9d3-8f81-468f-9bc5-9b2e4a922210" />
+
+<img width="442" height="361" alt="image" src="https://github.com/user-attachments/assets/02c67d66-51c9-497c-969f-5c5972e63f5e" />
+
+<img width="451" height="368" alt="image" src="https://github.com/user-attachments/assets/0a7aa536-50cc-4390-9bc3-b9ba1c989ecc" />
+
+<img width="451" height="368" alt="image" src="https://github.com/user-attachments/assets/ffb41d83-b91d-4710-844b-cdc32d3785f2" />
+
+<img width="761" height="500" alt="image" src="https://github.com/user-attachments/assets/0dac095e-1eab-4311-a240-873ad146a31f" />
+
 #### 8. Resultado actual
 
 Las capturas aportadas muestran que pfSense CE 2.9.2 está instalado, WAN recibe **10.0.2.15/24**, LAN está configurada como **192.168.20.1/24**, el portátil usa **192.168.20.254/24**, el ping a LAN funciona y se ha accedido a la página de inicio de sesión.
