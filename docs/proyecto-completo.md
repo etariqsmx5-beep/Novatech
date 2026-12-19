@@ -946,25 +946,26 @@ Las siguientes imágenes se han añadido a la documentación del proyecto y corr
 
 Se observa la máquina **NOVATECH_DHCP**, Windows Server 2022 (64-bit), con **2048 MB de RAM**, disco virtual de **40 GB** y adaptador Host-Only.
 
-![Configuración de la máquina virtual NOVATECH_DHCP en VirtualBox](capturas/DHCP/DHCP-01-vm-virtualbox.webp)
+<img width="1081" height="754" alt="Imagen de ChatGPT 19 dic 2026, 14_05_19" src="https://github.com/user-attachments/assets/c74ae8a1-44ed-474c-91aa-29fb81c1450d" />
+
 
 ##### 7.2. Configuración IPv4 estática
 
 La tarjeta Ethernet utiliza **192.168.20.10/24**, puerta de enlace **192.168.20.1** y DNS preferido **192.168.20.11**.
 
-![Propiedades IPv4 con la dirección estática del servidor DHCP](capturas/DHCP/DHCP-02-ipv4-static.webp)
+<img width="509" height="439" alt="image" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5" />
 
 ##### 7.3. Panel de Server Manager
 
 El panel muestra el rol DHCP instalado en el servidor.
 
-![Panel de Server Manager con el rol DHCP](capturas/DHCP/DHCP-03-server-manager-dashboard.webp)
+<img width="1017" height="532" alt="Imagen de ChatGPT 19 dic 2026, 14_06_22" src="https://github.com/user-attachments/assets/d74a7f51-c2c1-4978-a265-9fd0094f4742" />
 
 ##### 7.4. Servidor en la lista de administración
 
 Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado en línea.
 
-![DHCP01 en la lista de todos los servidores](capturas/DHCP/DHCP-04-all-servers.webp)
+<img width="1017" height="532" alt="Imagen de ChatGPT 19 dic 2026, 14_06_22" src="https://github.com/user-attachments/assets/4062fcb9-40dc-4a53-a077-ea2125b8309e" />
 
 ##### 7.5. Consola de DHCP y advertencia de configuración
 
