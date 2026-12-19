@@ -967,7 +967,8 @@ El panel muestra el rol DHCP instalado en el servidor.
 
 Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado en línea.
 
-<img width="1017" height="532" alt="Imagen de ChatGPT 19 dic 2026, 14_06_56" src="https://github.com/user-attachments/assets/e212a682-3c02-44ef-9428-f4ff16b044fb" />
+<img width="527" height="273" alt="image" src="https://github.com/user-attachments/assets/86c53685-5f3e-45ae-9103-5417710c7f51" />
+
 
 ##### Evidencia anterior que debe revisarse
 
@@ -997,29 +998,22 @@ En DHCP Manager se comprobará la concesión dentro de **Address Leases**.
 | Windows Server 2022 | Se observa Server Manager |
 | RAM / disco | 2048 MB / 40 GB |
 | Red Host-Only | Visible en VirtualBox |
-| IP estática | 192.168.20.10/24, gateway 192.168.20.1, DNS 192.168.20.11 |
-| Nombre DHCP01 | Aparece en Server Manager; falta una comprobación actual con `hostname` porque una captura anterior muestra otro nombre |
-| Rol DHCP | Aparece instalado |
-| Configuración posterior del rol | Advertencia pendiente en Server Manager |
-| Unión al dominio | No demostrada con estas capturas |
-| Autorización DHCP | Pendiente de comprobar |
-| Ámbito NOVATECH-CLIENTES | Pendiente |
-| DHCP Relay | Pendiente |
-| Concesión a un cliente | Pendiente |
+| IP estática | 192.168.20.10/24, gateway 192.168.20.1, DNS 192.168.20.11|
+| Rol DHCP | Instalado |
+| Unión al dominio |  |
+| Autorización DHCP |  |
+| Ámbito NOVATECH-CLIENTES |  |
+| DHCP Relay |  |
+| Concesión a un cliente |  |
 
 #### 10. Incidencias
 
-**Incidencia 1. Advertencia de configuración posterior del rol DHCP**
+**Incidencia 1. 
 
-Server Manager muestra **“Requiere configuración para Servidor DHCP en DHCP01”** y eventos con identificadores **10020, 1035 y 1036**. Las capturas no contienen el detalle de los mensajes, por lo que todavía no se puede afirmar cuál es la causa. Abrir **Más…** y consultar los eventos en el Visor de eventos; documentar el mensaje completo, la causa confirmada y la solución.
+**Incidencia 2.
 
-**Incidencia 2. Diferencia en el nombre del equipo**
 
-Una captura anterior de `ipconfig` muestra el hostname **WIN-NIH7CFVB550**, mientras que Server Manager identifica el servidor como **DHCP01**. Comprobar el nombre actual con `hostname` y obtener una captura nueva de `hostname` e `ipconfig /all`. No usar la captura anterior para afirmar que el nombre DHCP01 está confirmado por CMD.
 
-**Nota sobre la IP estática**
-
-La configuración estática **192.168.20.10/24** es correcta para el servidor DHCP en la red GESTIÓN. Que la tarjeta de red no tenga DHCP habilitado es normal para un servidor con IP estática; no es un error.
 
 [↑ Volver al índice](../README.md#1-índice)
 
