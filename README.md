@@ -730,11 +730,11 @@ Resultado esperado: el nombre se resuelve a **192.168.20.11**.
 
 <img width="618" height="492" alt="image2" src="https://github.com/user-attachments/assets/cafcce82-d27a-491b-831c-8c2c254ca1e4" />
 
-<img width="449" height="350" alt="image7" src="https://github.com/user-attachments/assets/a9116867-6846-4e4f-8c60-f00a4c0e43a4" />
-
 <img width="395" height="422" alt="image12" src="https://github.com/user-attachments/assets/2c2a3d3b-7b97-4766-9b4a-aec0402324ab" />
 
 <img width="314" height="348" alt="image30" src="https://github.com/user-attachments/assets/8a366716-d50f-4ddd-9bb1-2585574d79d5" />
+
+<img width="449" height="350" alt="image7" src="https://github.com/user-attachments/assets/a9116867-6846-4e4f-8c60-f00a4c0e43a4" />
 
 <img width="449" height="425" alt="image31" src="https://github.com/user-attachments/assets/e4baacb0-c663-4d04-a8af-08b8b6f89f57" />
 
