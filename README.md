@@ -12,6 +12,8 @@
 
 ## 1. Índice
 
+Selecciona cualquier apartado para ir directamente a esa sección dentro de este mismo README.
+
 ### Presentación del proyecto
 
 - [2. Introducción - ¿Qué estamos haciendo?](#2-introducción---qué-estamos-haciendo)
@@ -289,10 +291,10 @@ el frontend, backend y base de datos.
 
 | Servicio | Tecnología | Versión | Puerto | Descripción de uso | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| DNS | Windows DNS Server | 2022 | TCP/UDP 53 | Resolver los nombres de dominio en direcciones IP. | [DNS](https://learn.microsoft.com/es-es/windows-server/networking/dns/) |
-| DHCP | Windows DHCP Server | 2022 | UDP 67/68 | Asignar automáticamente direcciones IP a los clientes. | [DHCP](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/) |
-| AD DS | Active Directory | 2022 | 88, 389, 445 y otros | Gestionar los usuarios, grupos y equipos del dominio. | [AD DS](https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/) |
-| LDAP | Active Directory LDAP/LDAPS | LDAP v3 | TCP 389/636 | Permitir la autenticación de los usuarios mediante el directorio. | [LDAP](https://learn.microsoft.com/windows-server/identity/ad-ds/) |
+| DNS | Windows DNS Server | 2022 | TCP/UDP 53 | Resolver los nombres de dominio en direcciones IP. | [DNS](https://learn.microsoft.com/es-es/windows-server/networking/dns/dns-overview) |
+| DHCP | Windows DHCP Server | 2022 | UDP 67/68 | Asignar automáticamente direcciones IP a los clientes. | [DHCP](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server) |
+| AD DS | Active Directory | 2022 | 88, 389, 445 y otros | Gestionar los usuarios, grupos y equipos del dominio. | [AD DS](https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) |
+| LDAP | Active Directory LDAP/LDAPS | LDAP v3 | TCP 389/636 | Permitir la autenticación de los usuarios mediante el directorio. | [LDAP](https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/configure-ldap-signing-certificates) |
 | Firewall | pfSense CE | 2.9.2 | Según servicio | Proteger la red y controlar las conexiones entre las zonas. | [pfSense](https://docs.netgate.com/pfsense/en/latest/) |
 | FTPS | vsftpd | 3.0.x | TCP 21 y rango pasivo | Transferir archivos de forma cifrada al servidor. | [vsftpd](https://security.appspot.com/vsftpd.html) |
 | SSH | OpenSSH | 9.6.x | TCP 22 | Administrar los servidores Linux remotamente. | [OpenSSH](https://www.openssh.com/) |
@@ -661,7 +663,7 @@ Además, Active Directory necesita DNS para que los equipos del dominio puedan l
 
 #### 4. ¿Dónde hay información oficial?
 
-- [Microsoft Learn – Instalar y configurar DNS Server](https://learn.microsoft.com/en-us/windows-server/networking/dns/quickstart-install-configure-dns-server)
+- [Microsoft Learn – Instalar y configurar DNS Server](https://learn.microsoft.com/es-es/windows-server/networking/dns/quickstart-install-configure-dns-server)
 - [Microsoft Learn – DNS y Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/dns-and-ad-ds)
 - [Microsoft Learn – Instalar Active Directory Domain Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
 
@@ -848,7 +850,7 @@ En NovaTech, el servidor DHCP estará en GESTIÓN y asignará direcciones a los 
 
 #### 4. ¿Dónde hay información oficial?
 
-- [Microsoft Learn – Instalar y configurar DHCP Server](https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
+- [Microsoft Learn – Instalar y configurar DHCP Server](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
 - [Netgate – DHCP Relay en pfSense](https://docs.netgate.com/pfsense/en/latest/services/dhcp/relay.html)
 
 #### 5. Extras
