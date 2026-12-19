@@ -1093,11 +1093,15 @@ Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado
 
 <img width="491" height="435" alt="image" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953" />
 
-<img width="503" height="412" alt="image" src="https://github.com/user-attachments/assets/5dcd78a2-4643-4ad6-a954-bf7f490dd513" />
+<img width="488" height="416" alt="image" src="https://github.com/user-attachments/assets/fe69a854-e52c-4844-8881-f1b920f01691" />
 
+<img width="485" height="406" alt="image" src="https://github.com/user-attachments/assets/b6866134-2735-4583-a37d-907d10d917cc" />
 
+<img width="476" height="412" alt="image" src="https://github.com/user-attachments/assets/e52c6158-9738-4ca4-9a12-3d6884a2da20" />
 
+<img width="529" height="332" alt="image" src="https://github.com/user-attachments/assets/e5de5f44-3cc2-4bf1-9368-51f300e6ee42" />
 
+<img width="491" height="427" alt="image" src="https://github.com/user-attachments/assets/49570dd3-5f7f-4c5e-aa9f-00b5f36edf24" />
 
 
 #### 8. Prueba final prevista
