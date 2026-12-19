@@ -9,7 +9,6 @@
 
 ---
 
-[↑ Volver al índice](#1-índice)
 
 ## 1. Índice
 
@@ -26,7 +25,6 @@
   - [3.7 Materiales lógicos](#37-materiales-lógicos)
   - [3.8 Recursos](#38-recursos)
 
-[↑ Volver al índice](#1-índice)
 
 ### Arquitectura del proyecto
 
@@ -35,7 +33,6 @@
   - [4.2 Arquitectura del sistema](#42-arquitectura-del-sistema)
   - [4.3 Comunicación entre componentes](#43-comunicación-entre-componentes)
 
-[↑ Volver al índice](#1-índice)
 
 ### Tecnologías e infraestructura
 
@@ -43,7 +40,6 @@
   - [5.1 Servicios de red](#51-servicios-de-red)
   - [5.2 Requisitos de hardware](#52-requisitos-de-hardware)
 
-[↑ Volver al índice](#1-índice)
 
 ### Red
 
@@ -52,7 +48,6 @@
   - [b. Mapa físico](#b-mapa-físico)
   - [c. Mapa lógico](#c-mapa-lógico)
 
-[↑ Volver al índice](#1-índice)
 
 ### Web
 
@@ -62,7 +57,6 @@
   - [f. Mapa de navegabilidad](#f-mapa-de-navegabilidad)
   - [g. Base de datos](#g-base-de-datos)
 
-[↑ Volver al índice](#1-índice)
 
 ### Servicios
 
@@ -74,7 +68,6 @@
   - [l. Firewall](#l-firewall)
   - [m. Copias de seguridad](#m-copias-de-seguridad)
 
-[↑ Volver al índice](#1-índice)
 
 ### Final del proyecto
 
@@ -83,7 +76,6 @@
 
 ---
 
-[↑ Volver al índice](#1-índice)
 
 ## 2. Introducción - ¿Qué estamos haciendo?
 
