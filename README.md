@@ -548,8 +548,6 @@ Guardar las capturas en **docs/capturas/PFSENSE/**.
 
 <img width="391" height="245" alt="image34" src="https://github.com/user-attachments/assets/093022a1-fd00-4aa5-a278-33cac98387c3" />
 
-<img width="391" height="245" alt="image34" src="https://github.com/user-attachments/assets/acfc4293-6ce8-4dca-8569-d36a84531169" />
-
 - PFSENSE-06-version-2.9.2.png: versión instalada.
 
 <img width="401" height="254" alt="image5" src="https://github.com/user-attachments/assets/b89c34d6-9a93-4b07-b874-b10778cc11e5" />
