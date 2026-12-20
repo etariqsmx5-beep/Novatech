@@ -1223,19 +1223,21 @@ Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado
 
 <img width="527" alt="Lista de todos los servidores: DHCP01 en línea con IPv4 192.168.20.10" src="https://github.com/user-attachments/assets/86c53685-5f3e-45ae-9103-5417710c7f51" />
 
-##### 7.6. 
+##### 7.6. Capturas adicionales del servidor DHCP
 
-<img width="491" height="435" alt="image" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953" />
+Se han conservado seis capturas adicionales subidas al repositorio. Sus descripciones originales no identifican qué ventana o acción aparece en cada una; por tanto, se incluyen como evidencia complementaria, pero no se utilizan para afirmar que la configuración posterior, la autorización o el ámbito ya estén terminados. Para documentarlas por separado, será necesario comprobar visualmente cada pantalla y añadir un pie descriptivo.
 
-<img width="488" height="416" alt="image" src="https://github.com/user-attachments/assets/fe69a854-e52c-4844-8881-f1b920f01691" />
+<img width="491" height="435" alt="Captura complementaria 1 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953" />
 
-<img width="485" height="406" alt="image" src="https://github.com/user-attachments/assets/b6866134-2735-4583-a37d-907d10d917cc" />
+<img width="488" height="416" alt="Captura complementaria 2 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/fe69a854-e52c-4844-8881-f1b920f01691" />
 
-<img width="476" height="412" alt="image" src="https://github.com/user-attachments/assets/e52c6158-9738-4ca4-9a12-3d6884a2da20" />
+<img width="485" height="406" alt="Captura complementaria 3 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/b6866134-2735-4583-a37d-907d10d917cc" />
 
-<img width="529" height="332" alt="image" src="https://github.com/user-attachments/assets/e5de5f44-3cc2-4bf1-9368-51f300e6ee42" />
+<img width="476" height="412" alt="Captura complementaria 4 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/e52c6158-9738-4ca4-9a12-3d6884a2da20" />
 
-<img width="491" height="427" alt="image" src="https://github.com/user-attachments/assets/49570dd3-5f7f-4c5e-aa9f-00b5f36edf24" />
+<img width="529" height="332" alt="Captura complementaria 5 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/e5de5f44-3cc2-4bf1-9368-51f300e6ee42" />
+
+<img width="491" height="427" alt="Captura complementaria 6 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/49570dd3-5f7f-4c5e-aa9f-00b5f36edf24" />
 
 #### 8. Prueba final prevista
 
@@ -1253,18 +1255,49 @@ Se comprobará que recibe una IP del rango **192.168.10.100–192.168.10.200**, 
 
 #### 9. Estado actual
 
-| Elemento | Estado demostrado por las capturas |
+| Elemento | Estado demostrado por la documentación disponible |
 |---|---|
-| VM NOVATECH_DHCP | Creada y en ejecución |
-| Windows Server 2022 | Server Manager abierto |
+| VM NOVATECH_DHCP | Creada; la captura de VirtualBox muestra la máquina y su adaptador Host-Only |
+| Sistema operativo | Windows Server 2022 |
 | RAM / disco | 2048 MB / 40 GB |
-| Adaptador | Host-Only |
 | IP estática | 192.168.20.10/24 |
-| Gateway / DNS | 192.168.20.1 / 192.168.20.11 |
-|
+| Puerta de enlace / DNS | 192.168.20.1 / 192.168.20.11 |
+| Nombre del servidor | Server Manager muestra DHCP01; una captura anterior de `ipconfig /all` muestra WIN-NIH7CFVB550. Falta confirmar el nombre actual con `hostname` |
+| Rol DHCP | Instalado, según Server Manager |
+| Configuración posterior del rol | No se acredita como finalizada; la documentación registra una advertencia y eventos 1035/1036 |
+| Evento 1035 / 1036 | Asociados a la creación o búsqueda de los grupos locales DHCP Users y DHCP Administrators; falta revisar el código de error y el mensaje completo |
+| Evento 10020 | Advertencia de DHCPv6 por una dirección IPv6 dinámica; no demuestra por sí sola un fallo de DHCPv4 |
+| Pertenencia a novatech.test | Pendiente de comprobar |
+| Autorización en Active Directory | Pendiente de comprobar |
+| Ámbito NOVATECH-CLIENTES | Pendiente de crear y verificar |
+| DHCP Relay en pfSense | Pendiente de configurar |
+| Concesión a un cliente | Pendiente de realizar y documentar |
+
+Las seis capturas complementarias del apartado 7.6 se conservan, pero todavía no tienen descripciones que permitan identificar con seguridad cada pantalla. No se consideran prueba suficiente para cambiar los estados de la tabla.
 
 #### 10. Incidencias
 
+**Incidencia 1. Diferencia en el nombre del equipo**
+
+La captura anterior de `ipconfig /all` muestra el hostname **WIN-NIH7CFVB550**, mientras que Server Manager muestra el servidor como **DHCP01**. Comprobar el nombre actual desde DHCP01 con:
+
+```cmd
+hostname
+```
+
+Si el resultado es DHCP01, obtener una nueva captura de `hostname` y `ipconfig /all`. Hasta entonces, no presentar la captura antigua como prueba del nombre actual.
+
+**Incidencia 2. Configuración posterior del rol DHCP**
+
+La documentación registra una advertencia de configuración posterior y los eventos 1035 y 1036. Estos eventos indican que el servicio DHCP no pudo crear o localizar los grupos locales **DHCP Users** y **DHCP Administrators**, respectivamente. Hay que abrir cada evento y revisar el texto completo y el código de error antes de aplicar una solución.
+
+**Incidencia 3. Advertencia DHCPv6 (evento 10020)**
+
+El evento 10020 indica que el equipo tiene al menos una dirección IPv6 asignada dinámicamente y recomienda utilizar direcciones IPv6 estáticas para un funcionamiento fiable de DHCPv6. No debe confundirse con un error del ámbito IPv4 de CLIENTES.
+
+**Incidencia 4. Estado de la implementación**
+
+La instalación del rol DHCP no significa que el servicio ya esté listo para los clientes. Antes de probar la asignación de direcciones deben comprobarse la configuración posterior, la pertenencia al dominio, la autorización en Active Directory, el ámbito IPv4 y DHCP Relay. La prueba final requiere un cliente conectado a CLIENTES y una concesión visible en DHCP Manager.
 
 [↑ Volver al índice](../README.md#1-índice)
 
