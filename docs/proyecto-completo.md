@@ -810,6 +810,15 @@ Las capturas de esta sección están insertadas directamente en la memoria media
 
 <img width="611" height="382" alt="image" src="https://github.com/user-attachments/assets/5e3ed3bc-b140-446f-b52d-16c16f50eaf6" />
 
+<img width="611" height="391" alt="image" src="https://github.com/user-attachments/assets/4a7ae2ad-72fa-4ec4-972d-386a82f8e5dc" />
+
+<img width="781" height="478" alt="image" src="https://github.com/user-attachments/assets/351c2e40-83d2-4e36-8a02-6cedca5aedfc" />
+
+<img width="419" height="389" alt="image" src="https://github.com/user-attachments/assets/44f15f54-30f9-4d51-a55a-35af9ac36950" />
+
+<img width="435" height="154" alt="image" src="https://github.com/user-attachments/assets/d3e64063-a06b-4fdb-84eb-18e0cf7b2999" />
+
+
 
 
 #### 9. Resultado actual
