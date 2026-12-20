@@ -649,82 +649,82 @@ Las capturas de esta sección están insertadas directamente en la memoria media
 
 - PFSENSE-01-vm-settings.png: recursos de la máquina.
 
-<img width="774" alt="Máquina virtual NOVATECH_PFSENSE: recursos, captura 1 de 2" src="https://github.com/user-attachments/assets/c63c2e71-9f53-4b80-a2a8-875e1bfe3755" />
+<img width="774" alt="Máquina virtual NOVATECH_PFSENSE: recursos, captura 1 de 2" src="https://github.com/user-attachments/assets/c63c2e71-9f53-4b80-a2a8-875e1bfe3755"  loading="eager" />
 
-<img width="361" alt="Máquina virtual NOVATECH_PFSENSE: detalles de configuración, captura 2 de 2" src="https://github.com/user-attachments/assets/2a93b170-cf8e-4764-9185-4774951b651f" />
+<img width="361" alt="Máquina virtual NOVATECH_PFSENSE: detalles de configuración, captura 2 de 2" src="https://github.com/user-attachments/assets/2a93b170-cf8e-4764-9185-4774951b651f"  loading="eager" />
 
 - PFSENSE-02-adapters.png: WAN NAT y GESTIÓN Host-Only.
   
-<img width="796" alt="Adaptador de red NAT para la interfaz WAN de pfSense" src="https://github.com/user-attachments/assets/a3b5071a-a37e-4164-b847-0f0bfbdd2e41" />
+<img width="796" alt="Adaptador de red NAT para la interfaz WAN de pfSense" src="https://github.com/user-attachments/assets/a3b5071a-a37e-4164-b847-0f0bfbdd2e41"  loading="eager" />
 
-<img width="959" alt="Adaptador de red Host-Only para la red GESTIÓN" src="https://github.com/user-attachments/assets/e9d36149-0305-4a29-b0cb-b6d02f779906" />
+<img width="959" alt="Adaptador de red Host-Only para la red GESTIÓN" src="https://github.com/user-attachments/assets/e9d36149-0305-4a29-b0cb-b6d02f779906"  loading="eager" />
 
 
 - PFSENSE-03-wan-dhcp.png: selección de DHCP para la interfaz WAN.
 
-<img width="458" alt="Configuración final de WAN en modo DHCP (cliente)" src="https://github.com/user-attachments/assets/12304706-10a2-456b-ac32-b2ad5cc98cb3" />
+<img width="458" alt="Configuración final de WAN en modo DHCP (cliente)" src="https://github.com/user-attachments/assets/12304706-10a2-456b-ac32-b2ad5cc98cb3"  loading="eager" />
 
 
 - PFSENSE-04-lan-gestion.png: LAN 192.168.20.1/24 y DHCPD desactivado.
 
-<img width="377" alt="Interfaz LAN de pfSense con dirección 192.168.20.1/24, captura 1 de 3" src="https://github.com/user-attachments/assets/15a6a70c-99f0-4d40-9209-19ba669638db" />
+<img width="377" alt="Interfaz LAN de pfSense con dirección 192.168.20.1/24, captura 1 de 3" src="https://github.com/user-attachments/assets/15a6a70c-99f0-4d40-9209-19ba669638db"  loading="eager" />
 
-<img width="398" alt="Configuración de DHCPD desactivado en GESTIÓN, captura 2 de 3" src="https://github.com/user-attachments/assets/a5ee81a5-7ddf-4b9e-b1ba-e5003847f24f" />
+<img width="398" alt="Configuración de DHCPD desactivado en GESTIÓN, captura 2 de 3" src="https://github.com/user-attachments/assets/a5ee81a5-7ddf-4b9e-b1ba-e5003847f24f"  loading="eager" />
 
-<img width="445" alt="Detalles de la configuración LAN de GESTIÓN, captura 3 de 3" src="https://github.com/user-attachments/assets/92615134-51a0-4f29-9aa1-42df722bfd8f" />
+<img width="445" alt="Detalles de la configuración LAN de GESTIÓN, captura 3 de 3" src="https://github.com/user-attachments/assets/92615134-51a0-4f29-9aa1-42df722bfd8f"  loading="eager" />
 
 
 - PFSENSE-05-install-ce.png: selección de Install CE.
 
-<img width="391" alt="Instalador de pfSense con la opción Install CE seleccionada" src="https://github.com/user-attachments/assets/093022a1-fd00-4aa5-a278-33cac98387c3" />
+<img width="391" alt="Instalador de pfSense con la opción Install CE seleccionada" src="https://github.com/user-attachments/assets/093022a1-fd00-4aa5-a278-33cac98387c3"  loading="eager" />
 
 - PFSENSE-06-version-2.9.2.png: versión instalada.
 
-<img width="401" alt="Versión instalada de pfSense CE 2.9.2" src="https://github.com/user-attachments/assets/b89c34d6-9a93-4b07-b874-b10778cc11e5" />
+<img width="401" alt="Versión instalada de pfSense CE 2.9.2" src="https://github.com/user-attachments/assets/b89c34d6-9a93-4b07-b874-b10778cc11e5"  loading="eager" />
 
 - PFSENSE-07-zfs-gpt.png: sistema de archivos y particiones seleccionados.
 
-<img width="383" alt="Selección del sistema de archivos ZFS, captura 1 de 2" src="https://github.com/user-attachments/assets/de59a024-3d84-4d42-bb58-21857c0e20d2" />
+<img width="383" alt="Selección del sistema de archivos ZFS, captura 1 de 2" src="https://github.com/user-attachments/assets/de59a024-3d84-4d42-bb58-21857c0e20d2"  loading="eager" />
 
-<img width="374" alt="Selección del esquema de particiones GPT, captura 2 de 2" src="https://github.com/user-attachments/assets/ef6b2160-b7e3-4cfa-be1c-9a08cdbebb3c" />
+<img width="374" alt="Selección del esquema de particiones GPT, captura 2 de 2" src="https://github.com/user-attachments/assets/ef6b2160-b7e3-4cfa-be1c-9a08cdbebb3c"  loading="eager" />
 
 - PFSENSE-08-console-interfaces.png: consola con WAN y LAN.
 
-<img width="398" alt="Consola de pfSense con las interfaces WAN y LAN" src="https://github.com/user-attachments/assets/b99f4f3d-85c5-4a64-a9a4-b58c5231de62" />
+<img width="398" alt="Consola de pfSense con las interfaces WAN y LAN" src="https://github.com/user-attachments/assets/b99f4f3d-85c5-4a64-a9a4-b58c5231de62"  loading="eager" />
 
 - PFSENSE-09-hostonly-ip.png: Host-Only del portátil en 192.168.20.254.
 
-<img width="703" alt="Adaptador Host-Only del portátil, captura 1 de 2" src="https://github.com/user-attachments/assets/28a530de-4a09-4e90-a915-aaec70c8af94" />
+<img width="703" alt="Adaptador Host-Only del portátil, captura 1 de 2" src="https://github.com/user-attachments/assets/28a530de-4a09-4e90-a915-aaec70c8af94"  loading="eager" />
 
-<img width="299" alt="Configuración IPv4 del Host-Only del portátil en 192.168.20.254, captura 2 de 2" src="https://github.com/user-attachments/assets/2c538795-ea86-49d5-af0a-1ce4dccb1505" />
+<img width="299" alt="Configuración IPv4 del Host-Only del portátil en 192.168.20.254, captura 2 de 2" src="https://github.com/user-attachments/assets/2c538795-ea86-49d5-af0a-1ce4dccb1505"  loading="eager" />
 
 - PFSENSE-10-ping.png: ping correcto a 192.168.20.1.
 
-<img width="425" alt="Prueba de conectividad mediante ping a 192.168.20.1" src="https://github.com/user-attachments/assets/1b3bb488-907d-4ce5-9668-7561bd73de52" />
+<img width="425" alt="Prueba de conectividad mediante ping a 192.168.20.1" src="https://github.com/user-attachments/assets/1b3bb488-907d-4ce5-9668-7561bd73de52"  loading="eager" />
 
 - PFSENSE-11-login.png: inicio de sesión web.
 
-<img width="557" alt="Inicio de sesión en el panel web de pfSense, captura 1 de 2" src="https://github.com/user-attachments/assets/23f220af-2b4b-4f43-8f04-f5ebb72e69b7" />
+<img width="557" alt="Inicio de sesión en el panel web de pfSense, captura 1 de 2" src="https://github.com/user-attachments/assets/23f220af-2b4b-4f43-8f04-f5ebb72e69b7"  loading="eager" />
 
-<img width="660" alt="Inicio de sesión en el panel web de pfSense, captura 2 de 2" src="https://github.com/user-attachments/assets/4d401ca2-888a-4643-9bec-528e7f172a51" />
+<img width="660" alt="Inicio de sesión en el panel web de pfSense, captura 2 de 2" src="https://github.com/user-attachments/assets/4d401ca2-888a-4643-9bec-528e7f172a51"  loading="eager" />
 
 - PFSENSE-12-setup-wizard.png: primera pantalla del asistente
 
-<img width="398" alt="Primera pantalla del asistente de configuración de pfSense" src="https://github.com/user-attachments/assets/db3787a0-dc1f-4b20-b5b1-54fbe6c81ee1" />
+<img width="398" alt="Primera pantalla del asistente de configuración de pfSense" src="https://github.com/user-attachments/assets/db3787a0-dc1f-4b20-b5b1-54fbe6c81ee1"  loading="eager" />
 
 **Capturas adicionales compartidas junto con el asistente** (se conservan como evidencia complementaria):
 
-<img width="809" height="494" alt="Captura complementaria 1 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0b4ace9e-309d-49c3-bb27-55eb3773c015" />
+<img width="809" height="494" alt="Captura complementaria 1 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0b4ace9e-309d-49c3-bb27-55eb3773c015"  loading="eager" />
 
-<img width="506" height="371" alt="Captura complementaria 2 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/9981e9d3-8f81-468f-9bc5-9b2e4a922210" />
+<img width="506" height="371" alt="Captura complementaria 2 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/9981e9d3-8f81-468f-9bc5-9b2e4a922210"  loading="eager" />
 
-<img width="442" height="361" alt="Captura complementaria 3 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/02c67d66-51c9-497c-969f-5c5972e63f5e" />
+<img width="442" height="361" alt="Captura complementaria 3 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/02c67d66-51c9-497c-969f-5c5972e63f5e"  loading="eager" />
 
-<img width="451" height="368" alt="Captura complementaria 4 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0a7aa536-50cc-4390-9bc3-b9ba1c989ecc" />
+<img width="451" height="368" alt="Captura complementaria 4 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0a7aa536-50cc-4390-9bc3-b9ba1c989ecc"  loading="eager" />
 
-<img width="451" height="368" alt="Captura complementaria 5 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/ffb41d83-b91d-4710-844b-cdc32d3785f2" />
+<img width="451" height="368" alt="Captura complementaria 5 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/ffb41d83-b91d-4710-844b-cdc32d3785f2"  loading="eager" />
 
-<img width="761" height="500" alt="Captura complementaria 6 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0dac095e-1eab-4311-a240-873ad146a31f" />
+<img width="761" height="500" alt="Captura complementaria 6 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0dac095e-1eab-4311-a240-873ad146a31f"  loading="eager" />
 
 #### 8. Resultado actual
 
@@ -758,11 +758,11 @@ Durante los primeros intentos se seleccionaron modos WAN que no correspondían a
 
 **Captura del primer intento con WAN en modo STATIC:**
 
-<img width="458" alt="Incidencia: primer intento de configuración de WAN con modo STATIC; no es la configuración final" src="https://github.com/user-attachments/assets/b3da60c4-1dc0-4a8b-a08f-9888d7e4c207" />
+<img width="458" alt="Incidencia: primer intento de configuración de WAN con modo STATIC; no es la configuración final" src="https://github.com/user-attachments/assets/b3da60c4-1dc0-4a8b-a08f-9888d7e4c207"  loading="eager" />
 
 **Captura de otro intento inicial de modo WAN, antes de dejar DHCP como configuración final:**
 
-<img width="458" alt="Incidencia: intento inicial de configuración de WAN antes de seleccionar DHCP" src="https://github.com/user-attachments/assets/3a8673df-94e0-433a-906c-c801493b0e6a" />
+<img width="458" alt="Incidencia: intento inicial de configuración de WAN antes de seleccionar DHCP" src="https://github.com/user-attachments/assets/3a8673df-94e0-433a-906c-c801493b0e6a"  loading="eager" />
 
 **Corrección aplicada:** seleccionar **DHCP (client)** en WAN. La captura de selección DHCP y la dirección WAN que aparece en la consola documentan el resultado final.
 
@@ -912,34 +912,34 @@ Resultado esperado: el nombre se resuelve a **192.168.20.11**.
 
 Las capturas siguientes se conservan en el orden en que se añadieron. Se ha mantenido cada imagen original y se ha corregido su texto alternativo para identificarla mejor.
 
-<img width="618" alt="Captura de DNS 01" src="https://github.com/user-attachments/assets/cafcce82-d27a-491b-831c-8c2c254ca1e4" />
+<img width="618" alt="Captura de DNS 01" src="https://github.com/user-attachments/assets/cafcce82-d27a-491b-831c-8c2c254ca1e4"  loading="eager" />
 
 
-<img width="395" alt="Captura de DNS 02" src="https://github.com/user-attachments/assets/2c2a3d3b-7b97-4766-9b4a-aec0402324ab" />
+<img width="395" alt="Captura de DNS 02" src="https://github.com/user-attachments/assets/2c2a3d3b-7b97-4766-9b4a-aec0402324ab"  loading="eager" />
 
 
-<img width="314" alt="Captura de DNS 03" src="https://github.com/user-attachments/assets/8a366716-d50f-4ddd-9bb1-2585574d79d5" />
+<img width="314" alt="Captura de DNS 03" src="https://github.com/user-attachments/assets/8a366716-d50f-4ddd-9bb1-2585574d79d5"  loading="eager" />
 
 
-<img width="449" alt="Captura de DNS 04" src="https://github.com/user-attachments/assets/a9116867-6846-4e4f-8c60-f00a4c0e43a4" />
+<img width="449" alt="Captura de DNS 04" src="https://github.com/user-attachments/assets/a9116867-6846-4e4f-8c60-f00a4c0e43a4"  loading="eager" />
 
 
-<img width="449" alt="Captura de DNS 05" src="https://github.com/user-attachments/assets/e4baacb0-c663-4d04-a8af-08b8b6f89f57" />
+<img width="449" alt="Captura de DNS 05" src="https://github.com/user-attachments/assets/e4baacb0-c663-4d04-a8af-08b8b6f89f57"  loading="eager" />
 
 
-<img width="446" alt="Captura de DNS 06" src="https://github.com/user-attachments/assets/9bac5c1e-73af-4a7c-a9b9-aecc18ce0cd5" />
+<img width="446" alt="Captura de DNS 06" src="https://github.com/user-attachments/assets/9bac5c1e-73af-4a7c-a9b9-aecc18ce0cd5"  loading="eager" />
 
 
-<img width="467" alt="Captura de DNS 07" src="https://github.com/user-attachments/assets/599af7d4-a567-4342-8ff9-287bac1d13e2" />
+<img width="467" alt="Captura de DNS 07" src="https://github.com/user-attachments/assets/599af7d4-a567-4342-8ff9-287bac1d13e2"  loading="eager" />
 
 
-<img width="461" alt="Captura de DNS 08" src="https://github.com/user-attachments/assets/0323da01-b8b8-4d0a-8530-274d7102c5ee" />
+<img width="461" alt="Captura de DNS 08" src="https://github.com/user-attachments/assets/0323da01-b8b8-4d0a-8530-274d7102c5ee"  loading="eager" />
 
 
-<img width="473" alt="Captura de DNS 09" src="https://github.com/user-attachments/assets/fa02656c-f2a6-40c1-ac84-c35cfdd2dffa" />
+<img width="473" alt="Captura de DNS 09" src="https://github.com/user-attachments/assets/fa02656c-f2a6-40c1-ac84-c35cfdd2dffa"  loading="eager" />
 
 
-<img width="490" alt="Captura de DNS 10" src="https://github.com/user-attachments/assets/628cd3f9-df06-4dc9-bbb0-8520f40882c0" />
+<img width="490" alt="Captura de DNS 10" src="https://github.com/user-attachments/assets/628cd3f9-df06-4dc9-bbb0-8520f40882c0"  loading="eager" />
 
 
 ##### Nombres recomendados para guardar las evidencias
@@ -1197,47 +1197,47 @@ Las siguientes capturas muestran el estado real de la VM, su dirección estátic
 
 Se observa la máquina **NOVATECH_DHCP**, Windows Server 2022 (64-bit), con **2048 MB de RAM**, disco virtual de **40 GB** y adaptador Host-Only.
 
-<img width="1081" alt="Máquina virtual NOVATECH_DHCP en VirtualBox: 2048 MB de RAM, disco de 40 GB y adaptador Host-Only" src="https://github.com/user-attachments/assets/c74ae8a1-44ed-474c-91aa-29fb81c1450d" />
+<img width="1081" alt="Máquina virtual NOVATECH_DHCP en VirtualBox: 2048 MB de RAM, disco de 40 GB y adaptador Host-Only" src="https://github.com/user-attachments/assets/c74ae8a1-44ed-474c-91aa-29fb81c1450d"  loading="eager" />
 
 ##### 7.2. Configuración IPv4 estática
 
 La ventana de propiedades IPv4 muestra **192.168.20.10/24**, puerta de enlace **192.168.20.1** y DNS preferido **192.168.20.11**.
 
-<img width="389" alt="Propiedades IPv4 del servidor DHCP01: IP estática 192.168.20.10, gateway 192.168.20.1 y DNS 192.168.20.11" src="https://github.com/user-attachments/assets/84e1b8ab-984c-42bc-97ea-237c5cb5b154" />
+<img width="389" alt="Propiedades IPv4 del servidor DHCP01: IP estática 192.168.20.10, gateway 192.168.20.1 y DNS 192.168.20.11" src="https://github.com/user-attachments/assets/84e1b8ab-984c-42bc-97ea-237c5cb5b154"  loading="eager" />
 
 ##### 7.3. Comprobación anterior mediante ipconfig
 
 La salida de `ipconfig /all` muestra la dirección **192.168.20.10**, máscara **255.255.255.0**, gateway **192.168.20.1** y DNS **192.168.20.11**. Sin embargo, también muestra el hostname **WIN-NIH7CFVB550**. Esta captura es anterior o no coincide con el nombre DHCP01 que aparece en Server Manager; hay que obtener una nueva captura después de comprobar `hostname`.
 
-<img width="509" alt="Captura previa de ipconfig: configuración IP correcta, pero hostname WIN-NIH7CFVB550 pendiente de comprobar" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5" />
+<img width="509" alt="Captura previa de ipconfig: configuración IP correcta, pero hostname WIN-NIH7CFVB550 pendiente de comprobar" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5"  loading="eager" />
 
 ##### 7.4. Panel de Server Manager
 
 El panel muestra el rol DHCP instalado en el servidor.
 
-<img width="506" alt="Panel de Server Manager con el rol DHCP instalado" src="https://github.com/user-attachments/assets/fcf44d38-b4d0-4c81-b0ef-ad6bc286ebcb" />
+<img width="506" alt="Panel de Server Manager con el rol DHCP instalado" src="https://github.com/user-attachments/assets/fcf44d38-b4d0-4c81-b0ef-ad6bc286ebcb"  loading="eager" />
 
 ##### 7.5. Servidor en la lista de administración
 
 Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado en línea.
 
-<img width="527" alt="Lista de todos los servidores: DHCP01 en línea con IPv4 192.168.20.10" src="https://github.com/user-attachments/assets/86c53685-5f3e-45ae-9103-5417710c7f51" />
+<img width="527" alt="Lista de todos los servidores: DHCP01 en línea con IPv4 192.168.20.10" src="https://github.com/user-attachments/assets/86c53685-5f3e-45ae-9103-5417710c7f51"  loading="eager" />
 
 ##### 7.6. Capturas adicionales del servidor DHCP
 
 Se han conservado seis capturas adicionales subidas al repositorio. Sus descripciones originales no identifican qué ventana o acción aparece en cada una; por tanto, se incluyen como evidencia complementaria, pero no se utilizan para afirmar que la configuración posterior, la autorización o el ámbito ya estén terminados. Para documentarlas por separado, será necesario comprobar visualmente cada pantalla y añadir un pie descriptivo.
 
-<img width="491" height="435" alt="Captura complementaria 1 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953" />
+<img width="491" height="435" alt="Captura complementaria 1 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953"  loading="eager" />
 
-<img width="488" height="416" alt="Captura complementaria 2 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/fe69a854-e52c-4844-8881-f1b920f01691" />
+<img width="488" height="416" alt="Captura complementaria 2 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/fe69a854-e52c-4844-8881-f1b920f01691"  loading="eager" />
 
-<img width="485" height="406" alt="Captura complementaria 3 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/b6866134-2735-4583-a37d-907d10d917cc" />
+<img width="485" height="406" alt="Captura complementaria 3 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/b6866134-2735-4583-a37d-907d10d917cc"  loading="eager" />
 
-<img width="476" height="412" alt="Captura complementaria 4 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/e52c6158-9738-4ca4-9a12-3d6884a2da20" />
+<img width="476" height="412" alt="Captura complementaria 4 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/e52c6158-9738-4ca4-9a12-3d6884a2da20"  loading="eager" />
 
-<img width="529" height="332" alt="Captura complementaria 5 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/e5de5f44-3cc2-4bf1-9368-51f300e6ee42" />
+<img width="529" height="332" alt="Captura complementaria 5 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/e5de5f44-3cc2-4bf1-9368-51f300e6ee42"  loading="eager" />
 
-<img width="491" height="427" alt="Captura complementaria 6 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/49570dd3-5f7f-4c5e-aa9f-00b5f36edf24" />
+<img width="491" height="427" alt="Captura complementaria 6 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/49570dd3-5f7f-4c5e-aa9f-00b5f36edf24"  loading="eager" />
 
 #### 8. Prueba final prevista
 
