@@ -916,48 +916,9 @@ Resultado esperado: el nombre se resuelve a **192.168.20.11**.
 
 #### 7. Capturas DNS
 
-Las capturas siguientes se conservan en el orden en que se añadieron. Se ha mantenido cada imagen original y se ha corregido su texto alternativo para identificarla mejor.
+Las 10 capturas de AD DS y DNS se han trasladado a un archivo independiente para que las imágenes no desplacen el contenido de la memoria principal al cargar la página.
 
-<img width="618" alt="Captura de DNS 01" src="https://github.com/user-attachments/assets/cafcce82-d27a-491b-831c-8c2c254ca1e4"  loading="eager" />
-
-
-<img width="395" alt="Captura de DNS 02" src="https://github.com/user-attachments/assets/2c2a3d3b-7b97-4766-9b4a-aec0402324ab"  loading="eager" />
-
-
-<img width="314" alt="Captura de DNS 03" src="https://github.com/user-attachments/assets/8a366716-d50f-4ddd-9bb1-2585574d79d5"  loading="eager" />
-
-
-<img width="449" alt="Captura de DNS 04" src="https://github.com/user-attachments/assets/a9116867-6846-4e4f-8c60-f00a4c0e43a4"  loading="eager" />
-
-
-<img width="449" alt="Captura de DNS 05" src="https://github.com/user-attachments/assets/e4baacb0-c663-4d04-a8af-08b8b6f89f57"  loading="eager" />
-
-
-<img width="446" alt="Captura de DNS 06" src="https://github.com/user-attachments/assets/9bac5c1e-73af-4a7c-a9b9-aecc18ce0cd5"  loading="eager" />
-
-
-<img width="467" alt="Captura de DNS 07" src="https://github.com/user-attachments/assets/599af7d4-a567-4342-8ff9-287bac1d13e2"  loading="eager" />
-
-
-<img width="461" alt="Captura de DNS 08" src="https://github.com/user-attachments/assets/0323da01-b8b8-4d0a-8530-274d7102c5ee"  loading="eager" />
-
-
-<img width="473" alt="Captura de DNS 09" src="https://github.com/user-attachments/assets/fa02656c-f2a6-40c1-ac84-c35cfdd2dffa"  loading="eager" />
-
-
-<img width="490" alt="Captura de DNS 10" src="https://github.com/user-attachments/assets/628cd3f9-df06-4dc9-bbb0-8520f40882c0"  loading="eager" />
-
-
-##### Nombres recomendados para guardar las evidencias
-
-Guardar las evidencias en **docs/capturas/DNS/**.
-
-- DNS-01-server-manager.png: Server Manager con el servidor.
-- DNS-02-domain.png: dominio visible en Active Directory Users and Computers.
-- DNS-03-static-ip.png: configuración IPv4 de GESTIÓN.
-- DNS-04-zone.png: zona novatech.test en DNS Manager.
-- DNS-05-record-a.png: registro A del controlador de dominio.
-- DNS-06-nslookup.png: resultado correcto de nslookup.
+**[Abrir el archivo independiente de capturas de AD DS y DNS](capturas-adds-dns.md)**. Incluye los 10 adjuntos originales mediante enlaces individuales y una propuesta de nombres para las copias locales.
 
 #### 8. Incidencias
 
@@ -1197,53 +1158,9 @@ En DHCP Manager, abrir el ámbito y **Concesiones de direcciones** para comproba
 
 #### 7. Capturas DHCP
 
-Las siguientes capturas muestran el estado real de la VM, su dirección estática y la instalación del rol. La captura con el nombre antiguo se conserva como evidencia previa, no como prueba del nombre actual.
+Las 11 capturas del servidor DHCP se han trasladado a un archivo independiente para evitar que las imágenes provoquen desplazamientos en esta memoria.
 
-##### 7.1. Máquina virtual en VirtualBox
-
-Se observa la máquina **NOVATECH_DHCP**, Windows Server 2022 (64-bit), con **2048 MB de RAM**, disco virtual de **40 GB** y adaptador Host-Only.
-
-<img width="1081" alt="Máquina virtual NOVATECH_DHCP en VirtualBox: 2048 MB de RAM, disco de 40 GB y adaptador Host-Only" src="https://github.com/user-attachments/assets/c74ae8a1-44ed-474c-91aa-29fb81c1450d"  loading="eager" />
-
-##### 7.2. Configuración IPv4 estática
-
-La ventana de propiedades IPv4 muestra **192.168.20.10/24**, puerta de enlace **192.168.20.1** y DNS preferido **192.168.20.11**.
-
-<img width="389" alt="Propiedades IPv4 del servidor DHCP01: IP estática 192.168.20.10, gateway 192.168.20.1 y DNS 192.168.20.11" src="https://github.com/user-attachments/assets/84e1b8ab-984c-42bc-97ea-237c5cb5b154"  loading="eager" />
-
-##### 7.3. Comprobación anterior mediante ipconfig
-
-La salida de `ipconfig /all` muestra la dirección **192.168.20.10**, máscara **255.255.255.0**, gateway **192.168.20.1** y DNS **192.168.20.11**. Sin embargo, también muestra el hostname **WIN-NIH7CFVB550**. Esta captura es anterior o no coincide con el nombre DHCP01 que aparece en Server Manager; hay que obtener una nueva captura después de comprobar `hostname`.
-
-<img width="509" alt="Captura previa de ipconfig: configuración IP correcta, pero hostname WIN-NIH7CFVB550 pendiente de comprobar" src="https://github.com/user-attachments/assets/3170c1e7-c095-4b50-88d2-c437a606f5c5"  loading="eager" />
-
-##### 7.4. Panel de Server Manager
-
-El panel muestra el rol DHCP instalado en el servidor.
-
-<img width="506" alt="Panel de Server Manager con el rol DHCP instalado" src="https://github.com/user-attachments/assets/fcf44d38-b4d0-4c81-b0ef-ad6bc286ebcb"  loading="eager" />
-
-##### 7.5. Servidor en la lista de administración
-
-Server Manager muestra **DHCP01** con dirección IPv4 **192.168.20.10** y estado en línea.
-
-<img width="527" alt="Lista de todos los servidores: DHCP01 en línea con IPv4 192.168.20.10" src="https://github.com/user-attachments/assets/86c53685-5f3e-45ae-9103-5417710c7f51"  loading="eager" />
-
-##### 7.6. Capturas adicionales del servidor DHCP
-
-Se han conservado seis capturas adicionales subidas al repositorio. Sus descripciones originales no identifican qué ventana o acción aparece en cada una; por tanto, se incluyen como evidencia complementaria, pero no se utilizan para afirmar que la configuración posterior, la autorización o el ámbito ya estén terminados. Para documentarlas por separado, será necesario comprobar visualmente cada pantalla y añadir un pie descriptivo.
-
-<img width="491" height="435" alt="Captura complementaria 1 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/352bc573-9d18-43b5-9af2-0496b9a82953"  loading="eager" />
-
-<img width="488" height="416" alt="Captura complementaria 2 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/fe69a854-e52c-4844-8881-f1b920f01691"  loading="eager" />
-
-<img width="485" height="406" alt="Captura complementaria 3 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/b6866134-2735-4583-a37d-907d10d917cc"  loading="eager" />
-
-<img width="476" height="412" alt="Captura complementaria 4 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/e52c6158-9738-4ca4-9a12-3d6884a2da20"  loading="eager" />
-
-<img width="529" height="332" alt="Captura complementaria 5 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/e5de5f44-3cc2-4bf1-9368-51f300e6ee42"  loading="eager" />
-
-<img width="491" height="427" alt="Captura complementaria 6 de 6 del servidor DHCP; pantalla concreta pendiente de identificar" src="https://github.com/user-attachments/assets/49570dd3-5f7f-4c5e-aa9f-00b5f36edf24"  loading="eager" />
+**[Abrir el archivo independiente de capturas DHCP](capturas-dhcp.md)**. Contiene las cinco evidencias con descripción y conserva seis capturas complementarias cuya pantalla concreta todavía está pendiente de identificar.
 
 #### 8. Prueba final prevista
 
@@ -1279,7 +1196,7 @@ Se comprobará que recibe una IP del rango **192.168.10.100–192.168.10.200**, 
 | DHCP Relay en pfSense | Pendiente de configurar |
 | Concesión a un cliente | Pendiente de realizar y documentar |
 
-Las seis capturas complementarias del apartado 7.6 se conservan, pero todavía no tienen descripciones que permitan identificar con seguridad cada pantalla. No se consideran prueba suficiente para cambiar los estados de la tabla.
+Las seis capturas complementarias conservadas en [el archivo independiente de capturas DHCP](capturas-dhcp.md) todavía no tienen descripciones que permitan identificar con seguridad cada pantalla. No se consideran prueba suficiente para cambiar los estados de la tabla.
 
 #### 10. Incidencias
 
