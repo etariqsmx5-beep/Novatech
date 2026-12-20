@@ -441,7 +441,7 @@ Configurar 1024 MB de RAM y un disco virtual de 16 GB. Seleccionar FreeBSD de 64
 
 **Adaptador 2:** habilitado, conectado a Host-Only, seleccionar el adaptador Host-Only utilizado para GESTIÓN y marcar Cable conectado.
 
-Los adaptadores adicionales permanecen desactivados en esta primera fase.
+En la instalación inicial solo se habilitaron WAN y GESTIÓN. El Adaptador 3 se habilita posteriormente para la red CLIENTES, siguiendo el apartado 7.
 
 ###### Paso 3. Conectar el instalador
 
@@ -643,7 +643,89 @@ Comprobar que la opción **Enable DHCP server on LAN interface** permanece desac
 
 Esta comprobación debe hacerse después de Reload, aunque antes de ejecutar el asistente la consola ya mostraba **DHCPD Enabled: false**.
 
-#### 7. Capturas
+#### 7. Configuración de pfSense para la red CLIENTES
+
+##### 7.1. Objetivo y direccionamiento
+
+La red CLIENTES se utilizará para conectar la máquina virtual Windows 10 de los usuarios. pfSense actuará como puerta de enlace y controlará el tráfico entre CLIENTES, GESTIÓN y la WAN.
+
+| Parámetro | Valor previsto |
+|---|---|
+| Nombre de la interfaz | CLIENTES |
+| Red | 192.168.10.0/24 |
+| Dirección de pfSense | 192.168.10.1/24 |
+| Máscara | 255.255.255.0 |
+| Puerta de enlace de los equipos | 192.168.10.1 |
+| Asignación de direcciones | Servidor DHCP01 de Windows, en GESTIÓN (192.168.20.10), mediante DHCP Relay |
+
+En esta fase solo se configura CLIENTES. Las redes DMZ y BACKUP quedan fuera del alcance de este apartado y se documentarán más adelante.
+
+##### 7.2. Conectar CLIENTES en VirtualBox
+
+Para mantener separadas las redes, pfSense y el equipo Windows cliente deben estar conectados a la misma red interna de VirtualBox, con el nombre exacto **CLIENTES**.
+
+En la máquina virtual **NOVATECH_PFSENSE**:
+
+1. Apagar la máquina virtual antes de modificar sus adaptadores.
+2. Mantener sin cambios el Adaptador 1 (NAT, WAN) y el Adaptador 2 (Host-Only, GESTIÓN).
+3. Habilitar el Adaptador 3.
+4. Seleccionar **Red interna** y asignar el nombre **CLIENTES**.
+5. Marcar **Cable conectado**.
+
+En la máquina virtual **NOVATECH_CLIENTES**:
+
+1. Abrir **Configuración > Red > Adaptador 1**.
+2. Seleccionar **Red interna**.
+3. Escribir exactamente **CLIENTES** como nombre de la red.
+4. Marcar **Cable conectado**.
+
+La captura de VirtualBox compartida para NOVATECH_CLIENTES muestra Windows 10 (64 bits), 2048 MB de RAM y un disco de 25 GB. También muestra inicialmente el Adaptador 1 conectado a NAT; por tanto, debe guardarse una nueva captura después de cambiarlo a la red interna CLIENTES. No modificar los adaptadores WAN ni GESTIÓN de pfSense.
+
+##### 7.3. Asignar la interfaz en pfSense
+
+Después de habilitar el Adaptador 3 y arrancar pfSense:
+
+1. Abrir **Interfaces > Assignments**.
+2. Localizar el puerto de red nuevo que corresponda al Adaptador 3. Comprobar el nombre que muestra pfSense; no asumirlo sin verificarlo.
+3. Añadir ese puerto como nueva interfaz.
+4. Abrir la interfaz nueva, habilitarla y establecer su descripción como **CLIENTES**.
+5. Configurar IPv4 como **Static IPv4** y asignar **192.168.10.1/24**.
+6. Guardar y aplicar los cambios.
+7. Abrir **Status > Interfaces** y comprobar que CLIENTES aparece activa con la dirección indicada.
+
+Las interfaces existentes WAN y GESTIÓN deben conservar sus valores: WAN mediante DHCP en NAT y GESTIÓN en **192.168.20.1/24**.
+
+##### 7.4. Reglas de firewall de CLIENTES
+
+Las reglas de esta interfaz se definirán según las comunicaciones que necesite el equipo cliente. Se debe aplicar el principio de mínimo acceso: permitir únicamente los servicios necesarios y evitar reglas generales que permitan cualquier protocolo y cualquier destino sin justificación.
+
+La captura recibida de **Firewall > Rules > CLIENTES** muestra una regla IPv4 TCP con origen y destino configurados como cualquier dirección (`*`) y un aviso de cambios pendientes de aplicar. Esa captura no demuestra que la política final esté revisada ni probada. Antes de dar por terminada esta parte, revisar la regla, documentar su finalidad y comprobar el resultado de cada permiso.
+
+No se debe considerar terminada la configuración de firewall únicamente porque la regla aparezca en la tabla. Las pruebas desde el equipo cliente se documentarán una vez configuradas la interfaz y la conectividad.
+
+##### 7.5. DHCP para los equipos CLIENTES
+
+El servicio DHCP continuará alojado en el servidor Windows **DHCP01 (192.168.20.10)**. No se debe activar simultáneamente el servidor DHCP de pfSense para esta misma red.
+
+Cuando CLIENTES esté configurada, se preparará **DHCP Relay** en pfSense para reenviar las solicitudes DHCP de la red **192.168.10.0/24** al servidor **192.168.20.10**. Después se comprobará desde NOVATECH_CLIENTES que recibe una dirección del ámbito previsto (**192.168.10.100–192.168.10.200**), la puerta de enlace **192.168.10.1** y el DNS interno **192.168.20.11**.
+
+##### 7.6. Capturas que se deben incorporar
+
+Añadir las capturas reales de esta fase cuando cada paso esté completado:
+
+1. VirtualBox de NOVATECH_PFSENSE, Adaptador 3 habilitado y conectado a la red interna CLIENTES.
+2. VirtualBox de NOVATECH_CLIENTES, Adaptador 1 conectado a la red interna CLIENTES.
+3. **Interfaces > Assignments**, mostrando WAN, GESTIÓN y CLIENTES.
+4. Configuración de la interfaz CLIENTES, mostrando **192.168.10.1/24**.
+5. **Status > Interfaces**, mostrando CLIENTES activa.
+6. **Firewall > Rules > CLIENTES**, con las reglas finales revisadas y aplicadas.
+7. NOVATECH_CLIENTES: resultado de `ipconfig /all` después de DHCP Relay.
+8. Pruebas de conectividad desde el cliente, por ejemplo hacia **192.168.10.1** y los servicios internos que estén autorizados.
+
+No insertar capturas de configuración prevista como si fueran pruebas de una configuración ya terminada. No incluir contraseñas ni información sensible.
+
+
+#### 8. Capturas
 
 Las capturas de esta sección están insertadas directamente en la memoria mediante adjuntos de GitHub. Actualmente no existe una carpeta física **docs/capturas/PFSENSE/** en el repositorio.
 
@@ -730,7 +812,7 @@ Las capturas de esta sección están insertadas directamente en la memoria media
 
 
 
-#### 8. Resultado actual
+#### 9. Resultado actual
 
 **Estado según las evidencias disponibles en el repositorio:**
 
@@ -748,13 +830,13 @@ Las capturas de esta sección están insertadas directamente en la memoria media
 | Conectividad hacia pfSense | Ping correcto y acceso al panel web comprobados |
 | Setup Wizard | Primera pantalla documentada; finalización no demostrada |
 | Contraseña administrativa nueva | Pendiente de demostrar |
-| CLIENTES / DMZ / BACKUP | No configuradas todavía en las capturas disponibles |
+| CLIENTES | En configuración; la interfaz, las reglas y la conectividad deben quedar verificadas con las capturas del apartado 7 |\n| DMZ / BACKUP | Fuera del alcance de esta fase; se configurarán y documentarán más adelante |
 | Reglas de firewall entre redes | Pendientes de diseñar, configurar y probar |
 | DHCP Relay | Pendiente |
 
 La dirección **10.0.2.15/24** es la dirección observada en una captura, no una IP fija. VirtualBox NAT puede asignar otra dirección en una conexión posterior.
 
-#### 9. Incidencias
+#### 10. Incidencias
 
 ##### Incidencia 1. Primeros intentos de configuración de WAN
 
