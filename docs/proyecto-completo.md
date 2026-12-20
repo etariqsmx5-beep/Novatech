@@ -830,7 +830,8 @@ Las capturas de esta sección están insertadas directamente en la memoria media
 | Conectividad hacia pfSense | Ping correcto y acceso al panel web comprobados |
 | Setup Wizard | Primera pantalla documentada; finalización no demostrada |
 | Contraseña administrativa nueva | Pendiente de demostrar |
-| CLIENTES | En configuración; la interfaz, las reglas y la conectividad deben quedar verificadas con las capturas del apartado 7 |\n| DMZ / BACKUP | Fuera del alcance de esta fase; se configurarán y documentarán más adelante |
+| CLIENTES | En configuración; la interfaz, las reglas y la conectividad deben quedar verificadas con las capturas del apartado 7 |
+| DMZ / BACKUP | Fuera del alcance de esta fase; se configurarán y documentarán más adelante |
 | Reglas de firewall entre redes | Pendientes de diseñar, configurar y probar |
 | DHCP Relay | Pendiente |
 
