@@ -726,6 +726,10 @@ Las capturas de esta sección están insertadas directamente en la memoria media
 
 <img width="761" height="500" alt="Captura complementaria 6 del proceso de configuración de pfSense" src="https://github.com/user-attachments/assets/0dac095e-1eab-4311-a240-873ad146a31f"  loading="eager" />
 
+<img width="611" height="382" alt="image" src="https://github.com/user-attachments/assets/5e3ed3bc-b140-446f-b52d-16c16f50eaf6" />
+
+
+
 #### 8. Resultado actual
 
 **Estado según las evidencias disponibles en el repositorio:**
