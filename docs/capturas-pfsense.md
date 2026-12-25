@@ -48,6 +48,7 @@ Para evitar saltos de página mientras GitHub carga imágenes, las capturas se p
 - **30. Captura complementaria 11 — adjunto adicional del proceso de configuración de pfSense** — [Abrir captura](https://github.com/user-attachments/assets/351c2e40-83d2-4e36-8a02-6cedca5aedfc)
 - **31. Captura complementaria 12 — adjunto adicional del proceso de configuración de pfSense** — [Abrir captura](https://github.com/user-attachments/assets/44f15f54-30f9-4d51-a55a-35af9ac36950)
 - **32. Captura complementaria 13 — adjunto adicional del proceso de configuración de pfSense** — [Abrir captura](https://github.com/user-attachments/assets/d3e64063-a06b-4fdb-84eb-18e0cf7b2999)
+- **32. Captura complementaria 13 — adjunto adicional del proceso de configuración de pfSense** — [Abrir captura]<img width="537" height="474" alt="image" src="https://github.com/user-attachments/assets/acfffbe0-85da-49c0-984e-70b7fe595c4f" />
 
 ## 5. Incidencias de configuración WAN
 
